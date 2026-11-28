@@ -1,5 +1,6 @@
 ﻿using Br.Bibliography.Model.Entities.Base.Interfaces;
 using Br.Bibliography.Model.Entities.Impl.Identity;
+using System.Text.Json.Serialization;
 
 namespace Br.Bibliography.Model.Entities.Interfaces.Identity
 {
@@ -9,8 +10,10 @@ namespace Br.Bibliography.Model.Entities.Interfaces.Identity
 
         #region Compositions
 
+        [JsonIgnore]
         EntityUser? EntityUser { get; set; }
 
+        [JsonIgnore]
         EntityRole? EntityRole { get; set; }
 
         #endregion
@@ -21,8 +24,10 @@ namespace Br.Bibliography.Model.Entities.Interfaces.Identity
 
         #region Compositions
 
+        [JsonIgnore]
         IEntityUser? IEntityUser { get; }
 
+        [JsonIgnore]
         IEntityRole? IEntityRole { get; }
 
         #endregion

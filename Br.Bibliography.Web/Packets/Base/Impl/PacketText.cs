@@ -1,13 +1,20 @@
 ﻿using Br.Bibliography.Model.Entities.Base.Interfaces;
 using Br.Bibliography.Web.Packets.Base.Interfaces;
+using System.Net;
 
 namespace Br.Bibliography.Web.Packets.Base.Impl
 {
-    public abstract class PacketText<TEntity, TPacket> : 
-        PacketBase<TEntity, TPacket>, IPacketText<TEntity> 
-            where TPacket : IPacketText<TEntity> 
+    public abstract class PacketText<TEntity, TPacket> :
+        PacketBase<TEntity, TPacket>, IPacketText<TEntity>
+            where TPacket : IPacketText<TEntity>
             where TEntity : class, IEntityText<TEntity>, new()
     {
-        protected PacketText(int? key, TEntity? packet, string? message) : base(key, packet, message) { }
+        #region Constructor
+
+        protected PacketText(TEntity? payload, HttpStatusCode httpStatusCode) : base(payload, httpStatusCode)
+        {
+        }
+
+        #endregion
     }
 }

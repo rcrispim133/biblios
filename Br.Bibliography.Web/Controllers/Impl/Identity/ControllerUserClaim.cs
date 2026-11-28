@@ -8,6 +8,7 @@ using Br.Bibliography.Web.Controllers.Interfaces.Identity;
 using Br.Bibliography.Web.Packets.Impl.Identity;
 using Br.Bibliography.Web.Packets.Interfaces.Identity;
 using Microsoft.AspNetCore.Mvc;
+using System.Net;
 
 namespace Br.Bibliography.Web.Controllers.Impl.Identity
 {
@@ -35,35 +36,35 @@ namespace Br.Bibliography.Web.Controllers.Impl.Identity
         #region CREATE
 
         [HttpPost]
-        public override IPacketUserClaim? HandleCreate([FromBody] EntityUserClaim? entity) => PacketUserClaim.Factory(Repository.Create(entity));
+        public override IPacketUserClaim? HandleCreate([FromBody] EntityUserClaim? entity) => PacketUserClaim.Factory(Repository.Create(entity), HttpStatusCode.OK);
 
         #endregion
 
         #region READ
 
         [HttpGet("{key:int}")]
-        public override IPacketUserClaim? HandleRead(int? key) => PacketUserClaim.Factory(Repository.Read(key));
+        public override IPacketUserClaim? HandleRead(int? key) => PacketUserClaim.Factory(Repository.Read(key), HttpStatusCode.OK);
 
         #endregion
 
         #region UPDATE
 
         [HttpPut]
-        public override IPacketUserClaim? HandleUpdate(int? key, [FromBody] EntityUserClaim? entity) => PacketUserClaim.Factory(Repository.Update(key, entity));
+        public override IPacketUserClaim? HandleUpdate(int? key, [FromBody] EntityUserClaim? entity) => PacketUserClaim.Factory(Repository.Update(key, entity), HttpStatusCode.OK);
 
         #endregion
 
         #region DELETE
 
         [HttpDelete("{key:int}")]
-        public override IPacketUserClaim? HandleDelete(int? key) => PacketUserClaim.Factory(Repository.Delete(key));
+        public override IPacketUserClaim? HandleDelete(int? key) => PacketUserClaim.Factory(Repository.Delete(key), HttpStatusCode.OK);
 
         #endregion
 
         #region ENUMERABLE
 
         [HttpGet]
-        public override IEnumerable<IPacketUserClaim>? HandleEnumerable() => PacketUserClaim.Factory(Repository.Enumerable());
+        public override IEnumerable<IPacketUserClaim>? HandleEnumerable() => Repository.Enumerable()?.Select(entity => PacketUserClaim.Factory(Repository.Read(entity.Key), HttpStatusCode.OK));
 
         #endregion
     }

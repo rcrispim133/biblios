@@ -3,11 +3,13 @@ using Br.Bibliography.Data.Repositories.Base.Interfaces;
 using Br.Bibliography.Data.Repositories.Impl.Identity;
 using Br.Bibliography.Data.Repositories.Interfaces.Identity;
 using Br.Bibliography.Model.Entities.Impl.Identity;
+using Br.Bibliography.Util.Extensions.Impl;
 using Br.Bibliography.Web.Controllers.Base.Impl;
 using Br.Bibliography.Web.Controllers.Interfaces.Identity;
 using Br.Bibliography.Web.Packets.Impl.Identity;
 using Br.Bibliography.Web.Packets.Interfaces.Identity;
 using Microsoft.AspNetCore.Mvc;
+using System.Net;
 
 namespace Br.Bibliography.Web.Controllers.Impl.Identity
 {
@@ -35,35 +37,35 @@ namespace Br.Bibliography.Web.Controllers.Impl.Identity
         #region CREATE
 
         [HttpPost]
-        public override IPacketUser? HandleCreate([FromBody] EntityUser? entity) => PacketUser.Factory(Repository.Create(entity));
+        public override IPacketUser? HandleCreate([FromBody] EntityUser? entity) => PacketUser.Factory(Repository.Create(entity), HttpStatusCode.OK);
 
         #endregion
 
         #region READ
 
         [HttpGet("{key:int}")]
-        public override IPacketUser? HandleRead(int? key) => PacketUser.Factory(Repository.Read(key));
+        public override IPacketUser? HandleRead(int? key) => PacketUser.Factory(Repository.Read(key), HttpStatusCode.OK);
 
         #endregion
 
         #region UPDATE
 
         [HttpPut]
-        public override IPacketUser? HandleUpdate(int? key, [FromBody] EntityUser? entity) => PacketUser.Factory(Repository.Update(key, entity));
+        public override IPacketUser? HandleUpdate(int? key, [FromBody] EntityUser? entity) => PacketUser.Factory(Repository.Update(key, entity), HttpStatusCode.OK);
 
         #endregion
 
         #region DELETE
 
         [HttpDelete("{key:int}")]
-        public override IPacketUser? HandleDelete(int? key) => PacketUser.Factory(Repository.Delete(key));
+        public override IPacketUser? HandleDelete(int? key) => PacketUser.Factory(Repository.Delete(key), HttpStatusCode.OK);
 
         #endregion
 
         #region ENUMERABLE
 
         [HttpGet]
-        public override IEnumerable<IPacketUser>? HandleEnumerable() => PacketUser.Factory(Repository.Enumerable());
+        public override IEnumerable<IPacketUser>? HandleEnumerable() => Repository.Enumerable()?.Select(entity => PacketUser.Factory(Repository.Read(entity.Key), HttpStatusCode.OK));
 
         #endregion
     }

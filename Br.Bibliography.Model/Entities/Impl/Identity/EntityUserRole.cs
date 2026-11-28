@@ -1,5 +1,6 @@
 ﻿using Br.Bibliography.Model.Entities.Interfaces.Identity;
 using Microsoft.AspNetCore.Identity;
+using System.Text.Json.Serialization;
 
 namespace Br.Bibliography.Model.Entities.Impl.Identity
 {
@@ -15,8 +16,10 @@ namespace Br.Bibliography.Model.Entities.Impl.Identity
 
         #region Compositions
 
+        [JsonIgnore]
         public EntityUser? EntityUser { get; set; }
 
+        [JsonIgnore]
         public EntityRole? EntityRole { get; set; }
 
         #endregion

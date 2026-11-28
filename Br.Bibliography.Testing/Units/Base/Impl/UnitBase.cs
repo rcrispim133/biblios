@@ -44,7 +44,8 @@ namespace Br.Bibliography.Testing.Units.Base.Impl
 
                 // Assert
                 Assert.NotNull(packet);
-                Assert.True(packet.Key > Constant.Math.Zero);
+                Assert.NotNull(packet.Payload);
+                Assert.True(packet.Payload.Key > Constant.Math.Zero);
             }
             catch (Exception ex)
             {

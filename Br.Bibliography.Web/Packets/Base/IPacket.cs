@@ -1,9 +1,13 @@
-﻿namespace Br.Bibliography.Web.Packets.Base
+﻿using System.Net;
+
+namespace Br.Bibliography.Web.Packets.Base
 {
     public interface IPacket
     {
-        int? Key { get; }
+        #region Properties
 
-        string? Message { get; }
+        int HttpStatusCode { get; init; }
+
+        #endregion
     }
 }
