@@ -51,5 +51,17 @@ namespace Br.Bibliography.Util.Constants.Base
         static abstract IConstantChar Char { get; }
 
         #endregion
+
+        #region Repository
+
+        static abstract IConstantRepository Repository { get; }
+
+        #endregion
+
+        #region Testing
+
+        static abstract IConstantTesting Testing { get; }
+
+        #endregion
     }
 }

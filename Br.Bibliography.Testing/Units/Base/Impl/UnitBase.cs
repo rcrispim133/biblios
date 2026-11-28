@@ -1,4 +1,5 @@
-﻿using Br.Bibliography.Model.Entities.Base.Impl;
+﻿using Br.Bibliography.Data.Exceptions.Testing.Impl.Series;
+using Br.Bibliography.Model.Entities.Base.Impl;
 using Br.Bibliography.Testing.Records.Base.Interfaces;
 using Br.Bibliography.Testing.Units.Base.Interfaces;
 using Br.Bibliography.Util.Constants.Base;
@@ -36,7 +37,7 @@ namespace Br.Bibliography.Testing.Units.Base.Impl
 
         private void SuccessCreate(TEntity? entity)
         {
-            if (entity == null) throw new Exception(); // TODO: Our Exception
+            if (entity == null) throw ExceptionTestingUnit.Throw(Constant.Testing.SUCCESS_NULL_ARGUMENT);
             try
             {
                 // Act

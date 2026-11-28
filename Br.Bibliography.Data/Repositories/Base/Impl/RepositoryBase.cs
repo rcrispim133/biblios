@@ -1,6 +1,8 @@
 ﻿using Br.Bibliography.Data.Contexts.Base.Interfaces;
+using Br.Bibliography.Data.Exceptions.Repositories.Base.Impl;
 using Br.Bibliography.Data.Repositories.Base.Interfaces;
 using Br.Bibliography.Model.Entities.Base.Interfaces;
+using Br.Bibliography.Util.Constants.Base;
 
 namespace Br.Bibliography.Data.Repositories.Base.Impl
 {
@@ -22,7 +24,7 @@ namespace Br.Bibliography.Data.Repositories.Base.Impl
 
         public TEntity? Create(TEntity? entity)
         {
-            if (entity == null) throw new Exception();
+            if (entity == null) throw ExceptionRepositoryBase.Throw(Constant.Repository.CREATE_NULL_ARGUMENT);
             var add = Context.DbSet.Add(entity).Entity;
             Context.SaveChanges();
             return add;

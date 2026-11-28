@@ -52,5 +52,17 @@ namespace Br.Bibliography.Util.Constants.Base
         public static IConstantChar Char => ConstantChar.Factory();
 
         #endregion
+
+        #region Repository
+
+        public static IConstantRepository Repository => ConstantRepository.Factory();
+
+        #endregion
+
+        #region Testing
+
+        public static IConstantTesting Testing => ConstantTesting.Factory();
+
+        #endregion
     }
 }

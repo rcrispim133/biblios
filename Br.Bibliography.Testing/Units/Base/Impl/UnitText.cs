@@ -1,6 +1,8 @@
-﻿using Br.Bibliography.Model.Entities.Base.Impl;
+﻿using Br.Bibliography.Data.Exceptions.Testing.Impl.Series;
+using Br.Bibliography.Model.Entities.Base.Impl;
 using Br.Bibliography.Testing.Records.Base.Interfaces;
 using Br.Bibliography.Testing.Units.Base.Interfaces;
+using Br.Bibliography.Util.Constants.Base;
 using Br.Bibliography.Web.Controllers.Base.Interfaces;
 using Br.Bibliography.Web.Packets.Base.Interfaces;
 
@@ -20,32 +22,32 @@ namespace Br.Bibliography.Testing.Units.Base.Impl
 
         public void ErrorCreateEntityTextNull()
         {
-            throw new NotImplementedException();
+            throw ExceptionTestingUnit.Throw(Constant.Testing.NOT_IMPLEMENTED);
         }
 
         public void SuccessCreateEntityTextBlank()
         {
-            throw new NotImplementedException();
+            throw ExceptionTestingUnit.Throw(Constant.Testing.NOT_IMPLEMENTED);
         }
 
         public void SuccessCreateEntityTextDefault()
         {
-            throw new NotImplementedException();
+            throw ExceptionTestingUnit.Throw(Constant.Testing.NOT_IMPLEMENTED);
         }
 
         public void SuccessCreateEntityTextEmpty()
         {
-            throw new NotImplementedException();
+            throw ExceptionTestingUnit.Throw(Constant.Testing.NOT_IMPLEMENTED);
         }
 
         public void SuccessCreateEntityTextOverflow()
         {
-            throw new NotImplementedException();
+            throw ExceptionTestingUnit.Throw(Constant.Testing.NOT_IMPLEMENTED);
         }
 
         public void SuccessCreateEntityTextRandom()
         {
-            throw new NotImplementedException();
+            throw ExceptionTestingUnit.Throw(Constant.Testing.NOT_IMPLEMENTED);
         }
     }
 }
