@@ -1,4 +1,5 @@
 ﻿using Br.Bibliography.Data.Contexts.Base;
+using Br.Bibliography.Data.Contexts.Impl;
 using Br.Bibliography.Data.Repositories.Base.Interfaces;
 using Br.Bibliography.Data.Repositories.Impl.Locals;
 using Br.Bibliography.Data.Repositories.Interfaces.Locals;
@@ -29,7 +30,7 @@ namespace Br.Bibliography.Web.Controllers.Impl.Locals
             Repository = repository;
         }
 
-        public ControllerCountry(Context context) : this(RepositoryCountry.Factory(context)) { }
+        public ControllerCountry(Context context) : this(RepositoryCountry.Factory(ContextCountry.Factory(context))) { }
 
         #endregion
 

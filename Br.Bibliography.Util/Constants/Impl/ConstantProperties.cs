@@ -2,7 +2,7 @@
 
 namespace Br.Bibliography.Util.Constants.Impl
 {
-    internal class ConstantProperties : IConstantProperties
+    public class ConstantProperties : IConstantProperties
     {
         #region Constructor
 

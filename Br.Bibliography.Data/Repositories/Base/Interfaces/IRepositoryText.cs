@@ -1,17 +1,7 @@
-﻿using Br.Bibliography.Data.Contexts.Base.Interfaces;
-using Br.Bibliography.Model.Entities.Base.Interfaces;
-
-namespace Br.Bibliography.Data.Repositories.Base.Interfaces
+﻿namespace Br.Bibliography.Data.Repositories.Base.Interfaces
 {
-    public interface IRepositoryText<TEntity> : IRepositoryBase<TEntity>
-        where TEntity : class, IEntityText<TEntity>
+    public interface IRepositoryText<TEntity> : IRepositoryBase<TEntity> where TEntity : class
     {
-        #region Properties
-
-        new IContextBase<TEntity> Context { get; }
-
-        #endregion
-
         #region CREATE
 
         new TEntity? Create(TEntity entity);

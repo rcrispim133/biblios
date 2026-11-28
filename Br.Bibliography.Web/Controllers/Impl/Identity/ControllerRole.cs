@@ -1,4 +1,5 @@
 ﻿using Br.Bibliography.Data.Contexts.Base;
+using Br.Bibliography.Data.Contexts.Impl;
 using Br.Bibliography.Data.Repositories.Base.Interfaces;
 using Br.Bibliography.Data.Repositories.Impl.Identity;
 using Br.Bibliography.Data.Repositories.Interfaces.Identity;
@@ -30,7 +31,7 @@ namespace Br.Bibliography.Web.Controllers.Impl.Identity
             Repository = repository;
         }
 
-        public ControllerRole(Context context) : this(RepositoryRole.Factory(context)) { }
+        public ControllerRole(Context context) : this(RepositoryRole.Factory(ContextRole.Factory(context))) { }
 
         #endregion
 

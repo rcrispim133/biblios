@@ -1,16 +1,15 @@
-﻿using Br.Bibliography.Data.Contexts.Base.Interfaces;
+﻿using Br.Bibliography.Data.Contexts.Base;
 using Br.Bibliography.Data.Exceptions.Repositories.Base.Impl;
 using Br.Bibliography.Data.Repositories.Base.Interfaces;
-using Br.Bibliography.Model.Entities.Base.Interfaces;
 using Br.Bibliography.Util.Constants.Base;
 
 namespace Br.Bibliography.Data.Repositories.Base.Impl
 {
-    public abstract class RepositoryBase<TEntity> : Repository, IRepositoryBase<TEntity> where TEntity : class, IEntityBase<TEntity>, new()
+    public abstract class RepositoryBase<TEntity> : Repository, IRepositoryBase<TEntity> where TEntity : class
     {
         #region PROPERTIES
 
-        public abstract IContextBase<TEntity> Context { get; init; }
+        public virtual IContextBase<TEntity> Context { get; init; }
 
         #endregion
 
@@ -61,7 +60,7 @@ namespace Br.Bibliography.Data.Repositories.Base.Impl
 
         #region SINGLE
 
-        public TEntity Single(int? key) => Context.DbSet.Single(x => x.Key == key);
+        public TEntity Single(int? key) => Context.DbSet.First(); // TODO: SINGLE
 
         #endregion
 

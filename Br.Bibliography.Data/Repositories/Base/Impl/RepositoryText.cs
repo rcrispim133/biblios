@@ -1,13 +1,11 @@
-﻿using Br.Bibliography.Data.Contexts.Base.Interfaces;
+﻿using Br.Bibliography.Data.Contexts.Base;
 using Br.Bibliography.Data.Exceptions.Repositories.Base.Impl;
 using Br.Bibliography.Data.Repositories.Base.Interfaces;
-using Br.Bibliography.Model.Entities.Base.Interfaces;
 using Br.Bibliography.Util.Constants.Base;
 
 namespace Br.Bibliography.Data.Repositories.Base.Impl
 {
-    public abstract class RepositoryText<TEntity> : RepositoryBase<TEntity>, IRepositoryText<TEntity>
-        where TEntity : class, IEntityText<TEntity>, new()
+    public abstract class RepositoryText<TEntity> : RepositoryBase<TEntity>, IRepositoryText<TEntity> where TEntity : class
     {
         #region CONSTRUCTOR
 
@@ -35,7 +33,7 @@ namespace Br.Bibliography.Data.Repositories.Base.Impl
         {
             if (entity == null) throw ExceptionRepositoryText.Throw(Constant.Repository.UPDATE_NULL_ARGUMENT);
             var single = base.Single(key);
-            single.Text = entity.Text;
+            // single.Text = entity.Text; // TODO: SOLVE THAT
             Context.DbSet.Update(single);
             Context.SaveChanges();
             return base.Update(key, single);

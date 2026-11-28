@@ -2,7 +2,7 @@
 
 namespace Br.Bibliography.Data.Exceptions.Repositories.Base.Impl
 {
-    internal class ExceptionRepositoryRaw : ExceptionRepositoryText, IExceptionRepositoryRaw
+    public class ExceptionRepositoryRaw : ExceptionRepositoryText, IExceptionRepositoryRaw
     {
         #region Constructor
 

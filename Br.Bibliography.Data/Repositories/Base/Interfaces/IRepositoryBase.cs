@@ -1,11 +1,8 @@
-﻿using Br.Bibliography.Data.Contexts.Base.Interfaces;
-using Br.Bibliography.Data.Exceptions.Repositories.Base.Interfaces;
-using Br.Bibliography.Model.Entities.Base.Interfaces;
+﻿using Br.Bibliography.Data.Contexts.Base;
 
 namespace Br.Bibliography.Data.Repositories.Base.Interfaces
 {
-    public interface IRepositoryBase<TEntity> : IRepository
-        where TEntity : class, IEntityBase<TEntity>
+    public interface IRepositoryBase<TEntity> where TEntity : class
     {
         #region PROPERTIES
 
