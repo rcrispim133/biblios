@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Entities.Impl.Series;
 
 namespace Br.Bibliography.Data.Contexts.Interfaces
 {
-    public interface IContextCourse : IContextBase<EntityCourse>
+    public interface IContextCourse : IContext<EntityCourse>
     {
     }
 }

@@ -6,7 +6,7 @@ using EntityState = Br.Bibliography.Model.Entities.Impl.Locals.EntityState;
 
 namespace Br.Bibliography.Data.Contexts.Impl
 {
-    public class ContextState : ContextBase<EntityState>, IContextState
+    public class ContextState : Context<EntityState>, IContextState
     {
         #region Constructor
 

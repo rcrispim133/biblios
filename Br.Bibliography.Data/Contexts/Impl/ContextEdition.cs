@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 
 namespace Br.Bibliography.Data.Contexts.Impl
 {
-    public class ContextEdition : ContextBase<EntityEdition>, IContextEdition
+    public class ContextEdition : Context<EntityEdition>, IContextEdition
     {
         #region Constructor
 

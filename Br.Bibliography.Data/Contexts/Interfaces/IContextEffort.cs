@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Entities.Impl.Alumni;
 
 namespace Br.Bibliography.Data.Contexts.Interfaces
 {
-    public interface IContextEffort : IContextBase<EntityEffort>
+    public interface IContextEffort : IContext<EntityEffort>
     {
     }
 }

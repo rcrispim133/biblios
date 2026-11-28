@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 
 namespace Br.Bibliography.Data.Contexts.Impl
 {
-    public class ContextCycle : ContextBase<EntityCycle>, IContextCycle
+    public class ContextCycle : Context<EntityCycle>, IContextCycle
     {
         #region Constructor
 

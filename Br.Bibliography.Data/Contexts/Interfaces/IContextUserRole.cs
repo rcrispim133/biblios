@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Entities.Impl.Identity;
 
 namespace Br.Bibliography.Data.Contexts.Interfaces
 {
-    public interface IContextUserRole : IContextBase<EntityUserRole>
+    public interface IContextUserRole : IContext<EntityUserRole>
     {
     }
 }

@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Entities.Impl.Sector;
 
 namespace Br.Bibliography.Data.Contexts.Interfaces
 {
-    public interface IContextSection : IContextBase<EntitySection>
+    public interface IContextSection : IContext<EntitySection>
     {
     }
 }

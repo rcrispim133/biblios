@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 
 namespace Br.Bibliography.Data.Contexts.Impl
 {
-    public class ContextLecturePre : ContextBase<EntityLecturePre>, IContextLecturePre
+    public class ContextLecturePre : Context<EntityLecturePre>, IContextLecturePre
     {
         #region Constructor
 

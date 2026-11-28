@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 
 namespace Br.Bibliography.Data.Contexts.Base
 {
-    public interface IContextBase<TEntity> where TEntity : class
+    public interface IContext<TEntity> where TEntity : class
     {
         DbSet<TEntity> DbSet { get; init; }
 

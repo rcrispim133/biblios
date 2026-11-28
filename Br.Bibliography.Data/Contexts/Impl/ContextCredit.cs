@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 
 namespace Br.Bibliography.Data.Contexts.Impl
 {
-    public class ContextCredit : ContextBase<EntityCredit>, IContextCredit
+    public class ContextCredit : Context<EntityCredit>, IContextCredit
     {
         #region Constructor
 

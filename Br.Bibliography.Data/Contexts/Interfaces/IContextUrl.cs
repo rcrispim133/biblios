@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Entities.Impl.Entitled;
 
 namespace Br.Bibliography.Data.Contexts.Interfaces
 {
-    public interface IContextUrl : IContextBase<EntityUrl>
+    public interface IContextUrl : IContext<EntityUrl>
     {
     }
 }

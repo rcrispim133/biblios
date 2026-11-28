@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 
 namespace Br.Bibliography.Data.Contexts.Impl
 {
-    public class ContextImage : ContextBase<EntityImage>, IContextImage
+    public class ContextImage : Context<EntityImage>, IContextImage
     {
         #region Constructor
 

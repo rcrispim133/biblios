@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 
 namespace Br.Bibliography.Data.Contexts.Impl
 {
-    public class ContextRole : ContextBase<EntityRole>, IContextRole
+    public class ContextRole : Context<EntityRole>, IContextRole
     {
         #region Constructors
 

@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 
 namespace Br.Bibliography.Data.Contexts.Impl
 {
-    public class ContextLanguage : ContextBase<EntityLanguage>, IContextLanguage
+    public class ContextLanguage : Context<EntityLanguage>, IContextLanguage
     {
         #region Constructor
 

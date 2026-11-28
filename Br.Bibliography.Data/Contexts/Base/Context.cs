@@ -9,10 +9,24 @@ using Br.Bibliography.Model.Entities.Impl.Series;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using EntityState = Br.Bibliography.Model.Entities.Impl.Locals.EntityState;
 
 namespace Br.Bibliography.Data.Contexts.Base
 {
+    public abstract class Context<TEntity> : IContext<TEntity> where TEntity : class
+    {
+        #region Context
+
+        public abstract DbSet<TEntity> DbSet { get; init; }
+
+        public abstract DatabaseFacade Database { get; init; }
+
+        public abstract Func<int> SaveChanges { get; init; }
+
+        #endregion
+    }
+
     public class Context : IdentityDbContext<
         EntityUser, 
         EntityRole, 

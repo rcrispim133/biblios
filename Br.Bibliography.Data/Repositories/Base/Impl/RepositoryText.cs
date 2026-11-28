@@ -9,7 +9,7 @@ namespace Br.Bibliography.Data.Repositories.Base.Impl
     {
         #region CONSTRUCTOR
 
-        protected RepositoryText(IContextBase<TEntity> context) : base(context)
+        protected RepositoryText(IContext<TEntity> context) : base(context)
         {
         }
 

@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Entities.Impl.Alumni;
 
 namespace Br.Bibliography.Data.Contexts.Interfaces
 {
-    public interface IContextLecture : IContextBase<EntityLecture>
+    public interface IContextLecture : IContext<EntityLecture>
     {
     }
 }

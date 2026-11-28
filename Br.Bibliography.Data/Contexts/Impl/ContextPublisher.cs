@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 
 namespace Br.Bibliography.Data.Contexts.Impl
 {
-    public class ContextPublisher : ContextBase<EntityPublisher>, IContextPublisher
+    public class ContextPublisher : Context<EntityPublisher>, IContextPublisher
     {
         #region Constructor
 

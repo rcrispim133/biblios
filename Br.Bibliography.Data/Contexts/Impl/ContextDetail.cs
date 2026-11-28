@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 
 namespace Br.Bibliography.Data.Contexts.Impl
 {
-    public class ContextDetail : ContextBase<EntityDetail>, IContextDetail
+    public class ContextDetail : Context<EntityDetail>, IContextDetail
     {
         #region Constructor
 

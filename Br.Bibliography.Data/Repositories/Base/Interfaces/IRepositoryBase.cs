@@ -6,7 +6,7 @@ namespace Br.Bibliography.Data.Repositories.Base.Interfaces
     {
         #region PROPERTIES
 
-        IContextBase<TEntity> Context { get; init; }
+        IContext<TEntity> Context { get; init; }
 
         #endregion
 

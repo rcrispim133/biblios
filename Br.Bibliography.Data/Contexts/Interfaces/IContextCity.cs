@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Entities.Impl.Locals;
 
 namespace Br.Bibliography.Data.Contexts.Interfaces
 {
-    public interface IContextCity : IContextBase<EntityCity>
+    public interface IContextCity : IContext<EntityCity>
     {
     }
 }

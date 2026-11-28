@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Entities.Impl.Identity;
 
 namespace Br.Bibliography.Data.Contexts.Interfaces
 {
-    public interface IContextUserClaim : IContextBase<EntityUserClaim>
+    public interface IContextUserClaim : IContext<EntityUserClaim>
     {
     }
 }

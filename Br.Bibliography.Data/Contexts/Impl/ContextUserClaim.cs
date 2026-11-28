@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 
 namespace Br.Bibliography.Data.Contexts.Impl
 {
-    public class ContextUserClaim : ContextBase<EntityUserClaim>, IContextUserClaim
+    public class ContextUserClaim : Context<EntityUserClaim>, IContextUserClaim
     {
         #region Constructor
 

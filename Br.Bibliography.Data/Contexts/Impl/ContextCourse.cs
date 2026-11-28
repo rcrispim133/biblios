@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 
 namespace Br.Bibliography.Data.Contexts.Impl
 {
-    public class ContextCourse : ContextBase<EntityCourse>, IContextCourse
+    public class ContextCourse : Context<EntityCourse>, IContextCourse
     {
         #region Constructor
 

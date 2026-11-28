@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 
 namespace Br.Bibliography.Data.Contexts.Impl
 {
-    public class ContextLine : ContextBase<EntityLine>, IContextLine
+    public class ContextLine : Context<EntityLine>, IContextLine
     {
         #region Constructor
 

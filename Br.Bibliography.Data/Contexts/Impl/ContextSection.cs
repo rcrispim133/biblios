@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 
 namespace Br.Bibliography.Data.Contexts.Impl
 {
-    public class ContextSection : ContextBase<EntitySection>, IContextSection
+    public class ContextSection : Context<EntitySection>, IContextSection
     {
         #region Constructor
 

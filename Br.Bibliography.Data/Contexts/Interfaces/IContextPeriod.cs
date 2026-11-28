@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Entities.Impl.Series;
 
 namespace Br.Bibliography.Data.Contexts.Interfaces
 {
-    public interface IContextPeriod : IContextBase<EntityPeriod>
+    public interface IContextPeriod : IContext<EntityPeriod>
     {
     }
 }

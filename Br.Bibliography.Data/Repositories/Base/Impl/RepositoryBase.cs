@@ -9,13 +9,13 @@ namespace Br.Bibliography.Data.Repositories.Base.Impl
     {
         #region PROPERTIES
 
-        public virtual IContextBase<TEntity> Context { get; init; }
+        public virtual IContext<TEntity> Context { get; init; }
 
         #endregion
 
         #region CONSTRUCTOR
 
-        protected RepositoryBase(IContextBase<TEntity> context) => Context = context;
+        protected RepositoryBase(IContext<TEntity> context) => Context = context;
 
         #endregion
 

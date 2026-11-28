@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 
 namespace Br.Bibliography.Data.Contexts.Impl
 {
-    public class ContextDisclaimer : ContextBase<EntityDisclaimer>, IContextDisclaimer
+    public class ContextDisclaimer : Context<EntityDisclaimer>, IContextDisclaimer
     {
         #region Constructor
 

@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 
 namespace Br.Bibliography.Data.Contexts.Impl
 {
-    public class ContextPeriod : ContextBase<EntityPeriod>, IContextPeriod
+    public class ContextPeriod : Context<EntityPeriod>, IContextPeriod
     {
         #region Constructor
 
