@@ -22,6 +22,8 @@ namespace Br.Bibliography.Util.Constants.Impl
 
         public string DatabaseName => "fluent.db";
 
+        public string RelativePathDatabaseName => "../Br.Bibliography.Data";
+
         #endregion
     }
 }

@@ -8,6 +8,8 @@
 
         string DatabaseName { get; }
 
+        string RelativePathDatabaseName { get; }
+
         #endregion
     }
 }
