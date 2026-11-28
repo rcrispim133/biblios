@@ -1,16 +1,16 @@
 ﻿namespace Br.Bibliography.Data.Exceptions.Base
 {
-    public abstract class Exception : System.Exception, IException
+    public class Exception : System.Exception, IException
     {
         #region Constructor
 
-        protected Exception(string? message) => Message = message ?? string.Empty;
+        protected Exception(string? message) : base(message) { }
 
         #endregion
 
-        #region Properties
+        #region Throw
 
-        public new virtual string? Message { get; init; }
+        public static Exception Throw(string? message) => new Exception(message);
 
         #endregion
     }

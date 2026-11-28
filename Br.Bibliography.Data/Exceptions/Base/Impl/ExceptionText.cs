@@ -2,13 +2,19 @@
 
 namespace Br.Bibliography.Data.Exceptions.Base.Impl
 {
-    public abstract class ExceptionText<TEntity> : ExceptionBase<TEntity>, IExceptionBase<TEntity> where TEntity : class, IExceptionBase<TEntity>, new()
+    public class ExceptionText : ExceptionBase, IExceptionText
     {
         #region Constructor
 
-        protected ExceptionText(TEntity? entity, string? message) : base(entity, message)
+        protected ExceptionText(string? message) : base(message)
         {
         }
+
+        #endregion
+
+        #region Throw
+
+        public new static ExceptionText Throw(string? message) => new ExceptionText(message);
 
         #endregion
     }

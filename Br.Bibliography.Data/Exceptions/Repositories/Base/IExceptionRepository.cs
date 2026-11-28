@@ -1,6 +1,8 @@
-﻿namespace Br.Bibliography.Data.Exceptions.Repositories.Base
+﻿using Br.Bibliography.Data.Exceptions.Base;
+
+namespace Br.Bibliography.Data.Exceptions.Repositories.Base
 {
-    public interface IExceptionRepository
+    public interface IExceptionRepository : IException
     {
     }
 }

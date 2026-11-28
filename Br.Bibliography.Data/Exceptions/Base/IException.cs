@@ -2,10 +2,5 @@
 {
     public interface IException
     {
-        #region Properties
-
-        string? Message { get; init; }
-
-        #endregion
     }
 }

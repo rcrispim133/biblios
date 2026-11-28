@@ -15,7 +15,7 @@ namespace Br.Bibliography.Data.Exceptions.Repositories.Impl.Identity
 
         #region Throw
 
-        public static ExceptionRepositoryUserClaim Throw(string? message) => new ExceptionRepositoryUserClaim(message);
+        public new static ExceptionRepositoryUserClaim Throw(string? message) => new ExceptionRepositoryUserClaim(message);
 
         #endregion
     }

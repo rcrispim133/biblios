@@ -15,7 +15,7 @@ namespace Br.Bibliography.Data.Exceptions.Repositories.Impl.Locals
 
         #region Throw
 
-        public static ExceptionRepositoryCountry Throw(string? message) => new ExceptionRepositoryCountry(message);
+        public new static ExceptionRepositoryCountry Throw(string? message) => new ExceptionRepositoryCountry(message);
 
         #endregion
     }

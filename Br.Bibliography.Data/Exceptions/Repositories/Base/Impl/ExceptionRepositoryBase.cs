@@ -2,13 +2,19 @@
 
 namespace Br.Bibliography.Data.Exceptions.Repositories.Base.Impl
 {
-    public abstract class ExceptionRepositoryBase : Exceptions.Base.Exception, IExceptionRepositoryBase
+    public class ExceptionRepositoryBase : Exceptions.Base.Exception, IExceptionRepositoryBase
     {
         #region Constructor
 
         protected ExceptionRepositoryBase(string? message) : base(message)
         {
         }
+
+        #endregion
+
+        #region Throw
+
+        public new static ExceptionRepositoryBase Throw(string? message) => new ExceptionRepositoryBase(message);
 
         #endregion
     }

@@ -1,22 +1,18 @@
-﻿using Br.Bibliography.Data.Exceptions.Base;
-using Br.Bibliography.Data.Exceptions.Base.Interfaces;
+﻿using Br.Bibliography.Data.Exceptions.Base.Interfaces;
 
 namespace Br.Bibliography.Data.Exceptions.Base.Impl
 {
-    public abstract class ExceptionBase<TEntity> : Exception, IExceptionBase<TEntity> where TEntity : class, IExceptionBase<TEntity>, new()
+    public class ExceptionBase : Exception, IExceptionBase
     {
         #region Constructor
 
-        protected ExceptionBase(TEntity? entity, string? message) : base(message)
-        {
-            Entity = entity;
-        }
+        protected ExceptionBase(string? message) : base(message) { }
 
         #endregion
 
-        #region Entity
+        #region Throw
 
-        public virtual TEntity? Entity { get; init; }
+        public new static ExceptionBase Throw(string? message) => new ExceptionBase(message);
 
         #endregion
     }
