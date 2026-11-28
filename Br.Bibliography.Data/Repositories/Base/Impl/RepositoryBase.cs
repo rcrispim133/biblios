@@ -1,4 +1,5 @@
 ﻿using Br.Bibliography.Data.Contexts.Base.Interfaces;
+using Br.Bibliography.Data.Exceptions.Repositories.Base.Impl;
 using Br.Bibliography.Data.Repositories.Base.Interfaces;
 using Br.Bibliography.Model.Entities.Base.Interfaces;
 
@@ -22,10 +23,14 @@ namespace Br.Bibliography.Data.Repositories.Base.Impl
 
         public TEntity? Create(TEntity? entity)
         {
-            if (entity == null) throw new Exception(); // TODO: Our Exception
+            if (entity == null) throw new Exception();
             var add = Context.DbSet.Add(entity).Entity;
             Context.SaveChanges();
             return add;
+        }
+
+        public void foo()
+        {
         }
 
         #endregion

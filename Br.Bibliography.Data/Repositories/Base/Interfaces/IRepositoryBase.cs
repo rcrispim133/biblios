@@ -1,4 +1,5 @@
 ﻿using Br.Bibliography.Data.Contexts.Base.Interfaces;
+using Br.Bibliography.Data.Exceptions.Repositories.Base.Interfaces;
 using Br.Bibliography.Model.Entities.Base.Interfaces;
 
 namespace Br.Bibliography.Data.Repositories.Base.Interfaces
