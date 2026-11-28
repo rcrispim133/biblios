@@ -20,9 +20,9 @@ namespace Br.Bibliography.Util.Constants.Impl
 
         public int Key => 0;
 
-        public string DatabaseName => "fluent.db";
+        public string DatabaseName => $"database-{DateTime.Now:yyyyMMdd}.db";
 
-        public string RelativePathDatabaseName => "../Br.Bibliography.Data";
+        public string RelativePathDatabaseName => "../Br.Bibliography.Data/Databases/";
 
         #endregion
     }

@@ -19,4 +19,8 @@
     <ProjectReference Include="..\Br.Bibliography.Model\Br.Bibliography.Model.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Databases\" />
+  </ItemGroup>
+
 </Project>
