@@ -27,35 +27,35 @@ namespace Br.Bibliography.Web.Controllers.Impl
         #region CREATE
 
         [HttpPost]
-        public override IPacketUser? HandleCreate([FromBody] EntityUser? entity) => PacketUser.CreatePacket(Repository.Create(entity), HttpStatusCode.OK);
+        public override IPacketUser? HandleCreate([FromBody] EntityUser? entity) => PacketUser.CreatePacket(Repository.Create(entity));
 
         #endregion
 
         #region READ
 
         [HttpGet("{key:int}")]
-        public override IPacketUser? HandleRead(int? key) => PacketUser.CreatePacket(Repository.Read(key), HttpStatusCode.OK);
+        public override IPacketUser? HandleRead(int? key) => PacketUser.CreatePacket(Repository.Read(key));
 
         #endregion
 
         #region UPDATE
 
         [HttpPut]
-        public override IPacketUser? HandleUpdate(int? key, [FromBody] EntityUser? entity) => PacketUser.CreatePacket(Repository.Update(key, entity), HttpStatusCode.OK);
+        public override IPacketUser? HandleUpdate(int? key, [FromBody] EntityUser? entity) => PacketUser.CreatePacket(Repository.Update(key, entity));
 
         #endregion
 
         #region DELETE
 
         [HttpDelete("{key:int}")]
-        public override IPacketUser? HandleDelete(int? key) => PacketUser.CreatePacket(Repository.Delete(key), HttpStatusCode.OK);
+        public override IPacketUser? HandleDelete(int? key) => PacketUser.CreatePacket(Repository.Delete(key));
 
         #endregion
 
         #region ENUMERABLE
 
         [HttpGet]
-        public override IEnumerable<IPacketUser>? HandleEnumerable() => Repository.Enumerable()?.Select(entity => PacketUser.CreatePacket(Repository.Read(entity.Key), HttpStatusCode.OK));
+        public override IEnumerable<IPacketUser>? HandleEnumerable() => Repository.Enumerable()?.Select(entity => PacketUser.CreatePacket(Repository.Read(entity.Key)));
 
         #endregion
     }

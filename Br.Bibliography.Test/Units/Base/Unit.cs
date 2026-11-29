@@ -46,7 +46,7 @@ namespace Br.Bibliography.Test.Units.Base
             // Assert
             Assert.IsNull(packet?.Entity);
             Assert.IsNotNull(packet);
-            Assert.IsTrue(packet.HttpStatusCode == HttpStatusCode.BadRequest.ParseFromEnum());
+            Assert.IsTrue(packet.HttpStatusCode == HttpStatusCode.BadRequest.ParseFromEnum(), $"HttpStatusCode: {packet.HttpStatusCode}");
         }
 
         [TestMethod]

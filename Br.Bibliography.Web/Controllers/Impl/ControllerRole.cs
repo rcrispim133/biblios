@@ -8,7 +8,6 @@ using Br.Bibliography.Web.Controllers.Interfaces;
 using Br.Bibliography.Web.Packets.Impl;
 using Br.Bibliography.Web.Packets.Interfaces;
 using Microsoft.AspNetCore.Mvc;
-using System.Net;
 
 namespace Br.Bibliography.Web.Controllers.Impl
 {
@@ -27,35 +26,35 @@ namespace Br.Bibliography.Web.Controllers.Impl
         #region CREATE
 
         [HttpPost]
-        public override IPacketRole? HandleCreate([FromBody] EntityRole? entity) => PacketRole.CreatePacket(Repository.Create(entity), HttpStatusCode.OK);
+        public override IPacketRole? HandleCreate([FromBody] EntityRole? entity) => PacketRole.CreatePacket(Repository.Create(entity));
 
         #endregion
 
         #region READ
 
         [HttpGet("{key:int}")]
-        public override IPacketRole? HandleRead(int? key) => PacketRole.CreatePacket(Repository.Read(key), HttpStatusCode.OK);
+        public override IPacketRole? HandleRead(int? key) => PacketRole.CreatePacket(Repository.Read(key));
 
         #endregion
 
         #region UPDATE
 
         [HttpPut]
-        public override IPacketRole? HandleUpdate(int? key, [FromBody] EntityRole? entity) => PacketRole.CreatePacket(Repository.Update(key, entity), HttpStatusCode.OK);
+        public override IPacketRole? HandleUpdate(int? key, [FromBody] EntityRole? entity) => PacketRole.CreatePacket(Repository.Update(key, entity));
 
         #endregion
 
         #region DELETE
 
         [HttpDelete("{key:int}")]
-        public override IPacketRole? HandleDelete(int? key) => PacketRole.CreatePacket(Repository.Delete(key), HttpStatusCode.OK);
+        public override IPacketRole? HandleDelete(int? key) => PacketRole.CreatePacket(Repository.Delete(key));
 
         #endregion
 
         #region ENUMERABLE
 
         [HttpGet]
-        public override IEnumerable<IPacketRole>? HandleEnumerable() => Repository.Enumerable()?.Select(entity => PacketRole.CreatePacket(Repository.Read(entity.Key), HttpStatusCode.OK));
+        public override IEnumerable<IPacketRole>? HandleEnumerable() => Repository.Enumerable()?.Select(entity => PacketRole.CreatePacket(Repository.Read(entity.Key)));
 
         #endregion
     }

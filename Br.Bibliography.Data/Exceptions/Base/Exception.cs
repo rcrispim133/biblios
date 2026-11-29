@@ -6,7 +6,7 @@ namespace Br.Bibliography.Data.Exceptions.Base
     {
         #region CONSTRUCTOR
 
-        protected Exception(TEntity? entity) : base(string.Empty) 
+        protected Exception(TEntity? entity, string? message) : base(message) 
         {
             Entity = entity;
         }

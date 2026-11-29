@@ -7,7 +7,7 @@ namespace Br.Bibliography.Data.Exceptions.Testing.Base
     {
         #region Constructor
 
-        protected ExceptionTesting(TEntity? entity) : base(entity)
+        protected ExceptionTesting(TEntity? entity, string? message) : base(entity, message)
         {
         }
 

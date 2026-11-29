@@ -8,7 +8,7 @@ namespace Br.Bibliography.Data.Exceptions.Repositories.Impl
     {
         #region CONSTRUCTOR
 
-        private ExceptionRepositoryCountry(EntityCountry? entity) : base(entity)
+        private ExceptionRepositoryCountry(EntityCountry? entity, string? message) : base(entity, message)
         {
         }
 
@@ -16,7 +16,7 @@ namespace Br.Bibliography.Data.Exceptions.Repositories.Impl
 
         #region THROW
 
-        public static ExceptionRepositoryCountry Throw() => new ExceptionRepositoryCountry(null); // TODO: MESSAGE
+        public static ExceptionRepositoryCountry CreateException(EntityCountry? entity, string? message) => new ExceptionRepositoryCountry(entity, message); // TODO: MESSAGE
 
         #endregion
     }

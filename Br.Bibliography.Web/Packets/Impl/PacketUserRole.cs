@@ -1,4 +1,5 @@
-﻿using Br.Bibliography.Model.Entities.Impl;
+﻿using Br.Bibliography.Data.Exceptions.Packets.Impl;
+using Br.Bibliography.Model.Entities.Impl;
 using Br.Bibliography.Web.Packets.Base;
 using Br.Bibliography.Web.Packets.Interfaces;
 using System.Net;
@@ -9,7 +10,7 @@ namespace Br.Bibliography.Web.Packets.Impl
     {
         #region CONSTRUCTOR
 
-        private PacketUserRole(EntityUserRole? payload, HttpStatusCode httpStatusCode) : base(payload, httpStatusCode)
+        private PacketUserRole(EntityUserRole? entity, HttpStatusCode httpStatusCode, string? message, ExceptionPacketUserRole exception) : base(entity, httpStatusCode, message, exception)
         {
         }
 
@@ -17,7 +18,13 @@ namespace Br.Bibliography.Web.Packets.Impl
 
         #region FACTORY
 
-        public static IPacketUserRole CreatePacket(EntityUserRole? payload, HttpStatusCode httpStatusCode) => new PacketUserRole(payload, httpStatusCode);
+        private static IPacketUserRole CreatePacket(EntityUserRole? entity, HttpStatusCode httpStatusCode, string? message, ExceptionPacketUserRole? exception) => new PacketUserRole(entity, httpStatusCode, message, exception);
+
+        public static IPacketUserRole CreatePacket(EntityUserRole? entity) => CreatePacket(entity, System.Net.HttpStatusCode.OK, string.Empty, null);
+
+        public static IPacketUserRole CreatePacket(string? message, ExceptionPacketUserRole? exception) => CreatePacket(null, System.Net.HttpStatusCode.InternalServerError, message, exception);
+
+        public static IPacketUserRole CreatePacket(ExceptionPacketUserRole? exception) => CreatePacket(string.Empty, exception);
 
         #endregion
     }

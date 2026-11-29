@@ -8,7 +8,6 @@ using Br.Bibliography.Web.Controllers.Interfaces;
 using Br.Bibliography.Web.Packets.Impl;
 using Br.Bibliography.Web.Packets.Interfaces;
 using Microsoft.AspNetCore.Mvc;
-using System.Net;
 
 namespace Br.Bibliography.Web.Controllers.Impl
 {
@@ -33,35 +32,35 @@ namespace Br.Bibliography.Web.Controllers.Impl
         #region CREATE
 
         [HttpPost]
-        public override IPacketCountry? HandleCreate([FromBody]EntityCountry? entity) => PacketCountry.CreatePacket(Repository.Create(entity), HttpStatusCode.OK);
+        public override IPacketCountry? HandleCreate([FromBody]EntityCountry? entity) => PacketCountry.CreatePacket(Repository.Create(entity));
 
         #endregion
 
         #region READ
 
         [HttpGet("{key:int}")]
-        public override IPacketCountry? HandleRead(int? key) => PacketCountry.CreatePacket(Repository.Read(key), HttpStatusCode.OK);
+        public override IPacketCountry? HandleRead(int? key) => PacketCountry.CreatePacket(Repository.Read(key));
 
         #endregion
 
         #region UPDATE
 
         [HttpPut]
-        public override IPacketCountry? HandleUpdate(int? key, [FromBody] EntityCountry? entity) => PacketCountry.CreatePacket(Repository.Update(key, entity), HttpStatusCode.OK);
+        public override IPacketCountry? HandleUpdate(int? key, [FromBody] EntityCountry? entity) => PacketCountry.CreatePacket(Repository.Update(key, entity));
 
         #endregion
 
         #region DELETE
 
         [HttpDelete("{key:int}")]
-        public override IPacketCountry? HandleDelete(int? key) => PacketCountry.CreatePacket(Repository.Delete(key), HttpStatusCode.OK);
+        public override IPacketCountry? HandleDelete(int? key) => PacketCountry.CreatePacket(Repository.Delete(key));
 
         #endregion
 
         #region ENUMERABLE
 
         [HttpGet]
-        public override IEnumerable<IPacketCountry>? HandleEnumerable() => Repository.Enumerable()?.Select(entity => PacketCountry.CreatePacket(Repository.Read(entity.Key), HttpStatusCode.OK));
+        public override IEnumerable<IPacketCountry>? HandleEnumerable() => Repository.Enumerable()?.Select(entity => PacketCountry.CreatePacket(Repository.Read(entity.Key)));
 
         #endregion
     }

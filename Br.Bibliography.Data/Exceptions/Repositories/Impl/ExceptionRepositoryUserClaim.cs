@@ -8,7 +8,7 @@ namespace Br.Bibliography.Data.Exceptions.Repositories.Impl
     {
         #region CONSTRUCTOR
 
-        protected ExceptionRepositoryUserClaim(EntityUserClaim? entity) : base(entity)
+        protected ExceptionRepositoryUserClaim(EntityUserClaim? entity, string? message) : base(entity, message)
         {
         }
 
@@ -16,7 +16,7 @@ namespace Br.Bibliography.Data.Exceptions.Repositories.Impl
 
         #region THROW
 
-        public static ExceptionRepositoryUserClaim Throw() => new ExceptionRepositoryUserClaim(null);
+        public static ExceptionRepositoryUserClaim CreateException(EntityUserClaim? entity, string? message) => new ExceptionRepositoryUserClaim(entity, message);
 
         #endregion
     }

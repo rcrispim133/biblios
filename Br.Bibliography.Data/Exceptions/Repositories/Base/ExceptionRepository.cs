@@ -7,7 +7,7 @@ namespace Br.Bibliography.Data.Exceptions.Repositories.Base
     {
         #region CONSTRUCTOR
 
-        protected ExceptionRepository(TEntity? entity) : base(entity)
+        protected ExceptionRepository(TEntity? entity, string? message) : base(entity, message)
         {
         }
 

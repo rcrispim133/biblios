@@ -8,7 +8,7 @@ namespace Br.Bibliography.Data.Exceptions.Repositories.Impl
     {
         #region CONSTRUCTOR
 
-        private ExceptionRepositoryUserRole(EntityUserRole? entity) : base(entity)
+        private ExceptionRepositoryUserRole(EntityUserRole? entity, string? message) : base(entity, message)
         {
         }
 
@@ -16,7 +16,7 @@ namespace Br.Bibliography.Data.Exceptions.Repositories.Impl
 
         #region THROW
 
-        public static ExceptionRepositoryUserRole Throw() => new ExceptionRepositoryUserRole(null);
+        public static ExceptionRepositoryUserRole CreateException(EntityUserRole? entity, string? message) => new ExceptionRepositoryUserRole(entity, message);
 
         #endregion
     }

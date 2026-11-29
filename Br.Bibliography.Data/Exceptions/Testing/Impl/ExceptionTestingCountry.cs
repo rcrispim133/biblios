@@ -8,15 +8,15 @@ namespace Br.Bibliography.Data.Exceptions.Testing.Impl
     {
         #region CONSTRUCTOR
 
-        protected ExceptionTestingCountry(EntityCountry? entity) : base(entity)
+        protected ExceptionTestingCountry(EntityCountry? entity, string? message) : base(entity, message)
         {
         }
 
         #endregion
 
-        #region THROW // TODO: MESSAGE
+        #region THROW
 
-        public static ExceptionTestingCountry Throw() => new ExceptionTestingCountry(null);
+        public static ExceptionTestingCountry CreateException(EntityCountry? entity, string? message) => new ExceptionTestingCountry(entity, message);
 
         #endregion
     }
