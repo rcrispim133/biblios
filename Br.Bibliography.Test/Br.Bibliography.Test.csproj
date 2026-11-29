@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnableMSTestRunner>true</EnableMSTestRunner>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MSTest" Version="4.2.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Br.Bibliography.Data\Br.Bibliography.Data.csproj" />
+    <ProjectReference Include="..\Br.Bibliography.Handle\Br.Bibliography.Handle.csproj" />
+    <ProjectReference Include="..\Br.Bibliography.Model\Br.Bibliography.Model.csproj" />
+    <ProjectReference Include="..\Br.Bibliography.Util\Br.Bibliography.Util.csproj" />
+    <ProjectReference Include="..\Br.Bibliography.Web\Br.Bibliography.Web.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
+  </ItemGroup>
+
+</Project>

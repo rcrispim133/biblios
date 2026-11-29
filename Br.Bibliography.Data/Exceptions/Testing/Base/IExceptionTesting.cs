@@ -2,7 +2,7 @@
 
 namespace Br.Bibliography.Data.Exceptions.Testing.Base
 {
-    public interface IExceptionTesting : IException
+    public interface IExceptionTesting<TEntity> : IException<TEntity> where TEntity : class
     {
     }
 }

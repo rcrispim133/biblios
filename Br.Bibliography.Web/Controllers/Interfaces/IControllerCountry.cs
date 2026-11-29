@@ -1,6 +1,6 @@
 ﻿using Br.Bibliography.Model.Entities.Impl;
 using Br.Bibliography.Web.Controllers.Base;
-using Br.Bibliography.Web.Packets.Impl.Locals;
+using Br.Bibliography.Web.Packets.Impl;
 
 namespace Br.Bibliography.Web.Controllers.Interfaces
 {

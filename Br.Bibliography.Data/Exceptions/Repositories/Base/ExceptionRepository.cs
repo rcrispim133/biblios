@@ -1,6 +1,15 @@
-﻿namespace Br.Bibliography.Data.Exceptions.Repositories.Base
+﻿using Br.Bibliography.Data.Exceptions.Base;
+
+namespace Br.Bibliography.Data.Exceptions.Repositories.Base
 {
-    public class ExceptionRepository : Exception, IExceptionRepository
+    public abstract class ExceptionRepository<TEntity> : Exception<TEntity>, IExceptionRepository<TEntity> where TEntity : class
     {
+        #region CONSTRUCTOR
+
+        protected ExceptionRepository(TEntity? entity) : base(entity)
+        {
+        }
+
+        #endregion
     }
 }

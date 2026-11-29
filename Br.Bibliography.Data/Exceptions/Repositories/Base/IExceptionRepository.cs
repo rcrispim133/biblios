@@ -2,7 +2,7 @@
 
 namespace Br.Bibliography.Data.Exceptions.Repositories.Base
 {
-    public interface IExceptionRepository : IException
+    public interface IExceptionRepository<TEntity> : IException<TEntity> where TEntity : class
     {
     }
 }

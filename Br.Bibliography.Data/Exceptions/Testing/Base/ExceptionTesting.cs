@@ -2,19 +2,13 @@
 
 namespace Br.Bibliography.Data.Exceptions.Testing.Base
 {
-    public class ExceptionTesting : Exceptions.Base.Exception, IExceptionRepository
+    public abstract class ExceptionTesting<TEntity> : Exceptions.Base.Exception<TEntity>, IExceptionRepository<TEntity> where TEntity : class
     {
         #region Constructor
 
-        protected ExceptionTesting(string? message) : base(message)
+        protected ExceptionTesting(TEntity? entity) : base(entity)
         {
         }
-
-        #endregion
-
-        #region Throw
-
-        public new static ExceptionTesting Throw(string? message) => new ExceptionTesting(message);
 
         #endregion
     }

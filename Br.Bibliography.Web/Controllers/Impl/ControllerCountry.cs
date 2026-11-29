@@ -1,12 +1,11 @@
 ﻿using Br.Bibliography.Data.Contexts.Base;
 using Br.Bibliography.Data.Contexts.Impl;
-using Br.Bibliography.Data.Repositories.Base.Interfaces;
-using Br.Bibliography.Data.Repositories.Impl.Locals;
-using Br.Bibliography.Data.Repositories.Interfaces.Locals;
+using Br.Bibliography.Data.Repositories.Impl;
+using Br.Bibliography.Data.Repositories.Interfaces;
 using Br.Bibliography.Model.Entities.Impl;
 using Br.Bibliography.Web.Controllers.Base;
 using Br.Bibliography.Web.Controllers.Interfaces;
-using Br.Bibliography.Web.Packets.Impl.Locals;
+using Br.Bibliography.Web.Packets.Impl;
 using Microsoft.AspNetCore.Mvc;
 using System.Net;
 
@@ -16,20 +15,17 @@ namespace Br.Bibliography.Web.Controllers.Impl
     [Route("api/country")]
     public class ControllerCountry : Controller<EntityCountry, PacketCountry>, IControllerCountry
     {
-        #region PROPERTIES
+        #region CONSTRUCTORS
 
-        public required override IRepositoryBase<EntityCountry> Repository { get; init; }
+        private ControllerCountry(IRepositoryCountry repository) : base(repository) { }
+
+        public ControllerCountry(Context context) : this(RepositoryCountry.Factory(ContextCountry.Factory(context))) { }
 
         #endregion
 
-        #region CONSTRUCTOR
+        #region FACTORY
 
-        private ControllerCountry(IRepositoryCountry repository)
-        {
-            Repository = repository;
-        }
-
-        public ControllerCountry(Context context) : this(RepositoryCountry.Factory(ContextCountry.Factory(context))) { }
+        public static ControllerCountry Factory(Context context) => new(context);
 
         #endregion
 

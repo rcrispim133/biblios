@@ -1,13 +1,12 @@
 ﻿using Br.Bibliography.Data.Contexts.Base;
 using Br.Bibliography.Data.Contexts.Impl;
-using Br.Bibliography.Data.Repositories.Base.Interfaces;
-using Br.Bibliography.Data.Repositories.Impl.Identity;
-using Br.Bibliography.Data.Repositories.Interfaces.Identity;
+using Br.Bibliography.Data.Repositories.Impl;
+using Br.Bibliography.Data.Repositories.Interfaces;
 using Br.Bibliography.Model.Entities.Impl;
 using Br.Bibliography.Web.Controllers.Base;
 using Br.Bibliography.Web.Controllers.Interfaces;
-using Br.Bibliography.Web.Packets.Impl.Identity;
-using Br.Bibliography.Web.Packets.Interfaces.Identity;
+using Br.Bibliography.Web.Packets.Impl;
+using Br.Bibliography.Web.Packets.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using System.Net;
 
@@ -17,18 +16,9 @@ namespace Br.Bibliography.Web.Controllers.Impl
     [Route("api/role")]
     public class ControllerRole : Controller<EntityRole, IPacketRole>, IControllerRole
     {
-        #region PROPERTIES
-
-        public required override IRepositoryBase<EntityRole> Repository { get; init; }
-
-        #endregion
-
         #region CONSTRUCTOR
 
-        private ControllerRole(IRepositoryRole repository)
-        {
-            Repository = repository;
-        }
+        private ControllerRole(IRepositoryRole repository) : base (repository) { }
 
         public ControllerRole(Context context) : this(RepositoryRole.Factory(ContextRole.Factory(context))) { }
 

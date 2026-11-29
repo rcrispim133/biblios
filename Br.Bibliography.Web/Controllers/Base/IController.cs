@@ -1,4 +1,4 @@
-﻿using Br.Bibliography.Data.Repositories.Base.Interfaces;
+﻿using Br.Bibliography.Data.Repositories.Base;
 using Br.Bibliography.Web.Packets.Base;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,7 +10,7 @@ namespace Br.Bibliography.Web.Controllers.Base
     {
         #region PROPERTIES
 
-        IRepositoryBase<TEntity> Repository { get; init; }
+        IRepository<TEntity> Repository { get; init; }
 
         #endregion
 

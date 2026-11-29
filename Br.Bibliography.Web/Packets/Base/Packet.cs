@@ -3,29 +3,23 @@ using System.Net;
 
 namespace Br.Bibliography.Web.Packets.Base
 {
-    public abstract class Packet<TPayload> : IPacket<TPayload> where TPayload : class
+    public abstract class Packet<TEntity> : IPacket<TEntity> where TEntity : class
     {
-        #region Constructor
+        #region CONSTRUCTOR
 
-        protected Packet(TPayload? payload, HttpStatusCode httpStatusCode)
+        protected Packet(TEntity? entity, HttpStatusCode httpStatusCode)
         {
             HttpStatusCode = httpStatusCode.ParseFromEnum();
-            Payload = payload;
+            Entity = entity;
         }
 
         #endregion
 
-        #region Properties
+        #region PROPERTIES
 
         public virtual int HttpStatusCode { get; init; }
 
-        public virtual TPayload? Payload { get; init; }
-
-        #endregion
-
-        #region Factory
-
-        public static IPacket<TPayload> Factory<TPacket>(TPayload? payload, HttpStatusCode code) where TPacket : class, IPacket<TPayload>, new() => new TPacket();
+        public virtual TEntity? Entity { get; init; }
 
         #endregion
     }

@@ -1,16 +1,19 @@
 ﻿namespace Br.Bibliography.Data.Exceptions.Base
 {
-    public class Exception : System.Exception, IException
+    public abstract class Exception<TEntity> : System.Exception, IException<TEntity> where TEntity : class
     {
-        #region Constructor
+        #region CONSTRUCTOR
 
-        protected Exception(string? message) : base(message) { }
+        protected Exception(TEntity? entity) : base(string.Empty) 
+        {
+            Entity = entity;
+        }
 
         #endregion
 
-        #region Throw
+        #region PROPERTIES
 
-        public static Exception Throw(string? message) => new Exception(message);
+        public virtual TEntity? Entity { get; init; }
 
         #endregion
     }

@@ -1,12 +1,12 @@
 ﻿namespace Br.Bibliography.Web.Packets.Base
 {
-    public interface IPacket<TPayload> where TPayload : class
+    public interface IPacket<TEntity> where TEntity : class
     {
-        #region Properties
+        #region PROPERTIES
 
         int HttpStatusCode { get; init; }
 
-        TPayload? Payload { get; init; }
+        TEntity? Entity { get; init; }
 
         #endregion
     }

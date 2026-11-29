@@ -1,4 +1,4 @@
-﻿using Br.Bibliography.Data.Repositories.Base.Interfaces;
+﻿using Br.Bibliography.Data.Repositories.Base;
 using Br.Bibliography.Web.Packets.Base;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,9 +10,18 @@ namespace Br.Bibliography.Web.Controllers.Base
         where TPacket : IPacket<TEntity>
         where TEntity : class
     {
+        #region CONSTRUCTOR
+
+        protected Controller(IRepository<TEntity> repository)
+        {
+            Repository = repository;
+        }
+
+        #endregion
+
         #region PROPERTIES
 
-        public abstract IRepositoryBase<TEntity> Repository { get; init; }
+        public virtual IRepository<TEntity> Repository { get; init; }
 
         #endregion
 
