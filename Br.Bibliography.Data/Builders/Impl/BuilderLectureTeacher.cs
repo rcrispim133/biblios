@@ -1,15 +1,38 @@
-﻿using Br.Bibliography.Data.Builders.Interfaces;
-using Br.Bibliography.Model.Entities.Impl.Duo;
+﻿using Br.Bibliography.Data.Builders.Base;
+using Br.Bibliography.Model.Entities.Impl;
 using Br.Bibliography.Util.Constants.Base;
 using Br.Bibliography.Util.Fluent.Base;
 using Microsoft.EntityFrameworkCore;
 
-
 namespace Br.Bibliography.Data.Builders.Impl
 {
-    public class BuilderLectureTeacher : Base.Builder, IBuilderLectureTeacher
+    public class BuilderLectureTeacher : Base.Builder
     {
+        #region Constructor
+
+        private BuilderLectureTeacher() { }
+
+        #endregion
+
+        #region Factory
+
+        private static IBuilder Factory() => new BuilderLectureTeacher();
+
+        #endregion
+
+        #region Singleton
+
+        private static IBuilder? _builder = null;
+
+        public static IBuilder Singleton => _builder = _builder ?? Factory();
+
+        #endregion
+
+        #region Fluent
+
         public override string[] EntityNameParts => [Constant.Base.LECTURE, Constant.Base.TEACHER];
+
+        #endregion
 
         public override void Build(ModelBuilder builder)
         {

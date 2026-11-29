@@ -2,6 +2,5 @@
 {
     public abstract class Entity : IEntity
     {
-        public int? Key { get; init; }
     }
 }

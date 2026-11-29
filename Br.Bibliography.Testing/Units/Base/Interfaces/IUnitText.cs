@@ -1,16 +1,15 @@
-﻿using Br.Bibliography.Model.Entities.Base.Impl;
-using Br.Bibliography.Testing.Records.Base.Interfaces;
-using Br.Bibliography.Web.Controllers.Base.Interfaces;
-using Br.Bibliography.Web.Packets.Base.Interfaces;
+﻿using Br.Bibliography.Testing.Records.Base;
+using Br.Bibliography.Web.Controllers.Base;
+using Br.Bibliography.Web.Packets.Base;
 
 namespace Br.Bibliography.Testing.Units.Base.Interfaces
 {
     public interface IUnitText<TEntity, TRecord, TPacket, TController> : 
         IUnitBase<TEntity, TRecord, TPacket, TController>
-            where TController : IControllerBase<TEntity, TPacket>
-            where TPacket : IPacketBase<TEntity>
-            where TRecord : IRecordBase<TEntity>
-            where TEntity : EntityBase<TEntity>, new ()
+            where TController : IController<TEntity, TPacket>
+            where TPacket : IPacket<TEntity>
+            where TRecord : IRecord<TEntity, TPacket>
+            where TEntity : class
     {
 
         #region Success

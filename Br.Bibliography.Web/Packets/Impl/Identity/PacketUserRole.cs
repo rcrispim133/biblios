@@ -1,11 +1,11 @@
-﻿using Br.Bibliography.Model.Entities.Impl.Identity;
-using Br.Bibliography.Web.Packets.Base.Impl;
+﻿using Br.Bibliography.Model.Entities.Impl;
+using Br.Bibliography.Web.Packets.Base;
 using Br.Bibliography.Web.Packets.Interfaces.Identity;
 using System.Net;
 
 namespace Br.Bibliography.Web.Packets.Impl.Identity
 {
-    public class PacketUserRole : PacketBase<EntityUserRole, IPacketUserRole>, IPacketUserRole
+    public class PacketUserRole : Packet<EntityUserRole>, IPacketUserRole
     {
         #region Constructor
 

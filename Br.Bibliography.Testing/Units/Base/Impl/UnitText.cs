@@ -1,20 +1,19 @@
 ﻿using Br.Bibliography.Data.Exceptions.Testing.Impl.Series;
-using Br.Bibliography.Model.Entities.Base.Impl;
-using Br.Bibliography.Testing.Records.Base.Interfaces;
+using Br.Bibliography.Testing.Records.Base;
 using Br.Bibliography.Testing.Units.Base.Interfaces;
 using Br.Bibliography.Util.Constants.Base;
-using Br.Bibliography.Web.Controllers.Base.Interfaces;
-using Br.Bibliography.Web.Packets.Base.Interfaces;
+using Br.Bibliography.Web.Controllers.Base;
+using Br.Bibliography.Web.Packets.Base;
 
 namespace Br.Bibliography.Testing.Units.Base.Impl
 {
     public abstract class UnitText<TEntity, TRecord, TPacket, TController> :
         UnitBase<TEntity, TRecord, TPacket, TController>,
         IUnitText<TEntity, TRecord, TPacket, TController>
-        where TController : IControllerText<TEntity, TPacket>
-            where TPacket : IPacketText<TEntity>
-            where TRecord : IRecordText<TEntity>
-            where TEntity : EntityText<TEntity>, new()
+        where TController : IController<TEntity, TPacket>
+            where TPacket : IPacket<TEntity>
+            where TRecord : IRecord<TEntity, TPacket>
+            where TEntity : class
     {
         protected UnitText(TController controller, TRecord record) : base(controller, record)
         {

@@ -3,11 +3,15 @@ using System.Net;
 
 namespace Br.Bibliography.Web.Packets.Base
 {
-    public abstract class Packet : IPacket
+    public abstract class Packet<TPayload> : IPacket<TPayload> where TPayload : class
     {
         #region Constructor
 
-        protected Packet(HttpStatusCode httpStatusCode) => HttpStatusCode = httpStatusCode.ParseFromEnum();
+        protected Packet(TPayload? payload, HttpStatusCode httpStatusCode)
+        {
+            HttpStatusCode = httpStatusCode.ParseFromEnum();
+            Payload = payload;
+        }
 
         #endregion
 
@@ -15,11 +19,13 @@ namespace Br.Bibliography.Web.Packets.Base
 
         public virtual int HttpStatusCode { get; init; }
 
+        public virtual TPayload? Payload { get; init; }
+
         #endregion
 
         #region Factory
 
-        public static IPacket Factory<TPacket>(HttpStatusCode code) where TPacket : class, IPacket, new() => new TPacket();
+        public static IPacket<TPayload> Factory<TPacket>(TPayload? payload, HttpStatusCode code) where TPacket : class, IPacket<TPayload>, new() => new TPacket();
 
         #endregion
     }

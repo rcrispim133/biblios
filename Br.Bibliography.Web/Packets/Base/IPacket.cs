@@ -1,12 +1,12 @@
-﻿using System.Net;
-
-namespace Br.Bibliography.Web.Packets.Base
+﻿namespace Br.Bibliography.Web.Packets.Base
 {
-    public interface IPacket
+    public interface IPacket<TPayload> where TPayload : class
     {
         #region Properties
 
         int HttpStatusCode { get; init; }
+
+        TPayload? Payload { get; init; }
 
         #endregion
     }

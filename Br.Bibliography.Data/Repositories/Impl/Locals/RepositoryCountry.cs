@@ -1,7 +1,7 @@
 ﻿using Br.Bibliography.Data.Contexts.Interfaces;
 using Br.Bibliography.Data.Repositories.Base.Impl;
 using Br.Bibliography.Data.Repositories.Interfaces.Locals;
-using Br.Bibliography.Model.Entities.Impl.Locals;
+using Br.Bibliography.Model.Entities.Impl;
 
 namespace Br.Bibliography.Data.Repositories.Impl.Locals
 {

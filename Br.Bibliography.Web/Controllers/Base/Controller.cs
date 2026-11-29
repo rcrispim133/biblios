@@ -1,14 +1,60 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Br.Bibliography.Data.Repositories.Base.Interfaces;
+using Br.Bibliography.Web.Packets.Base;
+using Microsoft.AspNetCore.Mvc;
 
 namespace Br.Bibliography.Web.Controllers.Base
 {
-    public abstract class Controller : ControllerBase, IController
+    public abstract class Controller<TEntity, TPacket> :
+        ControllerBase,
+        IController<TEntity, TPacket>
+        where TPacket : IPacket<TEntity>
+        where TEntity : class
     {
+        #region PROPERTIES
+
+        public abstract IRepositoryBase<TEntity> Repository { get; init; }
+
+        #endregion
+
+        #region CREATE
+
+        public abstract TPacket? HandleCreate(TEntity? entity);
+
+        #endregion
+
+        #region READ
+
+        public abstract TPacket? HandleRead(int? key);
+
+        #endregion
+
+        #region UPDATE
+
+        public abstract TPacket? HandleUpdate(int? key, TEntity? entity);
+
+        #endregion
+
+        #region DELETE
+
+        public abstract TPacket? HandleDelete(int? key);
+
+        #endregion
+
+        #region ENUMERABLE
+
+        public abstract IEnumerable<TPacket>? HandleEnumerable();
+
+        #endregion
+
+        #region OPTIONS
+
         [HttpOptions]
         public IActionResult HandleOptions()
         {
             Response.Headers.Append("Allow", "GET, POST, PUT, DELETE, OPTIONS");
             return Ok();
         }
+
+        #endregion
     }
 }

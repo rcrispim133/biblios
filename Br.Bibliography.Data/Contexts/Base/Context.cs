@@ -1,19 +1,12 @@
 ﻿using Br.Bibliography.Data.Builders.Base;
 using Br.Bibliography.Data.Builders.Impl;
-using Br.Bibliography.Model.Entities.Impl.Alumni;
-using Br.Bibliography.Model.Entities.Impl.Biblio;
-using Br.Bibliography.Model.Entities.Impl.Duo;
-using Br.Bibliography.Model.Entities.Impl.Entitled;
-using Br.Bibliography.Model.Entities.Impl.Identity;
-using Br.Bibliography.Model.Entities.Impl.Locals;
-using Br.Bibliography.Model.Entities.Impl.Sector;
-using Br.Bibliography.Model.Entities.Impl.Series;
+using Br.Bibliography.Model.Entities.Impl;
 using Br.Bibliography.Util.Constants.Base;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
-using EntityState = Br.Bibliography.Model.Entities.Impl.Locals.EntityState;
+using EntityState = Br.Bibliography.Model.Entities.Impl.EntityState;
 
 namespace Br.Bibliography.Data.Contexts.Base
 {
@@ -94,53 +87,47 @@ namespace Br.Bibliography.Data.Contexts.Base
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
-
-            IBuilder[] modelers = [
-                    new BuilderAuthor(),
-                    new BuilderBiblio(),
-                    new BuilderBiblioAuthor(),
-                    new BuilderBiblioImage(),
-                    new BuilderBiblioLecture(),
-                    new BuilderCity(),
-                    new BuilderCountry(),
-                    new BuilderCourse(),
-                    new BuilderCredit(),
-                    new BuilderCycle(),
-                    new BuilderDetail(),
-                    new BuilderDetail(),
-                    new BuilderDisclaimer(),
-                    new BuilderDuration(),
-                    new BuilderEdition(),
-                    new BuilderEffort(),
-                    new BuilderImage(),
-                    new BuilderLanguage(),
-                    new BuilderLecture(),
-                    new BuilderLectureCourse(),
-                    new BuilderLecturePre(),
-                    new BuilderLectureTeacher(),
-                    new BuilderLine(),
-                    new BuilderPeriod(),
-                    new BuilderPre(),
-                    new BuilderPublisher(),
-                    new BuilderRole(),
-                    new BuilderSection(),
-                    new BuilderState(),
-                    new BuilderTeacher(),
-                    new BuilderTitle(),
-                    new BuilderTitleBiblio(),
-                    new BuilderTitleUrl(),
-                    new BuilderType(),
-                    new BuilderUnit(),
-                    new BuilderUrl(),
-                    new BuilderUser(),
-                    new BuilderUserClaim(),
-                    new BuilderUserRole(),
-                    new BuilderWork(),
-                    new BuilderYear()
-                ];
-
-            foreach (var modeler in modelers)
-                modeler.Build(builder);
+            BuilderAuthor.Singleton.Build(builder);
+            BuilderBiblio.Singleton.Build(builder);
+            BuilderBiblioAuthor.Singleton.Build(builder);
+            BuilderBiblioImage.Singleton.Build(builder);
+            BuilderBiblioLecture.Singleton.Build(builder);
+            BuilderCity.Singleton.Build(builder);
+            BuilderCountry.Singleton.Build(builder);
+            BuilderCourse.Singleton.Build(builder);
+            BuilderCredit.Singleton.Build(builder);
+            BuilderCycle.Singleton.Build(builder);
+            BuilderDetail.Singleton.Build(builder);
+            BuilderDetail.Singleton.Build(builder);
+            BuilderDisclaimer.Singleton.Build(builder);
+            BuilderDuration.Singleton.Build(builder);
+            BuilderEdition.Singleton.Build(builder);
+            BuilderEffort.Singleton.Build(builder);
+            BuilderImage.Singleton.Build(builder);
+            BuilderLanguage.Singleton.Build(builder);
+            BuilderLecture.Singleton.Build(builder);
+            BuilderLectureCourse.Singleton.Build(builder);
+            BuilderLecturePre.Singleton.Build(builder);
+            BuilderLectureTeacher.Singleton.Build(builder);
+            BuilderLine.Singleton.Build(builder);
+            BuilderPeriod.Singleton.Build(builder);
+            BuilderPre.Singleton.Build(builder);
+            BuilderPublisher.Singleton.Build(builder);
+            BuilderRole.Singleton.Build(builder);
+            BuilderSection.Singleton.Build(builder);
+            BuilderState.Singleton.Build(builder);
+            BuilderTeacher.Singleton.Build(builder);
+            BuilderTitle.Singleton.Build(builder);
+            BuilderTitleBiblio.Singleton.Build(builder);
+            BuilderTitleUrl.Singleton.Build(builder);
+            BuilderType.Singleton.Build(builder);
+            BuilderUnit.Singleton.Build(builder);
+            BuilderUrl.Singleton.Build(builder);
+            BuilderUser.Singleton.Build(builder);
+            BuilderUserClaim.Singleton.Build(builder);
+            BuilderUserRole.Singleton.Build(builder);
+            BuilderWork.Singleton.Build(builder);
+            BuilderYear.Singleton.Build(builder);
         }
     }
 }

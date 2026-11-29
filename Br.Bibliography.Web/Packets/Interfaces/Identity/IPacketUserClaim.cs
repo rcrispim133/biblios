@@ -1,9 +1,9 @@
-﻿using Br.Bibliography.Model.Entities.Impl.Identity;
-using Br.Bibliography.Web.Packets.Base.Interfaces;
+﻿using Br.Bibliography.Model.Entities.Impl;
+using Br.Bibliography.Web.Packets.Base;
 
 namespace Br.Bibliography.Web.Packets.Interfaces.Identity
 {
-    public interface IPacketUserClaim : IPacketBase<EntityUserClaim>
+    public interface IPacketUserClaim : IPacket<EntityUserClaim>
     {
     }
 }

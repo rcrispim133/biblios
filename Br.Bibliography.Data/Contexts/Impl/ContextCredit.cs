@@ -1,6 +1,6 @@
 ﻿using Br.Bibliography.Data.Contexts.Base;
 using Br.Bibliography.Data.Contexts.Interfaces;
-using Br.Bibliography.Model.Entities.Impl.Alumni;
+using Br.Bibliography.Model.Entities.Impl;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 

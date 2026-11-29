@@ -16,14 +16,297 @@ partial class ContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261128205848_Fixing";
+    public override string LastMigrationId => "20261129014834_Pocos";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
         modelBuilder.HasAnnotation("ProductVersion", "11.0.0");
 
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Alumni.EntityCredit", b =>
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityAuthor", b =>
+            {
+                var key = b.Property<int>("Key")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_author")
+                    .HasColumnOrder(0);
+
+                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
+
+                b.Property<string>("Acronym")
+                    .IsRequired()
+                    .HasMaxLength(8)
+                    .HasColumnType("TEXT")
+                    .HasColumnName("acr_author")
+                    .HasColumnOrder(1);
+
+                b.Property<string>("Text")
+                    .IsRequired()
+                    .HasMaxLength(144)
+                    .HasColumnType("TEXT")
+                    .HasColumnName("txt_author")
+                    .HasColumnOrder(2);
+
+                b.HasKey("Key")
+                    .HasName("pk_key_author");
+
+                b.HasIndex("Key")
+                    .IsUnique()
+                    .HasDatabaseName("idx_key_author");
+
+                b.ToTable("tbl_author");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityBiblio", b =>
+            {
+                var key = b.Property<int>("Key")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_biblio")
+                    .HasColumnOrder(0);
+
+                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
+
+                b.HasKey("Key")
+                    .HasName("pk_key_biblio");
+
+                b.HasIndex("Key")
+                    .IsUnique()
+                    .HasDatabaseName("idx_key_biblio");
+
+                b.ToTable("tbl_biblio");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityBiblioAuthor", b =>
+            {
+                var key = b.Property<int>("Key")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_biblio_author")
+                    .HasColumnOrder(0);
+
+                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
+
+                b.Property<int>("KeyAuthor")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_author")
+                    .HasColumnOrder(2);
+
+                b.Property<int>("KeyBiblio")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_biblio")
+                    .HasColumnOrder(1);
+
+                b.HasKey("Key")
+                    .HasName("pk_key_biblio_author");
+
+                b.HasIndex("Key")
+                    .IsUnique()
+                    .HasDatabaseName("idx_key_biblio_author");
+
+                b.HasIndex("KeyAuthor")
+                    .HasDatabaseName("idx_key_biblio_author_author");
+
+                b.HasIndex("KeyBiblio")
+                    .HasDatabaseName("idx_key_biblio_author_biblio");
+
+                b.ToTable("tbl_biblio_author");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityBiblioImage", b =>
+            {
+                var key = b.Property<int>("Key")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_biblio_image")
+                    .HasColumnOrder(0);
+
+                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
+
+                b.Property<int>("KeyBiblio")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_biblio")
+                    .HasColumnOrder(1);
+
+                b.Property<int>("KeyImage")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_image")
+                    .HasColumnOrder(2);
+
+                b.HasKey("Key")
+                    .HasName("pk_key_biblio_image");
+
+                b.HasIndex("Key")
+                    .IsUnique()
+                    .HasDatabaseName("idx_key_biblio_image");
+
+                b.HasIndex("KeyBiblio")
+                    .HasDatabaseName("idx_key_biblio_image_biblio");
+
+                b.HasIndex("KeyImage")
+                    .HasDatabaseName("idx_key_biblio_image_image");
+
+                b.ToTable("tbl_biblio_image");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityBiblioLecture", b =>
+            {
+                var key = b.Property<int>("Key")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_biblio_lecture")
+                    .HasColumnOrder(0);
+
+                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
+
+                b.Property<int>("KeyBiblio")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_biblio")
+                    .HasColumnOrder(1);
+
+                b.Property<int>("KeyLecture")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_lecture")
+                    .HasColumnOrder(2);
+
+                b.HasKey("Key")
+                    .HasName("pk_key_biblio_lecture");
+
+                b.HasIndex("Key")
+                    .IsUnique()
+                    .HasDatabaseName("idx_key_biblio_lecture");
+
+                b.HasIndex("KeyBiblio")
+                    .HasDatabaseName("idx_key_biblio_lecture_biblio");
+
+                b.HasIndex("KeyLecture")
+                    .HasDatabaseName("idx_key_biblio_lecture_lecture");
+
+                b.ToTable("tbl_biblio_lecture");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityCity", b =>
+            {
+                var key = b.Property<int>("Key")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_city")
+                    .HasColumnOrder(0);
+
+                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
+
+                b.Property<int>("KeyState")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_state")
+                    .HasColumnOrder(1);
+
+                b.Property<string>("Text")
+                    .IsRequired()
+                    .HasMaxLength(144)
+                    .HasColumnType("TEXT")
+                    .HasColumnName("txt_city")
+                    .HasColumnOrder(2);
+
+                b.HasKey("Key")
+                    .HasName("pk_key_city");
+
+                b.HasIndex("Key")
+                    .IsUnique()
+                    .HasDatabaseName("idx_key_city");
+
+                b.HasIndex("KeyState")
+                    .HasDatabaseName("idx_key_city_state");
+
+                b.ToTable("tbl_city");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityCountry", b =>
+            {
+                var key = b.Property<int>("Key")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_country")
+                    .HasColumnOrder(0);
+
+                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
+
+                b.Property<string>("Text")
+                    .IsRequired()
+                    .HasMaxLength(144)
+                    .HasColumnType("TEXT")
+                    .HasColumnName("txt_country")
+                    .HasColumnOrder(1);
+
+                b.HasKey("Key")
+                    .HasName("pk_key_country");
+
+                b.HasIndex("Key")
+                    .IsUnique()
+                    .HasDatabaseName("idx_key_country");
+
+                b.ToTable("tbl_country");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityCourse", b =>
+            {
+                var key = b.Property<int>("Key")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_course")
+                    .HasColumnOrder(0);
+
+                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
+
+                b.Property<int>("KeyCycle")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_cycle")
+                    .HasColumnOrder(3);
+
+                b.Property<int>("KeyDuration")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_duration")
+                    .HasColumnOrder(4);
+
+                b.Property<int>("KeyPeriod")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_period")
+                    .HasColumnOrder(2);
+
+                b.Property<int>("KeyUnit")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_unit")
+                    .HasColumnOrder(1);
+
+                b.Property<string>("Text")
+                    .IsRequired()
+                    .HasMaxLength(144)
+                    .HasColumnType("TEXT")
+                    .HasColumnName("txt_course")
+                    .HasColumnOrder(5);
+
+                b.HasKey("Key")
+                    .HasName("pk_key_course");
+
+                b.HasIndex("Key")
+                    .IsUnique()
+                    .HasDatabaseName("idx_key_course");
+
+                b.HasIndex("KeyCycle")
+                    .HasDatabaseName("idx_key_course_cycle");
+
+                b.HasIndex("KeyDuration")
+                    .HasDatabaseName("idx_key_course_duration");
+
+                b.HasIndex("KeyPeriod")
+                    .HasDatabaseName("idx_key_course_period");
+
+                b.HasIndex("KeyUnit")
+                    .HasDatabaseName("idx_key_course_unit");
+
+                b.ToTable("tbl_course");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityCredit", b =>
             {
                 var key = b.Property<int>("Key")
                     .ValueGeneratedOnAdd()
@@ -50,7 +333,142 @@ partial class ContextModelSnapshot : ModelSnapshot
                 b.ToTable("tbl_credit");
             });
 
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Alumni.EntityEffort", b =>
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityCycle", b =>
+            {
+                var key = b.Property<int>("Key")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_cycle")
+                    .HasColumnOrder(0);
+
+                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
+
+                b.Property<string>("Text")
+                    .IsRequired()
+                    .HasMaxLength(144)
+                    .HasColumnType("TEXT")
+                    .HasColumnName("txt_cycle")
+                    .HasColumnOrder(1);
+
+                b.HasKey("Key")
+                    .HasName("pk_key_cycle");
+
+                b.HasIndex("Key")
+                    .IsUnique()
+                    .HasDatabaseName("idx_key_cycle");
+
+                b.ToTable("tbl_cycle");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityDetail", b =>
+            {
+                var key = b.Property<int>("Key")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_detail")
+                    .HasColumnOrder(0);
+
+                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
+
+                b.Property<string>("Text")
+                    .IsRequired()
+                    .HasMaxLength(144)
+                    .HasColumnType("TEXT")
+                    .HasColumnName("txt_detail")
+                    .HasColumnOrder(1);
+
+                b.HasKey("Key")
+                    .HasName("pk_key_detail");
+
+                b.HasIndex("Key")
+                    .IsUnique()
+                    .HasDatabaseName("idx_key_detail");
+
+                b.ToTable("tbl_detail");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityDisclaimer", b =>
+            {
+                var key = b.Property<int>("Key")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_disclaimer")
+                    .HasColumnOrder(0);
+
+                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
+
+                b.Property<string>("Desc")
+                    .IsRequired()
+                    .HasMaxLength(500)
+                    .HasColumnType("TEXT")
+                    .HasColumnName("desc_disclaimer")
+                    .HasColumnOrder(1);
+
+                b.HasKey("Key")
+                    .HasName("pk_key_disclaimer");
+
+                b.HasIndex("Key")
+                    .IsUnique()
+                    .HasDatabaseName("idx_key_disclaimer");
+
+                b.ToTable("tbl_disclaimer");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityDuration", b =>
+            {
+                var key = b.Property<int>("Key")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_duration")
+                    .HasColumnOrder(0);
+
+                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
+
+                b.Property<string>("Text")
+                    .IsRequired()
+                    .HasMaxLength(144)
+                    .HasColumnType("TEXT")
+                    .HasColumnName("txt_duration")
+                    .HasColumnOrder(1);
+
+                b.HasKey("Key")
+                    .HasName("pk_key_duration");
+
+                b.HasIndex("Key")
+                    .IsUnique()
+                    .HasDatabaseName("idx_key_duration");
+
+                b.ToTable("tbl_duration");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityEdition", b =>
+            {
+                var key = b.Property<int>("Key")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_edition")
+                    .HasColumnOrder(0);
+
+                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
+
+                b.Property<string>("Text")
+                    .IsRequired()
+                    .HasMaxLength(144)
+                    .HasColumnType("TEXT")
+                    .HasColumnName("txt_edition")
+                    .HasColumnOrder(1);
+
+                b.HasKey("Key")
+                    .HasName("pk_key_edition");
+
+                b.HasIndex("Key")
+                    .IsUnique()
+                    .HasDatabaseName("idx_key_edition");
+
+                b.ToTable("tbl_edition");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityEffort", b =>
             {
                 var key = b.Property<int>("Key")
                     .ValueGeneratedOnAdd()
@@ -77,7 +495,68 @@ partial class ContextModelSnapshot : ModelSnapshot
                 b.ToTable("tbl_effort");
             });
 
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Alumni.EntityLecture", b =>
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityImage", b =>
+            {
+                var key = b.Property<int>("Key")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_image")
+                    .HasColumnOrder(0);
+
+                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
+
+                b.Property<byte[]>("Raw")
+                    .IsRequired()
+                    .HasMaxLength(1048576)
+                    .HasColumnType("BLOB")
+                    .HasColumnName("raw_image")
+                    .HasColumnOrder(2);
+
+                b.Property<string>("Text")
+                    .IsRequired()
+                    .HasMaxLength(144)
+                    .HasColumnType("TEXT")
+                    .HasColumnName("txt_image")
+                    .HasColumnOrder(1);
+
+                b.HasKey("Key")
+                    .HasName("pk_key_image");
+
+                b.HasIndex("Key")
+                    .IsUnique()
+                    .HasDatabaseName("idx_key_image");
+
+                b.ToTable("tbl_image");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityLanguage", b =>
+            {
+                var key = b.Property<int>("Key")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_language")
+                    .HasColumnOrder(0);
+
+                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
+
+                b.Property<string>("Text")
+                    .IsRequired()
+                    .HasMaxLength(144)
+                    .HasColumnType("TEXT")
+                    .HasColumnName("txt_language")
+                    .HasColumnOrder(1);
+
+                b.HasKey("Key")
+                    .HasName("pk_key_language");
+
+                b.HasIndex("Key")
+                    .IsUnique()
+                    .HasDatabaseName("idx_key_language");
+
+                b.ToTable("tbl_language");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityLecture", b =>
             {
                 var key = b.Property<int>("Key")
                     .ValueGeneratedOnAdd()
@@ -158,304 +637,7 @@ partial class ContextModelSnapshot : ModelSnapshot
                 b.ToTable("tbl_lecture");
             });
 
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Alumni.EntityPre", b =>
-            {
-                var key = b.Property<int>("Key")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_pre")
-                    .HasColumnOrder(0);
-
-                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
-
-                b.HasKey("Key")
-                    .HasName("pk_key_pre");
-
-                b.HasIndex("Key")
-                    .IsUnique()
-                    .HasDatabaseName("idx_key_pre");
-
-                b.ToTable("tbl_pre");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Alumni.EntityTeacher", b =>
-            {
-                var key = b.Property<int>("Key")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_teacher")
-                    .HasColumnOrder(0);
-
-                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
-
-                b.Property<string>("Text")
-                    .IsRequired()
-                    .HasMaxLength(144)
-                    .HasColumnType("TEXT")
-                    .HasColumnName("txt_teacher")
-                    .HasColumnOrder(1);
-
-                b.HasKey("Key")
-                    .HasName("pk_key_teacher");
-
-                b.HasIndex("Key")
-                    .IsUnique()
-                    .HasDatabaseName("idx_key_teacher");
-
-                b.ToTable("tbl_teacher");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Alumni.EntityType", b =>
-            {
-                var key = b.Property<int>("Key")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_typre")
-                    .HasColumnOrder(0);
-
-                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
-
-                b.Property<string>("Text")
-                    .IsRequired()
-                    .HasMaxLength(144)
-                    .HasColumnType("TEXT")
-                    .HasColumnName("txt_typre")
-                    .HasColumnOrder(1);
-
-                b.HasKey("Key")
-                    .HasName("pk_key_typre");
-
-                b.HasIndex("Key")
-                    .IsUnique()
-                    .HasDatabaseName("idx_key_typre");
-
-                b.ToTable("tbl_typre");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Alumni.EntityWork", b =>
-            {
-                var key = b.Property<int>("Key")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_work")
-                    .HasColumnOrder(0);
-
-                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
-
-                b.Property<string>("Text")
-                    .IsRequired()
-                    .HasMaxLength(144)
-                    .HasColumnType("TEXT")
-                    .HasColumnName("txt_work")
-                    .HasColumnOrder(1);
-
-                b.HasKey("Key")
-                    .HasName("pk_key_work");
-
-                b.HasIndex("Key")
-                    .IsUnique()
-                    .HasDatabaseName("idx_key_work");
-
-                b.ToTable("tbl_work");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Biblio.EntityAuthor", b =>
-            {
-                var key = b.Property<int>("Key")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_author")
-                    .HasColumnOrder(0);
-
-                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
-
-                b.Property<string>("Acronym")
-                    .IsRequired()
-                    .HasMaxLength(8)
-                    .HasColumnType("TEXT")
-                    .HasColumnName("acr_author")
-                    .HasColumnOrder(1);
-
-                b.Property<string>("Text")
-                    .IsRequired()
-                    .HasMaxLength(144)
-                    .HasColumnType("TEXT")
-                    .HasColumnName("txt_author")
-                    .HasColumnOrder(2);
-
-                b.HasKey("Key")
-                    .HasName("pk_key_author");
-
-                b.HasIndex("Key")
-                    .IsUnique()
-                    .HasDatabaseName("idx_key_author");
-
-                b.ToTable("tbl_author");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Biblio.EntityBiblio", b =>
-            {
-                var key = b.Property<int>("Key")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_biblio")
-                    .HasColumnOrder(0);
-
-                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
-
-                b.HasKey("Key")
-                    .HasName("pk_key_biblio");
-
-                b.HasIndex("Key")
-                    .IsUnique()
-                    .HasDatabaseName("idx_key_biblio");
-
-                b.ToTable("tbl_biblio");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Biblio.EntityImage", b =>
-            {
-                var key = b.Property<int>("Key")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_image")
-                    .HasColumnOrder(0);
-
-                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
-
-                b.Property<byte[]>("Raw")
-                    .IsRequired()
-                    .HasMaxLength(1048576)
-                    .HasColumnType("BLOB")
-                    .HasColumnName("raw_image")
-                    .HasColumnOrder(2);
-
-                b.Property<string>("Text")
-                    .IsRequired()
-                    .HasMaxLength(144)
-                    .HasColumnType("TEXT")
-                    .HasColumnName("txt_image")
-                    .HasColumnOrder(1);
-
-                b.HasKey("Key")
-                    .HasName("pk_key_image");
-
-                b.HasIndex("Key")
-                    .IsUnique()
-                    .HasDatabaseName("idx_key_image");
-
-                b.ToTable("tbl_image");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Duo.EntityBiblioAuthor", b =>
-            {
-                var key = b.Property<int>("Key")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_biblio_author")
-                    .HasColumnOrder(0);
-
-                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
-
-                b.Property<int>("KeyAuthor")
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_author")
-                    .HasColumnOrder(2);
-
-                b.Property<int>("KeyBiblio")
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_biblio")
-                    .HasColumnOrder(1);
-
-                b.HasKey("Key")
-                    .HasName("pk_key_biblio_author");
-
-                b.HasIndex("Key")
-                    .IsUnique()
-                    .HasDatabaseName("idx_key_biblio_author");
-
-                b.HasIndex("KeyAuthor")
-                    .HasDatabaseName("idx_key_biblio_author_author");
-
-                b.HasIndex("KeyBiblio")
-                    .HasDatabaseName("idx_key_biblio_author_biblio");
-
-                b.ToTable("tbl_biblio_author");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Duo.EntityBiblioImage", b =>
-            {
-                var key = b.Property<int>("Key")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_biblio_image")
-                    .HasColumnOrder(0);
-
-                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
-
-                b.Property<int>("KeyBiblio")
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_biblio")
-                    .HasColumnOrder(1);
-
-                b.Property<int>("KeyImage")
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_image")
-                    .HasColumnOrder(2);
-
-                b.HasKey("Key")
-                    .HasName("pk_key_biblio_image");
-
-                b.HasIndex("Key")
-                    .IsUnique()
-                    .HasDatabaseName("idx_key_biblio_image");
-
-                b.HasIndex("KeyBiblio")
-                    .HasDatabaseName("idx_key_biblio_image_biblio");
-
-                b.HasIndex("KeyImage")
-                    .HasDatabaseName("idx_key_biblio_image_image");
-
-                b.ToTable("tbl_biblio_image");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Duo.EntityBiblioLecture", b =>
-            {
-                var key = b.Property<int>("Key")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_biblio_lecture")
-                    .HasColumnOrder(0);
-
-                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
-
-                b.Property<int>("KeyBiblio")
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_biblio")
-                    .HasColumnOrder(1);
-
-                b.Property<int>("KeyLecture")
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_lecture")
-                    .HasColumnOrder(2);
-
-                b.HasKey("Key")
-                    .HasName("pk_key_biblio_lecture");
-
-                b.HasIndex("Key")
-                    .IsUnique()
-                    .HasDatabaseName("idx_key_biblio_lecture");
-
-                b.HasIndex("KeyBiblio")
-                    .HasDatabaseName("idx_key_biblio_lecture_biblio");
-
-                b.HasIndex("KeyLecture")
-                    .HasDatabaseName("idx_key_biblio_lecture_lecture");
-
-                b.ToTable("tbl_biblio_lecture");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Duo.EntityLectureCourse", b =>
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityLectureCourse", b =>
             {
                 var key = b.Property<int>("Key")
                     .ValueGeneratedOnAdd()
@@ -491,7 +673,7 @@ partial class ContextModelSnapshot : ModelSnapshot
                 b.ToTable("tbl_lecture_course");
             });
 
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Duo.EntityLecturePre", b =>
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityLecturePre", b =>
             {
                 var key = b.Property<int>("Key")
                     .ValueGeneratedOnAdd()
@@ -527,7 +709,7 @@ partial class ContextModelSnapshot : ModelSnapshot
                 b.ToTable("tbl_lecture_pre");
             });
 
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Duo.EntityLectureTeacher", b =>
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityLectureTeacher", b =>
             {
                 var key = b.Property<int>("Key")
                     .ValueGeneratedOnAdd()
@@ -563,111 +745,56 @@ partial class ContextModelSnapshot : ModelSnapshot
                 b.ToTable("tbl_lecture_teacher");
             });
 
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Duo.EntityTitleBiblio", b =>
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityLine", b =>
             {
                 var key = b.Property<int>("Key")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("INTEGER")
-                    .HasColumnName("key_title_biblio")
+                    .HasColumnName("key_line")
                     .HasColumnOrder(0);
 
                 SqlitePropertyBuilderExtensions.UseAutoincrement(key);
 
-                b.Property<int>("KeyBiblio")
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_biblio")
-                    .HasColumnOrder(2);
+                b.Property<int?>("KeySection")
+                    .HasColumnType("INTEGER");
 
-                b.Property<int>("KeyTitle")
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_title")
-                    .HasColumnOrder(1);
-
-                b.HasKey("Key")
-                    .HasName("pk_key_title_biblio");
-
-                b.HasIndex("Key")
-                    .IsUnique()
-                    .HasDatabaseName("idx_key_title_biblio");
-
-                b.HasIndex("KeyBiblio")
-                    .HasDatabaseName("idx_key_title_biblio_biblio");
-
-                b.HasIndex("KeyTitle")
-                    .HasDatabaseName("idx_key_title_biblio_title");
-
-                b.ToTable("tbl_title_biblio");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Duo.EntityTitleUrl", b =>
-            {
-                var key = b.Property<int>("Key")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_title_url")
-                    .HasColumnOrder(0);
-
-                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
-
-                b.Property<int>("KeyTitle")
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_title")
-                    .HasColumnOrder(1);
-
-                b.Property<int>("KeyUrl")
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_url")
-                    .HasColumnOrder(2);
-
-                b.HasKey("Key")
-                    .HasName("pk_key_title_url");
-
-                b.HasIndex("Key")
-                    .IsUnique()
-                    .HasDatabaseName("idx_key_title_url");
-
-                b.HasIndex("KeyTitle")
-                    .HasDatabaseName("idx_key_title_url_title");
-
-                b.HasIndex("KeyUrl")
-                    .HasDatabaseName("idx_key_title_url_url");
-
-                b.ToTable("tbl_title_url");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Entitled.EntityDisclaimer", b =>
-            {
-                var key = b.Property<int>("Key")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_disclaimer")
-                    .HasColumnOrder(0);
-
-                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
-
-                b.Property<string>("Desc")
-                    .IsRequired()
-                    .HasMaxLength(500)
+                b.Property<string>("LineMark")
+                    .HasMaxLength(4)
                     .HasColumnType("TEXT")
-                    .HasColumnName("desc_disclaimer")
+                    .HasColumnName("txt_mark_line")
                     .HasColumnOrder(1);
 
+                b.Property<int?>("LineOrder")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("num_order_line")
+                    .HasColumnOrder(2);
+
+                b.Property<string>("Text")
+                    .IsRequired()
+                    .HasMaxLength(144)
+                    .HasColumnType("TEXT")
+                    .HasColumnName("txt_line")
+                    .HasColumnOrder(3);
+
                 b.HasKey("Key")
-                    .HasName("pk_key_disclaimer");
+                    .HasName("pk_key_line");
 
                 b.HasIndex("Key")
                     .IsUnique()
-                    .HasDatabaseName("idx_key_disclaimer");
+                    .HasDatabaseName("idx_key_line");
 
-                b.ToTable("tbl_disclaimer");
+                b.HasIndex("KeySection")
+                    .HasDatabaseName("idx_key_line_section");
+
+                b.ToTable("tbl_line");
             });
 
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Entitled.EntityEdition", b =>
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityPeriod", b =>
             {
                 var key = b.Property<int>("Key")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("INTEGER")
-                    .HasColumnName("key_edition")
+                    .HasColumnName("key_period")
                     .HasColumnOrder(0);
 
                 SqlitePropertyBuilderExtensions.UseAutoincrement(key);
@@ -676,47 +803,40 @@ partial class ContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasMaxLength(144)
                     .HasColumnType("TEXT")
-                    .HasColumnName("txt_edition")
+                    .HasColumnName("txt_period")
                     .HasColumnOrder(1);
 
                 b.HasKey("Key")
-                    .HasName("pk_key_edition");
+                    .HasName("pk_key_period");
 
                 b.HasIndex("Key")
                     .IsUnique()
-                    .HasDatabaseName("idx_key_edition");
+                    .HasDatabaseName("idx_key_period");
 
-                b.ToTable("tbl_edition");
+                b.ToTable("tbl_period");
             });
 
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Entitled.EntityLanguage", b =>
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityPre", b =>
             {
                 var key = b.Property<int>("Key")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("INTEGER")
-                    .HasColumnName("key_language")
+                    .HasColumnName("key_pre")
                     .HasColumnOrder(0);
 
                 SqlitePropertyBuilderExtensions.UseAutoincrement(key);
 
-                b.Property<string>("Text")
-                    .IsRequired()
-                    .HasMaxLength(144)
-                    .HasColumnType("TEXT")
-                    .HasColumnName("txt_language")
-                    .HasColumnOrder(1);
-
                 b.HasKey("Key")
-                    .HasName("pk_key_language");
+                    .HasName("pk_key_pre");
 
                 b.HasIndex("Key")
                     .IsUnique()
-                    .HasDatabaseName("idx_key_language");
+                    .HasDatabaseName("idx_key_pre");
 
-                b.ToTable("tbl_language");
+                b.ToTable("tbl_pre");
             });
 
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Entitled.EntityPublisher", b =>
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityPublisher", b =>
             {
                 var key = b.Property<int>("Key")
                     .ValueGeneratedOnAdd()
@@ -749,7 +869,157 @@ partial class ContextModelSnapshot : ModelSnapshot
                 b.ToTable("tbl_publisher");
             });
 
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Entitled.EntityTitle", b =>
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityRole", b =>
+            {
+                var key = b.Property<int>("Key")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_role")
+                    .HasColumnOrder(1);
+
+                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
+
+                b.Property<string>("ConcurrencyStamp")
+                    .IsConcurrencyToken()
+                    .HasColumnType("TEXT");
+
+                b.Property<int>("Id")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("id_role")
+                    .HasColumnOrder(0);
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(96)
+                    .HasColumnType("TEXT")
+                    .HasColumnName("nm_role")
+                    .HasColumnOrder(2);
+
+                b.Property<string>("NormalizedName")
+                    .HasMaxLength(256)
+                    .HasColumnType("TEXT");
+
+                b.HasKey("Key")
+                    .HasName("pk_key_role");
+
+                b.HasIndex("Id")
+                    .IsUnique()
+                    .HasDatabaseName("idx_id_role");
+
+                b.HasIndex("Key")
+                    .IsUnique()
+                    .HasDatabaseName("idx_key_role");
+
+                b.HasIndex("Name")
+                    .IsUnique()
+                    .HasDatabaseName("idx_key_role_name");
+
+                b.HasIndex("NormalizedName")
+                    .IsUnique()
+                    .HasDatabaseName("RoleNameIndex");
+
+                b.ToTable("tbl_role");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntitySection", b =>
+            {
+                var key = b.Property<int>("Key")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_section")
+                    .HasColumnOrder(0);
+
+                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
+
+                b.Property<int>("KeyDetail")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_detail")
+                    .HasColumnOrder(2);
+
+                b.Property<int>("KeyLecture")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_lecture")
+                    .HasColumnOrder(1);
+
+                b.HasKey("Key")
+                    .HasName("pk_key_section");
+
+                b.HasIndex("Key")
+                    .IsUnique()
+                    .HasDatabaseName("idx_key_section");
+
+                b.HasIndex("KeyDetail")
+                    .HasDatabaseName("idx_key_section_detail");
+
+                b.HasIndex("KeyLecture")
+                    .HasDatabaseName("idx_key_section_lecture");
+
+                b.ToTable("tbl_section");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityState", b =>
+            {
+                var key = b.Property<int>("Key")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_state")
+                    .HasColumnOrder(0);
+
+                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
+
+                b.Property<int>("KeyCountry")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("txt_country")
+                    .HasColumnOrder(1);
+
+                b.Property<string>("Text")
+                    .IsRequired()
+                    .HasMaxLength(144)
+                    .HasColumnType("TEXT")
+                    .HasColumnName("txt_state")
+                    .HasColumnOrder(2);
+
+                b.HasKey("Key")
+                    .HasName("pk_key_state");
+
+                b.HasIndex("Key")
+                    .IsUnique()
+                    .HasDatabaseName("idx_key_state");
+
+                b.HasIndex("KeyCountry")
+                    .HasDatabaseName("idx_key_state_country");
+
+                b.ToTable("tbl_state");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityTeacher", b =>
+            {
+                var key = b.Property<int>("Key")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_teacher")
+                    .HasColumnOrder(0);
+
+                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
+
+                b.Property<string>("Text")
+                    .IsRequired()
+                    .HasMaxLength(144)
+                    .HasColumnType("TEXT")
+                    .HasColumnName("txt_teacher")
+                    .HasColumnOrder(1);
+
+                b.HasKey("Key")
+                    .HasName("pk_key_teacher");
+
+                b.HasIndex("Key")
+                    .IsUnique()
+                    .HasDatabaseName("idx_key_teacher");
+
+                b.ToTable("tbl_teacher");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityTitle", b =>
             {
                 var key = b.Property<int>("Key")
                     .ValueGeneratedOnAdd()
@@ -806,7 +1076,140 @@ partial class ContextModelSnapshot : ModelSnapshot
                 b.ToTable("tbl_title");
             });
 
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Entitled.EntityUrl", b =>
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityTitleBiblio", b =>
+            {
+                var key = b.Property<int>("Key")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_title_biblio")
+                    .HasColumnOrder(0);
+
+                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
+
+                b.Property<int>("KeyBiblio")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_biblio")
+                    .HasColumnOrder(2);
+
+                b.Property<int>("KeyTitle")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_title")
+                    .HasColumnOrder(1);
+
+                b.HasKey("Key")
+                    .HasName("pk_key_title_biblio");
+
+                b.HasIndex("Key")
+                    .IsUnique()
+                    .HasDatabaseName("idx_key_title_biblio");
+
+                b.HasIndex("KeyBiblio")
+                    .HasDatabaseName("idx_key_title_biblio_biblio");
+
+                b.HasIndex("KeyTitle")
+                    .HasDatabaseName("idx_key_title_biblio_title");
+
+                b.ToTable("tbl_title_biblio");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityTitleUrl", b =>
+            {
+                var key = b.Property<int>("Key")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_title_url")
+                    .HasColumnOrder(0);
+
+                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
+
+                b.Property<int>("KeyTitle")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_title")
+                    .HasColumnOrder(1);
+
+                b.Property<int>("KeyUrl")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_url")
+                    .HasColumnOrder(2);
+
+                b.HasKey("Key")
+                    .HasName("pk_key_title_url");
+
+                b.HasIndex("Key")
+                    .IsUnique()
+                    .HasDatabaseName("idx_key_title_url");
+
+                b.HasIndex("KeyTitle")
+                    .HasDatabaseName("idx_key_title_url_title");
+
+                b.HasIndex("KeyUrl")
+                    .HasDatabaseName("idx_key_title_url_url");
+
+                b.ToTable("tbl_title_url");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityType", b =>
+            {
+                var key = b.Property<int>("Key")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_typre")
+                    .HasColumnOrder(0);
+
+                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
+
+                b.Property<string>("Text")
+                    .IsRequired()
+                    .HasMaxLength(144)
+                    .HasColumnType("TEXT")
+                    .HasColumnName("txt_typre")
+                    .HasColumnOrder(1);
+
+                b.HasKey("Key")
+                    .HasName("pk_key_typre");
+
+                b.HasIndex("Key")
+                    .IsUnique()
+                    .HasDatabaseName("idx_key_typre");
+
+                b.ToTable("tbl_typre");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityUnit", b =>
+            {
+                var key = b.Property<int>("Key")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_unit")
+                    .HasColumnOrder(0);
+
+                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
+
+                b.Property<string>("Acronym")
+                    .IsRequired()
+                    .HasMaxLength(8)
+                    .HasColumnType("TEXT")
+                    .HasColumnName("acr_unit")
+                    .HasColumnOrder(1);
+
+                b.Property<string>("Text")
+                    .IsRequired()
+                    .HasMaxLength(144)
+                    .HasColumnType("TEXT")
+                    .HasColumnName("txt_unit")
+                    .HasColumnOrder(2);
+
+                b.HasKey("Key")
+                    .HasName("pk_key_unit");
+
+                b.HasIndex("Key")
+                    .IsUnique()
+                    .HasDatabaseName("idx_key_unit");
+
+                b.ToTable("tbl_unit");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityUrl", b =>
             {
                 var key = b.Property<int>("Key")
                     .ValueGeneratedOnAdd()
@@ -833,77 +1236,7 @@ partial class ContextModelSnapshot : ModelSnapshot
                 b.ToTable("tbl_url");
             });
 
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Entitled.EntityYear", b =>
-            {
-                b.Property<int>("Key")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_year")
-                    .HasColumnOrder(0);
-
-                b.HasKey("Key")
-                    .HasName("pk_key_year");
-
-                b.HasIndex("Key")
-                    .IsUnique()
-                    .HasDatabaseName("idx_key_year");
-
-                b.ToTable("tbl_year");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Identity.EntityRole", b =>
-            {
-                var key = b.Property<int>("Key")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_role")
-                    .HasColumnOrder(1);
-
-                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
-
-                b.Property<string>("ConcurrencyStamp")
-                    .IsConcurrencyToken()
-                    .HasColumnType("TEXT");
-
-                b.Property<int>("Id")
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("id_role")
-                    .HasColumnOrder(0);
-
-                b.Property<string>("Name")
-                    .IsRequired()
-                    .HasMaxLength(96)
-                    .HasColumnType("TEXT")
-                    .HasColumnName("nm_role")
-                    .HasColumnOrder(2);
-
-                b.Property<string>("NormalizedName")
-                    .HasMaxLength(256)
-                    .HasColumnType("TEXT");
-
-                b.HasKey("Key")
-                    .HasName("pk_key_role");
-
-                b.HasIndex("Id")
-                    .IsUnique()
-                    .HasDatabaseName("idx_id_role");
-
-                b.HasIndex("Key")
-                    .IsUnique()
-                    .HasDatabaseName("idx_key_role");
-
-                b.HasIndex("Name")
-                    .IsUnique()
-                    .HasDatabaseName("idx_key_role_name");
-
-                b.HasIndex("NormalizedName")
-                    .IsUnique()
-                    .HasDatabaseName("RoleNameIndex");
-
-                b.ToTable("tbl_role");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Identity.EntityUser", b =>
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityUser", b =>
             {
                 var key = b.Property<int>("Key")
                     .ValueGeneratedOnAdd()
@@ -912,6 +1245,9 @@ partial class ContextModelSnapshot : ModelSnapshot
                     .HasColumnOrder(1);
 
                 SqlitePropertyBuilderExtensions.UseAutoincrement(key);
+
+                b.Property<int>("AccessFailedCount")
+                    .HasColumnType("INTEGER");
 
                 b.Property<string>("ConcurrencyStamp")
                     .IsConcurrencyToken()
@@ -936,6 +1272,12 @@ partial class ContextModelSnapshot : ModelSnapshot
                     .HasColumnName("id_user")
                     .HasColumnOrder(0);
 
+                b.Property<bool>("LockoutEnabled")
+                    .HasColumnType("INTEGER");
+
+                b.Property<DateTimeOffset?>("LockoutEnd")
+                    .HasColumnType("TEXT");
+
                 b.Property<string>("NormalizedEmail")
                     .HasMaxLength(256)
                     .HasColumnType("TEXT");
@@ -950,6 +1292,18 @@ partial class ContextModelSnapshot : ModelSnapshot
                     .HasColumnType("TEXT")
                     .HasColumnName("txt_password")
                     .HasColumnOrder(5);
+
+                b.Property<string>("PhoneNumber")
+                    .HasColumnType("TEXT");
+
+                b.Property<bool>("PhoneNumberConfirmed")
+                    .HasColumnType("INTEGER");
+
+                b.Property<string>("SecurityStamp")
+                    .HasColumnType("TEXT");
+
+                b.Property<bool>("TwoFactorEnabled")
+                    .HasColumnType("INTEGER");
 
                 b.Property<string>("UserName")
                     .IsRequired()
@@ -987,7 +1341,7 @@ partial class ContextModelSnapshot : ModelSnapshot
                 b.ToTable("tbl_user");
             });
 
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Identity.EntityUserClaim", b =>
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityUserClaim", b =>
             {
                 var key = b.Property<int>("Key")
                     .ValueGeneratedOnAdd()
@@ -1038,7 +1392,7 @@ partial class ContextModelSnapshot : ModelSnapshot
                 b.ToTable("tbl_user_claim");
             });
 
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Identity.EntityUserRole", b =>
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityUserRole", b =>
             {
                 var key = b.Property<int>("Key")
                     .ValueGeneratedOnAdd()
@@ -1074,47 +1428,12 @@ partial class ContextModelSnapshot : ModelSnapshot
                 b.ToTable("tbl_user_role");
             });
 
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Locals.EntityCity", b =>
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityWork", b =>
             {
                 var key = b.Property<int>("Key")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("INTEGER")
-                    .HasColumnName("key_city")
-                    .HasColumnOrder(0);
-
-                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
-
-                b.Property<int>("KeyState")
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_state")
-                    .HasColumnOrder(1);
-
-                b.Property<string>("Text")
-                    .IsRequired()
-                    .HasMaxLength(144)
-                    .HasColumnType("TEXT")
-                    .HasColumnName("txt_city")
-                    .HasColumnOrder(2);
-
-                b.HasKey("Key")
-                    .HasName("pk_key_city");
-
-                b.HasIndex("Key")
-                    .IsUnique()
-                    .HasDatabaseName("idx_key_city");
-
-                b.HasIndex("KeyState")
-                    .HasDatabaseName("idx_key_city_state");
-
-                b.ToTable("tbl_city");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Locals.EntityCountry", b =>
-            {
-                var key = b.Property<int>("Key")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_country")
+                    .HasColumnName("key_work")
                     .HasColumnOrder(0);
 
                 SqlitePropertyBuilderExtensions.UseAutoincrement(key);
@@ -1123,339 +1442,35 @@ partial class ContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasMaxLength(144)
                     .HasColumnType("TEXT")
-                    .HasColumnName("txt_country")
+                    .HasColumnName("txt_work")
                     .HasColumnOrder(1);
 
                 b.HasKey("Key")
-                    .HasName("pk_key_country");
+                    .HasName("pk_key_work");
 
                 b.HasIndex("Key")
                     .IsUnique()
-                    .HasDatabaseName("idx_key_country");
+                    .HasDatabaseName("idx_key_work");
 
-                b.ToTable("tbl_country");
+                b.ToTable("tbl_work");
             });
 
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Locals.EntityState", b =>
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityYear", b =>
             {
-                var key = b.Property<int>("Key")
+                b.Property<int>("Key")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("INTEGER")
-                    .HasColumnName("key_state")
+                    .HasColumnName("key_year")
                     .HasColumnOrder(0);
 
-                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
-
-                b.Property<int>("KeyCountry")
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("txt_country")
-                    .HasColumnOrder(1);
-
-                b.Property<string>("Text")
-                    .IsRequired()
-                    .HasMaxLength(144)
-                    .HasColumnType("TEXT")
-                    .HasColumnName("txt_state")
-                    .HasColumnOrder(2);
-
                 b.HasKey("Key")
-                    .HasName("pk_key_state");
+                    .HasName("pk_key_year");
 
                 b.HasIndex("Key")
                     .IsUnique()
-                    .HasDatabaseName("idx_key_state");
+                    .HasDatabaseName("idx_key_year");
 
-                b.HasIndex("KeyCountry")
-                    .HasDatabaseName("idx_key_state_country");
-
-                b.ToTable("tbl_state");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Sector.EntityDetail", b =>
-            {
-                var key = b.Property<int>("Key")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_detail")
-                    .HasColumnOrder(0);
-
-                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
-
-                b.Property<string>("Text")
-                    .IsRequired()
-                    .HasMaxLength(144)
-                    .HasColumnType("TEXT")
-                    .HasColumnName("txt_detail")
-                    .HasColumnOrder(1);
-
-                b.HasKey("Key")
-                    .HasName("pk_key_detail");
-
-                b.HasIndex("Key")
-                    .IsUnique()
-                    .HasDatabaseName("idx_key_detail");
-
-                b.ToTable("tbl_detail");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Sector.EntityLine", b =>
-            {
-                var key = b.Property<int>("Key")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_line")
-                    .HasColumnOrder(0);
-
-                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
-
-                b.Property<int?>("KeySection")
-                    .HasColumnType("INTEGER");
-
-                b.Property<string>("LineMark")
-                    .HasMaxLength(4)
-                    .HasColumnType("TEXT")
-                    .HasColumnName("txt_mark_line")
-                    .HasColumnOrder(1);
-
-                b.Property<int?>("LineOrder")
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("num_order_line")
-                    .HasColumnOrder(2);
-
-                b.Property<string>("Text")
-                    .IsRequired()
-                    .HasMaxLength(144)
-                    .HasColumnType("TEXT")
-                    .HasColumnName("txt_line")
-                    .HasColumnOrder(3);
-
-                b.HasKey("Key")
-                    .HasName("pk_key_line");
-
-                b.HasIndex("Key")
-                    .IsUnique()
-                    .HasDatabaseName("idx_key_line");
-
-                b.HasIndex("KeySection")
-                    .HasDatabaseName("idx_key_line_section");
-
-                b.ToTable("tbl_line");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Sector.EntitySection", b =>
-            {
-                var key = b.Property<int>("Key")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_section")
-                    .HasColumnOrder(0);
-
-                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
-
-                b.Property<int>("KeyDetail")
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_detail")
-                    .HasColumnOrder(2);
-
-                b.Property<int>("KeyLecture")
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_lecture")
-                    .HasColumnOrder(1);
-
-                b.HasKey("Key")
-                    .HasName("pk_key_section");
-
-                b.HasIndex("Key")
-                    .IsUnique()
-                    .HasDatabaseName("idx_key_section");
-
-                b.HasIndex("KeyDetail")
-                    .HasDatabaseName("idx_key_section_detail");
-
-                b.HasIndex("KeyLecture")
-                    .HasDatabaseName("idx_key_section_lecture");
-
-                b.ToTable("tbl_section");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Series.EntityCourse", b =>
-            {
-                var key = b.Property<int>("Key")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_course")
-                    .HasColumnOrder(0);
-
-                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
-
-                b.Property<string>("Acronym")
-                    .HasColumnType("TEXT");
-
-                b.Property<string>("Desc")
-                    .HasColumnType("TEXT");
-
-                b.Property<int>("KeyCycle")
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_cycle")
-                    .HasColumnOrder(3);
-
-                b.Property<int>("KeyDuration")
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_duration")
-                    .HasColumnOrder(4);
-
-                b.Property<int>("KeyPeriod")
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_period")
-                    .HasColumnOrder(2);
-
-                b.Property<int>("KeyUnit")
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_unit")
-                    .HasColumnOrder(1);
-
-                b.Property<string>("Text")
-                    .IsRequired()
-                    .HasMaxLength(144)
-                    .HasColumnType("TEXT")
-                    .HasColumnName("txt_course")
-                    .HasColumnOrder(5);
-
-                b.HasKey("Key")
-                    .HasName("pk_key_course");
-
-                b.HasIndex("Key")
-                    .IsUnique()
-                    .HasDatabaseName("idx_key_course");
-
-                b.HasIndex("KeyCycle")
-                    .HasDatabaseName("idx_key_course_cycle");
-
-                b.HasIndex("KeyDuration")
-                    .HasDatabaseName("idx_key_course_duration");
-
-                b.HasIndex("KeyPeriod")
-                    .HasDatabaseName("idx_key_course_period");
-
-                b.HasIndex("KeyUnit")
-                    .HasDatabaseName("idx_key_course_unit");
-
-                b.ToTable("tbl_course");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Series.EntityCycle", b =>
-            {
-                var key = b.Property<int>("Key")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_cycle")
-                    .HasColumnOrder(0);
-
-                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
-
-                b.Property<string>("Text")
-                    .IsRequired()
-                    .HasMaxLength(144)
-                    .HasColumnType("TEXT")
-                    .HasColumnName("txt_cycle")
-                    .HasColumnOrder(1);
-
-                b.HasKey("Key")
-                    .HasName("pk_key_cycle");
-
-                b.HasIndex("Key")
-                    .IsUnique()
-                    .HasDatabaseName("idx_key_cycle");
-
-                b.ToTable("tbl_cycle");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Series.EntityDuration", b =>
-            {
-                var key = b.Property<int>("Key")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_duration")
-                    .HasColumnOrder(0);
-
-                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
-
-                b.Property<string>("Text")
-                    .IsRequired()
-                    .HasMaxLength(144)
-                    .HasColumnType("TEXT")
-                    .HasColumnName("txt_duration")
-                    .HasColumnOrder(1);
-
-                b.HasKey("Key")
-                    .HasName("pk_key_duration");
-
-                b.HasIndex("Key")
-                    .IsUnique()
-                    .HasDatabaseName("idx_key_duration");
-
-                b.ToTable("tbl_duration");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Series.EntityPeriod", b =>
-            {
-                var key = b.Property<int>("Key")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_period")
-                    .HasColumnOrder(0);
-
-                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
-
-                b.Property<string>("Text")
-                    .IsRequired()
-                    .HasMaxLength(144)
-                    .HasColumnType("TEXT")
-                    .HasColumnName("txt_period")
-                    .HasColumnOrder(1);
-
-                b.HasKey("Key")
-                    .HasName("pk_key_period");
-
-                b.HasIndex("Key")
-                    .IsUnique()
-                    .HasDatabaseName("idx_key_period");
-
-                b.ToTable("tbl_period");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Series.EntityUnit", b =>
-            {
-                var key = b.Property<int>("Key")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER")
-                    .HasColumnName("key_unit")
-                    .HasColumnOrder(0);
-
-                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
-
-                b.Property<string>("Acronym")
-                    .IsRequired()
-                    .HasMaxLength(8)
-                    .HasColumnType("TEXT")
-                    .HasColumnName("acr_unit")
-                    .HasColumnOrder(1);
-
-                b.Property<string>("Text")
-                    .IsRequired()
-                    .HasMaxLength(144)
-                    .HasColumnType("TEXT")
-                    .HasColumnName("txt_unit")
-                    .HasColumnOrder(2);
-
-                b.HasKey("Key")
-                    .HasName("pk_key_unit");
-
-                b.HasIndex("Key")
-                    .IsUnique()
-                    .HasDatabaseName("idx_key_unit");
-
-                b.ToTable("tbl_unit");
+                b.ToTable("tbl_year");
             });
 
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<int>", b =>
@@ -1520,55 +1535,16 @@ partial class ContextModelSnapshot : ModelSnapshot
                 b.ToTable("AspNetUserTokens");
             });
 
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Alumni.EntityLecture", b =>
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityBiblioAuthor", b =>
             {
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Alumni.EntityCredit", "EntityCredit")
-                    .WithMany("EnumerableLecture")
-                    .HasForeignKey("KeyCredit")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired()
-                    .HasConstraintName("fk_lecture_credit");
-
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Alumni.EntityEffort", "EntityEffort")
-                    .WithMany("EnumerableLecture")
-                    .HasForeignKey("KeyEffort")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired()
-                    .HasConstraintName("fk_lecture_effort");
-
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Alumni.EntityType", "EntityType")
-                    .WithMany("EnumerableLecture")
-                    .HasForeignKey("KeyType")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired()
-                    .HasConstraintName("fk_typre_lecture");
-
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Alumni.EntityWork", "EntityWork")
-                    .WithMany("EnumerableLecture")
-                    .HasForeignKey("KeyWork")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired()
-                    .HasConstraintName("fk_work_lecture");
-
-                b.Navigation("EntityCredit");
-
-                b.Navigation("EntityEffort");
-
-                b.Navigation("EntityType");
-
-                b.Navigation("EntityWork");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Duo.EntityBiblioAuthor", b =>
-            {
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Biblio.EntityAuthor", "EntityAuthor")
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityAuthor", "EntityAuthor")
                     .WithMany("EnumerableBiblioAuthor")
                     .HasForeignKey("KeyAuthor")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired()
                     .HasConstraintName("fk_biblio_author_author");
 
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Biblio.EntityBiblio", "EntityBiblio")
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityBiblio", "EntityBiblio")
                     .WithMany("EnumerableBiblioAuthor")
                     .HasForeignKey("KeyBiblio")
                     .OnDelete(DeleteBehavior.Cascade)
@@ -1580,16 +1556,16 @@ partial class ContextModelSnapshot : ModelSnapshot
                 b.Navigation("EntityBiblio");
             });
 
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Duo.EntityBiblioImage", b =>
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityBiblioImage", b =>
             {
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Biblio.EntityBiblio", "EntityBiblio")
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityBiblio", "EntityBiblio")
                     .WithMany("EnumerableBiblioImage")
                     .HasForeignKey("KeyBiblio")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired()
                     .HasConstraintName("fk_biblio_image_biblio");
 
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Biblio.EntityImage", "EntityImage")
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityImage", "EntityImage")
                     .WithMany("EnumerableBiblioImage")
                     .HasForeignKey("KeyImage")
                     .OnDelete(DeleteBehavior.Cascade)
@@ -1601,16 +1577,16 @@ partial class ContextModelSnapshot : ModelSnapshot
                 b.Navigation("EntityImage");
             });
 
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Duo.EntityBiblioLecture", b =>
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityBiblioLecture", b =>
             {
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Biblio.EntityBiblio", "EntityBiblio")
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityBiblio", "EntityBiblio")
                     .WithMany("EnumerableBiblioLecture")
                     .HasForeignKey("KeyBiblio")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired()
                     .HasConstraintName("fk_biblio_lecture_biblio");
 
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Alumni.EntityLecture", "EntityLecture")
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityLecture", "EntityLecture")
                     .WithMany("EnumerableBiblioLecture")
                     .HasForeignKey("KeyLecture")
                     .OnDelete(DeleteBehavior.Cascade)
@@ -1622,197 +1598,9 @@ partial class ContextModelSnapshot : ModelSnapshot
                 b.Navigation("EntityLecture");
             });
 
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Duo.EntityLectureCourse", b =>
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityCity", b =>
             {
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Series.EntityCourse", "EntityCourse")
-                    .WithMany("EnumerableLectureCourse")
-                    .HasForeignKey("KeyCourse")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired()
-                    .HasConstraintName("fk_lecture_course_course");
-
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Alumni.EntityLecture", "EntityLecture")
-                    .WithMany("EnumerableLectureCourse")
-                    .HasForeignKey("KeyLecture")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired()
-                    .HasConstraintName("fk_lecture_course_lecture");
-
-                b.Navigation("EntityCourse");
-
-                b.Navigation("EntityLecture");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Duo.EntityLecturePre", b =>
-            {
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Alumni.EntityLecture", "EntityLecture")
-                    .WithMany("EnumerableLecturePre")
-                    .HasForeignKey("KeyLecture")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired()
-                    .HasConstraintName("fk_lecture_pre_lecture");
-
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Alumni.EntityPre", "EntityPre")
-                    .WithMany("EnumerableLecturePre")
-                    .HasForeignKey("KeyPre")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired()
-                    .HasConstraintName("fk_pre_lecture_pre");
-
-                b.Navigation("EntityLecture");
-
-                b.Navigation("EntityPre");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Duo.EntityLectureTeacher", b =>
-            {
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Alumni.EntityLecture", "EntityLecture")
-                    .WithMany("EnumerableLectureTeacher")
-                    .HasForeignKey("KeyLecture")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired()
-                    .HasConstraintName("fk_lecture_teacher_lecture");
-
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Alumni.EntityTeacher", "EntityTeacher")
-                    .WithMany("EnumerableLectureTeacher")
-                    .HasForeignKey("KeyTeacher")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired()
-                    .HasConstraintName("fk_teacher_lecture_teacher");
-
-                b.Navigation("EntityLecture");
-
-                b.Navigation("EntityTeacher");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Duo.EntityTitleBiblio", b =>
-            {
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Biblio.EntityBiblio", "EntityBiblio")
-                    .WithMany("EnumerableTitleBiblio")
-                    .HasForeignKey("KeyBiblio")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired()
-                    .HasConstraintName("fk_title_biblio_biblio");
-
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Entitled.EntityTitle", "EntityTitle")
-                    .WithMany("EnumerableTitleBiblio")
-                    .HasForeignKey("KeyTitle")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired()
-                    .HasConstraintName("fk_title_biblio_title");
-
-                b.Navigation("EntityBiblio");
-
-                b.Navigation("EntityTitle");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Duo.EntityTitleUrl", b =>
-            {
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Entitled.EntityTitle", "EntityTitle")
-                    .WithMany("EnumerableTitleUrl")
-                    .HasForeignKey("KeyTitle")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired()
-                    .HasConstraintName("fk_title_url_title");
-
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Entitled.EntityUrl", "EntityUrl")
-                    .WithMany("EnumerableTitleUrl")
-                    .HasForeignKey("KeyUrl")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired()
-                    .HasConstraintName("fk_url_title_url");
-
-                b.Navigation("EntityTitle");
-
-                b.Navigation("EntityUrl");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Entitled.EntityPublisher", b =>
-            {
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Locals.EntityCity", "EntityCity")
-                    .WithMany("EnumerablePublisher")
-                    .HasForeignKey("KeyCity")
-                    .HasConstraintName("fk_publisher_city");
-
-                b.Navigation("EntityCity");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Entitled.EntityTitle", b =>
-            {
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Entitled.EntityDisclaimer", "EntityDisclaimer")
-                    .WithMany("EnumerableTitle")
-                    .HasForeignKey("KeyDisclaimer")
-                    .HasConstraintName("fk_title_disclaimer");
-
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Entitled.EntityEdition", "EntityEdition")
-                    .WithMany("EnumerableTitle")
-                    .HasForeignKey("KeyEdition")
-                    .HasConstraintName("fk_title_edition");
-
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Entitled.EntityLanguage", "EntityLanguage")
-                    .WithMany("EnumerableTitle")
-                    .HasForeignKey("KeyLanguage")
-                    .HasConstraintName("fk_title_language");
-
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Entitled.EntityPublisher", "EntityPublisher")
-                    .WithMany("EnumerableTitle")
-                    .HasForeignKey("KeyPublisher")
-                    .HasConstraintName("fk_title_publisher");
-
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Entitled.EntityYear", "EntityYear")
-                    .WithMany("EnumerableTitle")
-                    .HasForeignKey("KeyYear")
-                    .HasConstraintName("fk_year_title");
-
-                b.Navigation("EntityDisclaimer");
-
-                b.Navigation("EntityEdition");
-
-                b.Navigation("EntityLanguage");
-
-                b.Navigation("EntityPublisher");
-
-                b.Navigation("EntityYear");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Identity.EntityUserClaim", b =>
-            {
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Identity.EntityUser", "EntityUser")
-                    .WithMany("EnumerableUserClaim")
-                    .HasForeignKey("UserId")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired()
-                    .HasConstraintName("fk_user_claim_user");
-
-                b.Navigation("EntityUser");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Identity.EntityUserRole", b =>
-            {
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Identity.EntityRole", "EntityRole")
-                    .WithMany("EnumerableUserRole")
-                    .HasForeignKey("RoleId")
-                    .HasPrincipalKey("Id")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired()
-                    .HasConstraintName("fk_user_role_role");
-
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Identity.EntityUser", "EntityUser")
-                    .WithMany("EnumerableUserRole")
-                    .HasForeignKey("UserId")
-                    .HasPrincipalKey("Id")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired()
-                    .HasConstraintName("fk_user_role_user");
-
-                b.Navigation("EntityRole");
-
-                b.Navigation("EntityUser");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Locals.EntityCity", b =>
-            {
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Locals.EntityState", "EntityState")
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityState", "EntityState")
                     .WithMany("EnumerableCity")
                     .HasForeignKey("KeyState")
                     .OnDelete(DeleteBehavior.Cascade)
@@ -1822,73 +1610,30 @@ partial class ContextModelSnapshot : ModelSnapshot
                 b.Navigation("EntityState");
             });
 
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Locals.EntityState", b =>
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityCourse", b =>
             {
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Locals.EntityCountry", "EntityCountry")
-                    .WithMany("EnumerableStates")
-                    .HasForeignKey("KeyCountry")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired()
-                    .HasConstraintName("fk_state_country");
-
-                b.Navigation("EntityCountry");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Sector.EntityLine", b =>
-            {
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Sector.EntitySection", "EntitySection")
-                    .WithMany("EnumerableLine")
-                    .HasForeignKey("KeySection")
-                    .HasConstraintName("fk_section_line");
-
-                b.Navigation("EntitySection");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Sector.EntitySection", b =>
-            {
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Sector.EntityDetail", "EntityDetail")
-                    .WithMany("EnumerableSection")
-                    .HasForeignKey("KeyDetail")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired()
-                    .HasConstraintName("fk_section_detail");
-
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Alumni.EntityLecture", "EntityLecture")
-                    .WithMany("EnumerableSection")
-                    .HasForeignKey("KeyLecture")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired()
-                    .HasConstraintName("fk_section_lecture");
-
-                b.Navigation("EntityDetail");
-
-                b.Navigation("EntityLecture");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Series.EntityCourse", b =>
-            {
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Series.EntityCycle", "EntityCycle")
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityCycle", "EntityCycle")
                     .WithMany("EnumerableCourse")
                     .HasForeignKey("KeyCycle")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired()
                     .HasConstraintName("fk_cycle_course");
 
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Series.EntityDuration", "EntityDuration")
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityDuration", "EntityDuration")
                     .WithMany("EnumerableCourse")
                     .HasForeignKey("KeyDuration")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired()
                     .HasConstraintName("fk_duration_course");
 
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Series.EntityPeriod", "EntityPeriod")
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityPeriod", "EntityPeriod")
                     .WithMany("EnumerableCourse")
                     .HasForeignKey("KeyPeriod")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired()
                     .HasConstraintName("fk_period_course");
 
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Series.EntityUnit", "EntityUnit")
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityUnit", "EntityUnit")
                     .WithMany("EnumerableCourse")
                     .HasForeignKey("KeyUnit")
                     .OnDelete(DeleteBehavior.Cascade)
@@ -1904,9 +1649,279 @@ partial class ContextModelSnapshot : ModelSnapshot
                 b.Navigation("EntityUnit");
             });
 
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityLecture", b =>
+            {
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityCredit", "EntityCredit")
+                    .WithMany("EnumerableLecture")
+                    .HasForeignKey("KeyCredit")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_lecture_credit");
+
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityEffort", "EntityEffort")
+                    .WithMany("EnumerableLecture")
+                    .HasForeignKey("KeyEffort")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_lecture_effort");
+
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityType", "EntityType")
+                    .WithMany("EnumerableLecture")
+                    .HasForeignKey("KeyType")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_typre_lecture");
+
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityWork", "EntityWork")
+                    .WithMany("EnumerableLecture")
+                    .HasForeignKey("KeyWork")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_work_lecture");
+
+                b.Navigation("EntityCredit");
+
+                b.Navigation("EntityEffort");
+
+                b.Navigation("EntityType");
+
+                b.Navigation("EntityWork");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityLectureCourse", b =>
+            {
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityCourse", "EntityCourse")
+                    .WithMany("EnumerableLectureCourse")
+                    .HasForeignKey("KeyCourse")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_lecture_course_course");
+
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityLecture", "EntityLecture")
+                    .WithMany("EnumerableLectureCourse")
+                    .HasForeignKey("KeyLecture")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_lecture_course_lecture");
+
+                b.Navigation("EntityCourse");
+
+                b.Navigation("EntityLecture");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityLecturePre", b =>
+            {
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityLecture", "EntityLecture")
+                    .WithMany("EnumerableLecturePre")
+                    .HasForeignKey("KeyLecture")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_lecture_pre_lecture");
+
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityPre", "EntityPre")
+                    .WithMany("EnumerableLecturePre")
+                    .HasForeignKey("KeyPre")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_pre_lecture_pre");
+
+                b.Navigation("EntityLecture");
+
+                b.Navigation("EntityPre");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityLectureTeacher", b =>
+            {
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityLecture", "EntityLecture")
+                    .WithMany("EnumerableLectureTeacher")
+                    .HasForeignKey("KeyLecture")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_lecture_teacher_lecture");
+
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityTeacher", "EntityTeacher")
+                    .WithMany("EnumerableLectureTeacher")
+                    .HasForeignKey("KeyTeacher")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_teacher_lecture_teacher");
+
+                b.Navigation("EntityLecture");
+
+                b.Navigation("EntityTeacher");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityLine", b =>
+            {
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntitySection", "EntitySection")
+                    .WithMany("EnumerableLine")
+                    .HasForeignKey("KeySection")
+                    .HasConstraintName("fk_section_line");
+
+                b.Navigation("EntitySection");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityPublisher", b =>
+            {
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityCity", "EntityCity")
+                    .WithMany("EnumerablePublisher")
+                    .HasForeignKey("KeyCity")
+                    .HasConstraintName("fk_publisher_city");
+
+                b.Navigation("EntityCity");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntitySection", b =>
+            {
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityDetail", "EntityDetail")
+                    .WithMany("EnumerableSection")
+                    .HasForeignKey("KeyDetail")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_section_detail");
+
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityLecture", "EntityLecture")
+                    .WithMany("EnumerableSection")
+                    .HasForeignKey("KeyLecture")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_section_lecture");
+
+                b.Navigation("EntityDetail");
+
+                b.Navigation("EntityLecture");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityState", b =>
+            {
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityCountry", "EntityCountry")
+                    .WithMany("EnumerableStates")
+                    .HasForeignKey("KeyCountry")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_state_country");
+
+                b.Navigation("EntityCountry");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityTitle", b =>
+            {
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityDisclaimer", "EntityDisclaimer")
+                    .WithMany("EnumerableTitle")
+                    .HasForeignKey("KeyDisclaimer")
+                    .HasConstraintName("fk_title_disclaimer");
+
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityEdition", "EntityEdition")
+                    .WithMany("EnumerableTitle")
+                    .HasForeignKey("KeyEdition")
+                    .HasConstraintName("fk_title_edition");
+
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityLanguage", "EntityLanguage")
+                    .WithMany("EnumerableTitle")
+                    .HasForeignKey("KeyLanguage")
+                    .HasConstraintName("fk_title_language");
+
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityPublisher", "EntityPublisher")
+                    .WithMany("EnumerableTitle")
+                    .HasForeignKey("KeyPublisher")
+                    .HasConstraintName("fk_title_publisher");
+
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityYear", "EntityYear")
+                    .WithMany("EnumerableTitle")
+                    .HasForeignKey("KeyYear")
+                    .HasConstraintName("fk_year_title");
+
+                b.Navigation("EntityDisclaimer");
+
+                b.Navigation("EntityEdition");
+
+                b.Navigation("EntityLanguage");
+
+                b.Navigation("EntityPublisher");
+
+                b.Navigation("EntityYear");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityTitleBiblio", b =>
+            {
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityBiblio", "EntityBiblio")
+                    .WithMany("EnumerableTitleBiblio")
+                    .HasForeignKey("KeyBiblio")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_title_biblio_biblio");
+
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityTitle", "EntityTitle")
+                    .WithMany("EnumerableTitleBiblio")
+                    .HasForeignKey("KeyTitle")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_title_biblio_title");
+
+                b.Navigation("EntityBiblio");
+
+                b.Navigation("EntityTitle");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityTitleUrl", b =>
+            {
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityTitle", "EntityTitle")
+                    .WithMany("EnumerableTitleUrl")
+                    .HasForeignKey("KeyTitle")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_title_url_title");
+
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityUrl", "EntityUrl")
+                    .WithMany("EnumerableTitleUrl")
+                    .HasForeignKey("KeyUrl")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_url_title_url");
+
+                b.Navigation("EntityTitle");
+
+                b.Navigation("EntityUrl");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityUserClaim", b =>
+            {
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityUser", "EntityUser")
+                    .WithMany("EnumerableUserClaim")
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_user_claim_user");
+
+                b.Navigation("EntityUser");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityUserRole", b =>
+            {
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityRole", "EntityRole")
+                    .WithMany("EnumerableUserRole")
+                    .HasForeignKey("RoleId")
+                    .HasPrincipalKey("Id")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_user_role_role");
+
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityUser", "EntityUser")
+                    .WithMany("EnumerableUserRole")
+                    .HasForeignKey("UserId")
+                    .HasPrincipalKey("Id")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_user_role_user");
+
+                b.Navigation("EntityRole");
+
+                b.Navigation("EntityUser");
+            });
+
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<int>", b =>
             {
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Identity.EntityRole", null)
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityRole", null)
                     .WithMany()
                     .HasForeignKey("RoleId")
                     .OnDelete(DeleteBehavior.Cascade)
@@ -1915,7 +1930,7 @@ partial class ContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<int>", b =>
             {
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Identity.EntityUser", null)
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityUser", null)
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
@@ -1924,24 +1939,90 @@ partial class ContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<int>", b =>
             {
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.Identity.EntityUser", null)
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityUser", null)
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
             });
 
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Alumni.EntityCredit", b =>
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityAuthor", b =>
+            {
+                b.Navigation("EnumerableBiblioAuthor");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityBiblio", b =>
+            {
+                b.Navigation("EnumerableBiblioAuthor");
+
+                b.Navigation("EnumerableBiblioImage");
+
+                b.Navigation("EnumerableBiblioLecture");
+
+                b.Navigation("EnumerableTitleBiblio");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityCity", b =>
+            {
+                b.Navigation("EnumerablePublisher");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityCountry", b =>
+            {
+                b.Navigation("EnumerableStates");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityCourse", b =>
+            {
+                b.Navigation("EnumerableLectureCourse");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityCredit", b =>
             {
                 b.Navigation("EnumerableLecture");
             });
 
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Alumni.EntityEffort", b =>
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityCycle", b =>
+            {
+                b.Navigation("EnumerableCourse");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityDetail", b =>
+            {
+                b.Navigation("EnumerableSection");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityDisclaimer", b =>
+            {
+                b.Navigation("EnumerableTitle");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityDuration", b =>
+            {
+                b.Navigation("EnumerableCourse");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityEdition", b =>
+            {
+                b.Navigation("EnumerableTitle");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityEffort", b =>
             {
                 b.Navigation("EnumerableLecture");
             });
 
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Alumni.EntityLecture", b =>
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityImage", b =>
+            {
+                b.Navigation("EnumerableBiblioImage");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityLanguage", b =>
+            {
+                b.Navigation("EnumerableTitle");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityLecture", b =>
             {
                 b.Navigation("EnumerableBiblioLecture");
 
@@ -1954,144 +2035,78 @@ partial class ContextModelSnapshot : ModelSnapshot
                 b.Navigation("EnumerableSection");
             });
 
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Alumni.EntityPre", b =>
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityPeriod", b =>
+            {
+                b.Navigation("EnumerableCourse");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityPre", b =>
             {
                 b.Navigation("EnumerableLecturePre");
             });
 
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Alumni.EntityTeacher", b =>
-            {
-                b.Navigation("EnumerableLectureTeacher");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Alumni.EntityType", b =>
-            {
-                b.Navigation("EnumerableLecture");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Alumni.EntityWork", b =>
-            {
-                b.Navigation("EnumerableLecture");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Biblio.EntityAuthor", b =>
-            {
-                b.Navigation("EnumerableBiblioAuthor");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Biblio.EntityBiblio", b =>
-            {
-                b.Navigation("EnumerableBiblioAuthor");
-
-                b.Navigation("EnumerableBiblioImage");
-
-                b.Navigation("EnumerableBiblioLecture");
-
-                b.Navigation("EnumerableTitleBiblio");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Biblio.EntityImage", b =>
-            {
-                b.Navigation("EnumerableBiblioImage");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Entitled.EntityDisclaimer", b =>
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityPublisher", b =>
             {
                 b.Navigation("EnumerableTitle");
             });
 
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Entitled.EntityEdition", b =>
-            {
-                b.Navigation("EnumerableTitle");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Entitled.EntityLanguage", b =>
-            {
-                b.Navigation("EnumerableTitle");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Entitled.EntityPublisher", b =>
-            {
-                b.Navigation("EnumerableTitle");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Entitled.EntityTitle", b =>
-            {
-                b.Navigation("EnumerableTitleBiblio");
-
-                b.Navigation("EnumerableTitleUrl");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Entitled.EntityUrl", b =>
-            {
-                b.Navigation("EnumerableTitleUrl");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Entitled.EntityYear", b =>
-            {
-                b.Navigation("EnumerableTitle");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Identity.EntityRole", b =>
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityRole", b =>
             {
                 b.Navigation("EnumerableUserRole");
             });
 
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Identity.EntityUser", b =>
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntitySection", b =>
+            {
+                b.Navigation("EnumerableLine");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityState", b =>
+            {
+                b.Navigation("EnumerableCity");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityTeacher", b =>
+            {
+                b.Navigation("EnumerableLectureTeacher");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityTitle", b =>
+            {
+                b.Navigation("EnumerableTitleBiblio");
+
+                b.Navigation("EnumerableTitleUrl");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityType", b =>
+            {
+                b.Navigation("EnumerableLecture");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityUnit", b =>
+            {
+                b.Navigation("EnumerableCourse");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityUrl", b =>
+            {
+                b.Navigation("EnumerableTitleUrl");
+            });
+
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityUser", b =>
             {
                 b.Navigation("EnumerableUserClaim");
 
                 b.Navigation("EnumerableUserRole");
             });
 
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Locals.EntityCity", b =>
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityWork", b =>
             {
-                b.Navigation("EnumerablePublisher");
+                b.Navigation("EnumerableLecture");
             });
 
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Locals.EntityCountry", b =>
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityYear", b =>
             {
-                b.Navigation("EnumerableStates");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Locals.EntityState", b =>
-            {
-                b.Navigation("EnumerableCity");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Sector.EntityDetail", b =>
-            {
-                b.Navigation("EnumerableSection");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Sector.EntitySection", b =>
-            {
-                b.Navigation("EnumerableLine");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Series.EntityCourse", b =>
-            {
-                b.Navigation("EnumerableLectureCourse");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Series.EntityCycle", b =>
-            {
-                b.Navigation("EnumerableCourse");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Series.EntityDuration", b =>
-            {
-                b.Navigation("EnumerableCourse");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Series.EntityPeriod", b =>
-            {
-                b.Navigation("EnumerableCourse");
-            });
-
-        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.Series.EntityUnit", b =>
-            {
-                b.Navigation("EnumerableCourse");
+                b.Navigation("EnumerableTitle");
             });
 #pragma warning restore 612, 618
     }

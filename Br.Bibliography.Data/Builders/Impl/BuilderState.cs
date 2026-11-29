@@ -1,19 +1,43 @@
-﻿using Br.Bibliography.Data.Builders.Interfaces;
+﻿using Br.Bibliography.Data.Builders.Base;
 using Br.Bibliography.Util.Constants.Base;
 using Br.Bibliography.Util.Fluent.Base;
 using Microsoft.EntityFrameworkCore;
 
 namespace Br.Bibliography.Data.Builders.Impl
 {
-    public class BuilderState : Base.Builder, IBuilderState
+    public class BuilderState : Base.Builder
     {
+        #region Constructor
+
+        private BuilderState() { }
+
+        #endregion
+
+        #region Factory
+
+        private static IBuilder Factory() => new BuilderState();
+
+        #endregion
+
+        #region Singleton
+
+        private static IBuilder? _builder = null;
+
+        public static IBuilder Singleton => _builder = _builder ?? Factory();
+
+        #endregion
+
+        #region Fluent
+
         public override string[] EntityNameParts => [Constant.Base.STATE];
+
+        #endregion
 
         public override void Build(ModelBuilder builder)
         {
             #region Entity
 
-            var e = builder.Entity<Model.Entities.Impl.Locals.EntityState>();
+            var e = builder.Entity<Model.Entities.Impl.EntityState>();
 
             #endregion
 

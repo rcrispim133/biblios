@@ -1,9 +1,9 @@
-﻿using Br.Bibliography.Model.Entities.Impl.Identity;
-using Br.Bibliography.Web.Packets.Base.Interfaces;
+﻿using Br.Bibliography.Model.Entities.Impl;
+using Br.Bibliography.Web.Packets.Base;
 
 namespace Br.Bibliography.Web.Packets.Interfaces.Identity
 {
-    public interface IPacketRole : IPacketBase<EntityRole>
+    public interface IPacketRole : IPacket<EntityRole>
     {
     }
 }

@@ -2,7 +2,7 @@
 using Br.Bibliography.Data.Contexts.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
-using EntityState = Br.Bibliography.Model.Entities.Impl.Locals.EntityState;
+using EntityState = Br.Bibliography.Model.Entities.Impl.EntityState;
 
 namespace Br.Bibliography.Data.Contexts.Impl
 {
