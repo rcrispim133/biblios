@@ -10,6 +10,12 @@
 
         string WHITESPACE { get; }
 
+        string RANDOM { get; }
+
+        string BLANK { get; }
+
+        string DEFAULT { get; }
+
         #endregion
     }
 }

@@ -25,6 +25,12 @@ namespace Br.Bibliography.Util.Constants.Impl
 
         public string WHITESPACE => new string(Constant.Char.EMPTY, Constant.Max.MaxText);
 
+        public string RANDOM => Path.GetRandomFileName();
+
+        public string BLANK => new string(Constant.Char.EMPTY, Constant.Max.MaxText);
+
+        public string DEFAULT => "DEFAULT";
+
         #endregion
     }
 }

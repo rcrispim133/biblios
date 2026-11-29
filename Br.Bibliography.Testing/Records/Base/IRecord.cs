@@ -4,32 +4,36 @@ namespace Br.Bibliography.Testing.Records.Base
 {
     public interface IRecord<TEntity, TPacket> where TEntity : class where TPacket : IPacket<TEntity>
     {
-        #region BASE
+        TEntity? EntityDefault { get; }
 
-        TEntity? EntityBaseDefault { get; init; }
+        TEntity? EntityBaseNull { get; }
 
-        TEntity? EntityBaseNull { get; init; }
+        TEntity? EntityBaseZeroKey { get; }
 
-        TEntity? EntityBaseZeroKey { get; init; }
+        TEntity? EntityBaseMinKey { get; }
 
-        TEntity? EntityBaseMinKey { get; init; }
+        TEntity? EntityBaseMaxKey { get; }
 
-        TEntity? EntityBaseMaxKey { get; init; }
+        TEntity? EntityBaseRandomKey { get; }
 
-        TEntity? EntityBaseRandomKey { get; init; }
+        TEntity? EntityTextNull { get; }
 
-        #endregion
+        TEntity? EntityTextEmpty { get; }
 
-        #region TEXT
+        TEntity? EntityTextWhitespace { get; }
 
-        TEntity? EntityTextNull { get; init; }
+        TEntity? EntityTextBlank { get; }
 
-        TEntity? EntityTextEmpty { get; init; }
+        TEntity? EntityTextDefault { get; }
 
-        TEntity? EntityTextWhitespace { get; init; }
+        TEntity? EntityTextOverflow { get; }
 
-        TEntity? EntityTextRandom { get; init; }
+        TEntity? EntityTextRandom { get; }
 
-        #endregion
+        TEntity? EnumerableDefault { get; }
+
+        TEntity? EnumerableEmpty { get; }
+
+        TEntity? EnumerableNull { get; }
     }
 }

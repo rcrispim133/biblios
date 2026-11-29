@@ -6,6 +6,14 @@
 
         int Zero { get; }
 
+        int Minimum { get; }
+
+        int Maximum { get; }
+
+        int Random { get; }
+
+        int Seed { get; }
+
         #endregion
     }
 }
