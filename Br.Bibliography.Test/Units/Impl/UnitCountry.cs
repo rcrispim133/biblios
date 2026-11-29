@@ -8,13 +8,16 @@ using Br.Bibliography.Web.Packets.Impl;
 
 namespace Br.Bibliography.Testing.Units.Impl
 {
-    public class UnitCountry : Unit<EntityCountry, PacketCountry, RecordCountry, ControllerCountry>, IUnitCountry
+    [TestClass]
+    public sealed class UnitCountry : Unit<EntityCountry, PacketCountry, RecordCountry, ControllerCountry>, IUnitCountry
     {
         #region CONSTRUCTORS
 
         private UnitCountry(ControllerCountry controller, RecordCountry record) : base(controller, record) { }
 
-        public UnitCountry(Context context) : this(ControllerCountry.Factory(context), RecordCountry.Factory()) { }
+        private UnitCountry(Context context) : this(ControllerCountry.Factory(context), RecordCountry.Factory()) { }
+
+        public UnitCountry() : this(Context.Factory()) { }
 
         #endregion
     }

@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Br.Bibliography.Data.Migrations;
 
 [DbContext(typeof(Context))]
-[Migration("20261129014834_Pocos")]
-partial class _20261129014834_Pocos
+[Migration("20261129140548_Test")]
+partial class _20261129140548_Test
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -593,7 +593,7 @@ partial class _20261129014834_Pocos
 
                 b.Property<int>("KeyType")
                     .HasColumnType("INTEGER")
-                    .HasColumnName("key_typre")
+                    .HasColumnName("key_type")
                     .HasColumnOrder(4);
 
                 b.Property<int>("KeyWork")
@@ -625,7 +625,7 @@ partial class _20261129014834_Pocos
                     .HasDatabaseName("idx_key_lecture_credit");
 
                 b.HasIndex("KeyEffort")
-                    .HasDatabaseName("idx_key_lecture_typre");
+                    .HasDatabaseName("idx_key_lecture_type");
 
                 b.HasIndex("KeyType");
 
@@ -1151,7 +1151,7 @@ partial class _20261129014834_Pocos
                 var key = b.Property<int>("Key")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("INTEGER")
-                    .HasColumnName("key_typre")
+                    .HasColumnName("key_type")
                     .HasColumnOrder(0);
 
                 SqlitePropertyBuilderExtensions.UseAutoincrement(key);
@@ -1160,17 +1160,17 @@ partial class _20261129014834_Pocos
                     .IsRequired()
                     .HasMaxLength(144)
                     .HasColumnType("TEXT")
-                    .HasColumnName("txt_typre")
+                    .HasColumnName("txt_type")
                     .HasColumnOrder(1);
 
                 b.HasKey("Key")
-                    .HasName("pk_key_typre");
+                    .HasName("pk_key_type");
 
                 b.HasIndex("Key")
                     .IsUnique()
-                    .HasDatabaseName("idx_key_typre");
+                    .HasDatabaseName("idx_key_type");
 
-                b.ToTable("tbl_typre");
+                b.ToTable("tbl_type");
             });
 
         modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityUnit", b =>
@@ -1353,7 +1353,7 @@ partial class _20261129014834_Pocos
                     .IsRequired()
                     .HasMaxLength(16)
                     .HasColumnType("TEXT")
-                    .HasColumnName("txt_user_claim_typre")
+                    .HasColumnName("txt_user_claim_type")
                     .HasColumnOrder(3);
 
                 b.Property<string>("ClaimValue")
@@ -1668,7 +1668,7 @@ partial class _20261129014834_Pocos
                     .HasForeignKey("KeyType")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired()
-                    .HasConstraintName("fk_typre_lecture");
+                    .HasConstraintName("fk_type_lecture");
 
                 b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityWork", "EntityWork")
                     .WithMany("EnumerableLecture")

@@ -28,7 +28,7 @@ namespace Br.Bibliography.Util.Constants.Impl
 
         public string TEACHER => "teacher";
 
-        public string TYPE => "typre";
+        public string TYPE => "type";
 
         public string WORK => "work";
 

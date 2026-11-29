@@ -16,7 +16,7 @@ partial class ContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261129014834_Pocos";
+    public override string LastMigrationId => "20261129140548_Test";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -595,7 +595,7 @@ partial class ContextModelSnapshot : ModelSnapshot
 
                 b.Property<int>("KeyType")
                     .HasColumnType("INTEGER")
-                    .HasColumnName("key_typre")
+                    .HasColumnName("key_type")
                     .HasColumnOrder(4);
 
                 b.Property<int>("KeyWork")
@@ -627,7 +627,7 @@ partial class ContextModelSnapshot : ModelSnapshot
                     .HasDatabaseName("idx_key_lecture_credit");
 
                 b.HasIndex("KeyEffort")
-                    .HasDatabaseName("idx_key_lecture_typre");
+                    .HasDatabaseName("idx_key_lecture_type");
 
                 b.HasIndex("KeyType");
 
@@ -1153,7 +1153,7 @@ partial class ContextModelSnapshot : ModelSnapshot
                 var key = b.Property<int>("Key")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("INTEGER")
-                    .HasColumnName("key_typre")
+                    .HasColumnName("key_type")
                     .HasColumnOrder(0);
 
                 SqlitePropertyBuilderExtensions.UseAutoincrement(key);
@@ -1162,17 +1162,17 @@ partial class ContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasMaxLength(144)
                     .HasColumnType("TEXT")
-                    .HasColumnName("txt_typre")
+                    .HasColumnName("txt_type")
                     .HasColumnOrder(1);
 
                 b.HasKey("Key")
-                    .HasName("pk_key_typre");
+                    .HasName("pk_key_type");
 
                 b.HasIndex("Key")
                     .IsUnique()
-                    .HasDatabaseName("idx_key_typre");
+                    .HasDatabaseName("idx_key_type");
 
-                b.ToTable("tbl_typre");
+                b.ToTable("tbl_type");
             });
 
         modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityUnit", b =>
@@ -1355,7 +1355,7 @@ partial class ContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasMaxLength(16)
                     .HasColumnType("TEXT")
-                    .HasColumnName("txt_user_claim_typre")
+                    .HasColumnName("txt_user_claim_type")
                     .HasColumnOrder(3);
 
                 b.Property<string>("ClaimValue")
@@ -1670,7 +1670,7 @@ partial class ContextModelSnapshot : ModelSnapshot
                     .HasForeignKey("KeyType")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired()
-                    .HasConstraintName("fk_typre_lecture");
+                    .HasConstraintName("fk_type_lecture");
 
                 b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityWork", "EntityWork")
                     .WithMany("EnumerableLecture")

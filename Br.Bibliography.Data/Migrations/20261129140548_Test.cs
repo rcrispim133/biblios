@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Br.Bibliography.Data.Migrations;
 
 /// <inheritdoc />
-public partial class _20261129014834_Pocos : Migration
+public partial class _20261129140548_Test : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -224,16 +224,16 @@ public partial class _20261129014834_Pocos : Migration
             });
 
         migrationBuilder.CreateTable(
-            name: "tbl_typre",
+            name: "tbl_type",
             columns: table => new
             {
-                key_typre = table.Column<int>(type: "INTEGER", nullable: false)
+                key_type = table.Column<int>(type: "INTEGER", nullable: false)
                     .Annotation("Sqlite:Autoincrement", true),
-                txt_typre = table.Column<string>(type: "TEXT", maxLength: 144, nullable: false)
+                txt_type = table.Column<string>(type: "TEXT", maxLength: 144, nullable: false)
             },
             constraints: table =>
             {
-                table.PrimaryKey("pk_key_typre", x => x.key_typre);
+                table.PrimaryKey("pk_key_type", x => x.key_type);
             });
 
         migrationBuilder.CreateTable(
@@ -498,7 +498,7 @@ public partial class _20261129014834_Pocos : Migration
                 key_user_claim = table.Column<int>(type: "INTEGER", nullable: false)
                     .Annotation("Sqlite:Autoincrement", true),
                 id_user = table.Column<int>(type: "INTEGER", nullable: false),
-                txt_user_claim_typre = table.Column<string>(type: "TEXT", maxLength: 16, nullable: false),
+                txt_user_claim_type = table.Column<string>(type: "TEXT", maxLength: 16, nullable: false),
                 txt_user_claim_value = table.Column<string>(type: "TEXT", maxLength: 16, nullable: false)
             },
             constraints: table =>
@@ -547,7 +547,7 @@ public partial class _20261129014834_Pocos : Migration
                 key_credit = table.Column<int>(type: "INTEGER", nullable: false),
                 key_work = table.Column<int>(type: "INTEGER", nullable: false),
                 key_effort = table.Column<int>(type: "INTEGER", nullable: false),
-                key_typre = table.Column<int>(type: "INTEGER", nullable: false),
+                key_type = table.Column<int>(type: "INTEGER", nullable: false),
                 acr_lecture = table.Column<string>(type: "TEXT", maxLength: 500, nullable: false),
                 txt_lecture = table.Column<string>(type: "TEXT", maxLength: 144, nullable: false),
                 txt_translate_lecture = table.Column<string>(type: "TEXT", maxLength: 144, nullable: true),
@@ -570,10 +570,10 @@ public partial class _20261129014834_Pocos : Migration
                     principalColumn: "key_effort",
                     onDelete: ReferentialAction.Cascade);
                 table.ForeignKey(
-                    name: "fk_typre_lecture",
-                    column: x => x.key_typre,
-                    principalTable: "tbl_typre",
-                    principalColumn: "key_typre",
+                    name: "fk_type_lecture",
+                    column: x => x.key_type,
+                    principalTable: "tbl_type",
+                    principalColumn: "key_type",
                     onDelete: ReferentialAction.Cascade);
                 table.ForeignKey(
                     name: "fk_work_lecture",
@@ -1047,7 +1047,7 @@ public partial class _20261129014834_Pocos : Migration
             column: "key_credit");
 
         migrationBuilder.CreateIndex(
-            name: "idx_key_lecture_typre",
+            name: "idx_key_lecture_type",
             table: "tbl_lecture",
             column: "key_effort");
 
@@ -1057,9 +1057,9 @@ public partial class _20261129014834_Pocos : Migration
             column: "key_work");
 
         migrationBuilder.CreateIndex(
-            name: "IX_tbl_lecture_key_typre",
+            name: "IX_tbl_lecture_key_type",
             table: "tbl_lecture",
-            column: "key_typre");
+            column: "key_type");
 
         migrationBuilder.CreateIndex(
             name: "idx_key_lecture_course",
@@ -1264,9 +1264,9 @@ public partial class _20261129014834_Pocos : Migration
             column: "key_url");
 
         migrationBuilder.CreateIndex(
-            name: "idx_key_typre",
-            table: "tbl_typre",
-            column: "key_typre",
+            name: "idx_key_type",
+            table: "tbl_type",
+            column: "key_type",
             unique: true);
 
         migrationBuilder.CreateIndex(
@@ -1480,7 +1480,7 @@ public partial class _20261129014834_Pocos : Migration
             name: "tbl_effort");
 
         migrationBuilder.DropTable(
-            name: "tbl_typre");
+            name: "tbl_type");
 
         migrationBuilder.DropTable(
             name: "tbl_work");

@@ -33,6 +33,7 @@ namespace Br.Bibliography.Testing.Units.Base
 
         #region ERROR
 
+        [TestMethod]
         public virtual void ErrorCreateEntityBaseNull()
         {
             // Arrange
@@ -47,6 +48,7 @@ namespace Br.Bibliography.Testing.Units.Base
             Assert.IsTrue(packet.HttpStatusCode == HttpStatusCode.BadRequest.ParseFromEnum());
         }
 
+        [TestMethod]
         public virtual void ErrorCreateEntityTextNull()
         {
             // Arrange
@@ -65,6 +67,7 @@ namespace Br.Bibliography.Testing.Units.Base
 
         #region BASE
 
+        [TestMethod]
         public virtual void SuccessCreateEntityBaseDefault()
         {
             // Arrange
@@ -80,6 +83,7 @@ namespace Br.Bibliography.Testing.Units.Base
             Assert.IsTrue(packet.HttpStatusCode == HttpStatusCode.OK.ParseFromEnum());
         }
 
+        [TestMethod]
         public virtual void SuccessCreateEntityBaseMaxKey()
         {
             // Arrange
@@ -95,6 +99,7 @@ namespace Br.Bibliography.Testing.Units.Base
             Assert.IsTrue(packet.HttpStatusCode == HttpStatusCode.OK.ParseFromEnum());
         }
 
+        [TestMethod]
         public virtual void SuccessCreateEntityBaseMinKey()
         {
             // Arrange
@@ -110,6 +115,7 @@ namespace Br.Bibliography.Testing.Units.Base
             Assert.IsTrue(packet.HttpStatusCode == HttpStatusCode.OK.ParseFromEnum());
         }
 
+        [TestMethod]
         public virtual void SuccessCreateEntityBaseRandomKey()
         {
             // Arrange
@@ -125,6 +131,7 @@ namespace Br.Bibliography.Testing.Units.Base
             Assert.IsTrue(packet.HttpStatusCode == HttpStatusCode.OK.ParseFromEnum());
         }
 
+        [TestMethod]
         public virtual void SuccessCreateEntityBaseZeroKey()
         {
             // Arrange
@@ -144,6 +151,7 @@ namespace Br.Bibliography.Testing.Units.Base
 
         #region TEXT
 
+        [TestMethod]
         public virtual void SuccessCreateEntityTextBlank()
         {
             // Arrange
@@ -159,6 +167,7 @@ namespace Br.Bibliography.Testing.Units.Base
             Assert.IsTrue(packet.HttpStatusCode == HttpStatusCode.OK.ParseFromEnum());
         }
 
+        [TestMethod]
         public virtual void SuccessCreateEntityTextDefault()
         {
             // Arrange
@@ -174,6 +183,7 @@ namespace Br.Bibliography.Testing.Units.Base
             Assert.IsTrue(packet.HttpStatusCode == HttpStatusCode.OK.ParseFromEnum());
         }
 
+        [TestMethod]
         public virtual void SuccessCreateEntityTextEmpty()
         {
             // Arrange
@@ -189,6 +199,7 @@ namespace Br.Bibliography.Testing.Units.Base
             Assert.IsTrue(packet.HttpStatusCode == HttpStatusCode.OK.ParseFromEnum());
         }
 
+        [TestMethod]
         public virtual void SuccessCreateEntityTextOverflow()
         {
             // Arrange
@@ -204,6 +215,7 @@ namespace Br.Bibliography.Testing.Units.Base
             Assert.IsTrue(packet.HttpStatusCode == HttpStatusCode.OK.ParseFromEnum());
         }
 
+        [TestMethod]
         public virtual void SuccessCreateEntityTextRandom()
         {
             // Arrange
@@ -220,6 +232,5 @@ namespace Br.Bibliography.Testing.Units.Base
         }
 
         #endregion
-
     }
 }

@@ -34,6 +34,12 @@ namespace Br.Bibliography.Data.Contexts.Base
         IdentityUserToken<int>,
         IdentityUserPasskey<int>>
     {
+        public Context() { }
+
+        private static Context? _context = null;
+
+        public static Context Factory() => _context = _context ?? new Context();
+
         public DbSet<EntityAuthor> DbSetAuthor { get; set; }
         public DbSet<EntityBiblio> DbSetBiblio { get; set; }
         public DbSet<EntityBiblioAuthor> DbSetBiblioAuthor { get; set; }
