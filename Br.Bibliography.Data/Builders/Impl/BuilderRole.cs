@@ -16,7 +16,7 @@ namespace Br.Bibliography.Data.Builders.Impl
 
         #region Factory
 
-        private static IBuilder Factory() => new BuilderRole();
+        private static IBuilder CreateSingleton() => new BuilderRole();
 
         #endregion
 
@@ -24,7 +24,7 @@ namespace Br.Bibliography.Data.Builders.Impl
 
         private static IBuilder? _builder = null;
 
-        public static IBuilder Singleton => _builder = _builder ?? Factory();
+        public static IBuilder Singleton => _builder = _builder ?? CreateSingleton();
 
         #endregion
 
