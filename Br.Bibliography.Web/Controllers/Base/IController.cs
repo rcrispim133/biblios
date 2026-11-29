@@ -1,4 +1,5 @@
 ﻿using Br.Bibliography.Data.Repositories.Base;
+using Br.Bibliography.Model.Entities.Base;
 using Br.Bibliography.Web.Packets.Base;
 using Microsoft.AspNetCore.Mvc;
 
@@ -6,7 +7,7 @@ namespace Br.Bibliography.Web.Controllers.Base
 {
     public interface IController<TEntity, TPacket>
         where TPacket : IPacket<TEntity>
-        where TEntity : class
+        where TEntity : class, IEntity<TEntity>
     {
         #region PROPERTIES
 

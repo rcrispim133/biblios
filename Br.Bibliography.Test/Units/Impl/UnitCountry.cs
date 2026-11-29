@@ -1,12 +1,12 @@
 ﻿using Br.Bibliography.Data.Contexts.Base;
 using Br.Bibliography.Model.Entities.Impl;
-using Br.Bibliography.Testing.Records.Impl;
-using Br.Bibliography.Testing.Units.Base;
-using Br.Bibliography.Testing.Units.Interfaces;
+using Br.Bibliography.Test.Records.Impl;
+using Br.Bibliography.Test.Units.Base;
+using Br.Bibliography.Test.Units.Interfaces;
 using Br.Bibliography.Web.Controllers.Impl;
 using Br.Bibliography.Web.Packets.Impl;
 
-namespace Br.Bibliography.Testing.Units.Impl
+namespace Br.Bibliography.Test.Units.Impl
 {
     [TestClass]
     public sealed class UnitCountry : Unit<EntityCountry, PacketCountry, RecordCountry, ControllerCountry>, IUnitCountry

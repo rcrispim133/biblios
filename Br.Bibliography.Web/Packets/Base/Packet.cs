@@ -1,9 +1,10 @@
-﻿using Br.Bibliography.Util.Extensions.Impl;
+﻿using Br.Bibliography.Model.Entities.Base;
+using Br.Bibliography.Util.Extensions.Impl;
 using System.Net;
 
 namespace Br.Bibliography.Web.Packets.Base
 {
-    public abstract class Packet<TEntity> : IPacket<TEntity> where TEntity : class
+    public abstract class Packet<TEntity> : IPacket<TEntity> where TEntity : class, IEntity<TEntity>
     {
         #region CONSTRUCTOR
 

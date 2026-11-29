@@ -1,8 +1,9 @@
 ﻿using Br.Bibliography.Data.Contexts.Base;
+using Br.Bibliography.Model.Entities.Base;
 
 namespace Br.Bibliography.Data.Repositories.Base
 {
-    public interface IRepository<TEntity> where TEntity : class
+    public interface IRepository<TEntity> where TEntity : class, IEntity<TEntity>
     {
         #region PROPERTIES
 

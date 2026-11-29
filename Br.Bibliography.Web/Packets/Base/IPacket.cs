@@ -1,6 +1,8 @@
-﻿namespace Br.Bibliography.Web.Packets.Base
+﻿using Br.Bibliography.Model.Entities.Base;
+
+namespace Br.Bibliography.Web.Packets.Base
 {
-    public interface IPacket<TEntity> where TEntity : class
+    public interface IPacket<TEntity> where TEntity : class, IEntity<TEntity>
     {
         #region PROPERTIES
 

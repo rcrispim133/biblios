@@ -1,6 +1,9 @@
-﻿namespace Br.Bibliography.Model.Entities.Impl
+﻿using Br.Bibliography.Model.Entities.Base;
+using Br.Bibliography.Model.Entities.Interfaces;
+
+namespace Br.Bibliography.Model.Entities.Impl
 {
-    public class EntityPeriod
+    public class EntityPeriod : Entity<EntityPeriod>, IEntityPeriod
     {
         #region Keys
 

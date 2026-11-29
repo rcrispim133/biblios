@@ -1,8 +1,9 @@
 ﻿using Br.Bibliography.Data.Contexts.Base;
+using Br.Bibliography.Model.Entities.Base;
 
 namespace Br.Bibliography.Data.Repositories.Base
 {
-    public abstract class Repository<TEntity> : IRepository<TEntity> where TEntity : class
+    public abstract class Repository<TEntity> : IRepository<TEntity> where TEntity : class, IEntity<TEntity>
     {
         #region CONSTRUCTOR
 

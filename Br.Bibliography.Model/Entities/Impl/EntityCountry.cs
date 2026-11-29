@@ -1,13 +1,15 @@
-﻿namespace Br.Bibliography.Model.Entities.Impl
+﻿using Br.Bibliography.Model.Entities.Base;
+using Br.Bibliography.Model.Entities.Interfaces;
+
+namespace Br.Bibliography.Model.Entities.Impl
 {
-    public class EntityCountry
+    public class EntityCountry : Entity<EntityCountry>, IEntityCountry
     {
         #region Keys
 
         public int? Key { get; set; }
 
         #endregion
-
 
         #region Properties
 

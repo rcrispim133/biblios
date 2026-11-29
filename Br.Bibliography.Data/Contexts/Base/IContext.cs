@@ -1,9 +1,10 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Br.Bibliography.Model.Entities.Base;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 
 namespace Br.Bibliography.Data.Contexts.Base
 {
-    public interface IContext<TEntity> where TEntity : class
+    public interface IContext<TEntity> where TEntity : class, IEntity<TEntity>
     {
         DbSet<TEntity> DbSet { get; init; }
 

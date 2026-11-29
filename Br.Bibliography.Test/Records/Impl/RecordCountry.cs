@@ -1,8 +1,8 @@
 ﻿using Br.Bibliography.Model.Entities.Impl;
-using Br.Bibliography.Testing.Records.Interfaces;
+using Br.Bibliography.Test.Records.Interfaces;
 using Br.Bibliography.Util.Constants.Base;
 
-namespace Br.Bibliography.Testing.Records.Impl
+namespace Br.Bibliography.Test.Records.Impl
 {
     public class RecordCountry : IRecordCountry
     {

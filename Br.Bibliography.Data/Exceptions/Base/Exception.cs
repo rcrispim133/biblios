@@ -1,6 +1,8 @@
-﻿namespace Br.Bibliography.Data.Exceptions.Base
+﻿using Br.Bibliography.Model.Entities.Base;
+
+namespace Br.Bibliography.Data.Exceptions.Base
 {
-    public abstract class Exception<TEntity> : System.Exception, IException<TEntity> where TEntity : class
+    public abstract class Exception<TEntity> : System.Exception, IException<TEntity> where TEntity : class, IEntity<TEntity>
     {
         #region CONSTRUCTOR
 

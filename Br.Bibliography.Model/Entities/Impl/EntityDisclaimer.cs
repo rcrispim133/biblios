@@ -1,8 +1,9 @@
-﻿using System.Text.Json.Serialization;
+﻿using Br.Bibliography.Model.Entities.Base;
+using Br.Bibliography.Model.Entities.Interfaces;
 
 namespace Br.Bibliography.Model.Entities.Impl
 {
-    public class EntityDisclaimer
+    public class EntityDisclaimer : Entity<EntityDisclaimer>, IEntityDisclaimer
     {
         #region Keys
 

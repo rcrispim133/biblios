@@ -1,9 +1,12 @@
-﻿using Br.Bibliography.Web.Packets.Base;
+﻿using Br.Bibliography.Model.Entities.Base;
+using Br.Bibliography.Web.Packets.Base;
 
-namespace Br.Bibliography.Testing.Records.Base
+namespace Br.Bibliography.Test.Records.Base
 {
-    public interface IRecord<TEntity, TPacket> where TEntity : class where TPacket : IPacket<TEntity>
+    public interface IRecord<TEntity, TPacket> where TEntity : class, IEntity<TEntity> where TPacket : IPacket<TEntity>
     {
+        #region BASE
+
         TEntity? EntityDefault { get; }
 
         TEntity? EntityBaseNull { get; }
@@ -15,6 +18,10 @@ namespace Br.Bibliography.Testing.Records.Base
         TEntity? EntityBaseMaxKey { get; }
 
         TEntity? EntityBaseRandomKey { get; }
+
+        #endregion
+
+        #region TEXT
 
         TEntity? EntityTextNull { get; }
 
@@ -30,10 +37,16 @@ namespace Br.Bibliography.Testing.Records.Base
 
         TEntity? EntityTextRandom { get; }
 
+        #endregion
+
+        #region ENUMERABLE
+
         TEntity? EnumerableDefault { get; }
 
         TEntity? EnumerableEmpty { get; }
 
         TEntity? EnumerableNull { get; }
+
+        #endregion
     }
 }
