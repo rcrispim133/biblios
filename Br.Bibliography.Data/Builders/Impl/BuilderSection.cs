@@ -31,7 +31,7 @@ namespace Br.Bibliography.Data.Builders.Impl
 
         #region Fluent
 
-        public override string[] EntityNameParts => [Constant.Base.SECTION];
+        public override string[] EntityNameParts => [Constant.Entity.SECTION];
 
         #endregion
 
@@ -61,12 +61,12 @@ namespace Br.Bibliography.Data.Builders.Impl
 
             e.HasIndex(x => x.KeyLecture)
                 .HasDatabaseName(Fluent.IndexDatabaseNameFromParams(
-                    [Constant.Base.SECTION, Constant.Base.LECTURE]))
+                    [Constant.Entity.SECTION, Constant.Entity.LECTURE]))
                 .IsUnique(false);
 
             e.HasIndex(x => x.KeyDetail)
                 .HasDatabaseName(Fluent.IndexDatabaseNameFromParams(
-                    [Constant.Base.SECTION, Constant.Base.DETAIL]))
+                    [Constant.Entity.SECTION, Constant.Entity.DETAIL]))
                 .IsUnique(false);
 
             #endregion
@@ -86,12 +86,12 @@ namespace Br.Bibliography.Data.Builders.Impl
                 .IsRequired();
 
             e.Property(x => x.KeyLecture)
-                .HasColumnName(Fluent.ForeignKeyColumnNameFromParams([Constant.Base.LECTURE]))
+                .HasColumnName(Fluent.ForeignKeyColumnNameFromParams([Constant.Entity.LECTURE]))
                 .HasColumnOrder(order++)
                 .IsRequired();
 
             e.Property(x => x.KeyDetail)
-                .HasColumnName(Fluent.ForeignKeyColumnNameFromParams([Constant.Base.DETAIL]))
+                .HasColumnName(Fluent.ForeignKeyColumnNameFromParams([Constant.Entity.DETAIL]))
                 .HasColumnOrder(order++)
                 .IsRequired();
 
@@ -103,19 +103,19 @@ namespace Br.Bibliography.Data.Builders.Impl
                 .WithMany(x => x.EnumerableSection)
                 .HasForeignKey(x => x.KeyLecture)
                 .HasPrincipalKey(x => x.Key)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Base.SECTION, Constant.Base.LECTURE]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Entity.SECTION, Constant.Entity.LECTURE]));
 
             e.HasOne(x => x.EntityDetail)
                 .WithMany(x => x.EnumerableSection)
                 .HasForeignKey(x => x.KeyDetail)
                 .HasPrincipalKey(x => x.Key)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Base.SECTION, Constant.Base.DETAIL]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Entity.SECTION, Constant.Entity.DETAIL]));
 
             e.HasMany(x => x.EnumerableLine)
                 .WithOne(x => x.EntitySection)
                 .HasForeignKey(x => x.KeySection)
                 .HasPrincipalKey(x => x.Key)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Base.SECTION, Constant.Base.LINE]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Entity.SECTION, Constant.Entity.LINE]));
 
             #endregion
         }

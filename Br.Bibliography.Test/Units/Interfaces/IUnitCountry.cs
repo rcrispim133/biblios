@@ -1,12 +1,12 @@
 ﻿using Br.Bibliography.Model.Entities.Impl;
-using Br.Bibliography.Test.Records.Impl;
+using Br.Bibliography.Test.Records.Interfaces;
 using Br.Bibliography.Test.Units.Base;
-using Br.Bibliography.Web.Controllers.Impl;
-using Br.Bibliography.Web.Packets.Impl;
+using Br.Bibliography.Web.Controllers.Interfaces;
+using Br.Bibliography.Web.Packets.Interfaces;
 
 namespace Br.Bibliography.Test.Units.Interfaces
 {
-    public interface IUnitCountry : IUnit<EntityCountry, PacketCountry, RecordCountry, ControllerCountry>
+    public interface IUnitCountry : IUnit<EntityCountry, IPacketCountry, IRecordCountry, IControllerCountry>
     {
     }
 }

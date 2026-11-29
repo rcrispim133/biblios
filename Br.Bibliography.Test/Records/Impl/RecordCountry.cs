@@ -14,7 +14,7 @@ namespace Br.Bibliography.Test.Records.Impl
 
         #region FACTORY
 
-        public static RecordCountry Factory() => new RecordCountry();
+        public static IRecordCountry CreateRecord() => new RecordCountry();
 
         #endregion
 
@@ -142,7 +142,7 @@ namespace Br.Bibliography.Test.Records.Impl
             new()
             {
                 Key = Constant.Default.Key,
-                Text = new string(Constant.Char.EMPTY, Constant.Max.MaxText + 1),
+                Text = new string(Constant.Char.EMPTY, Constant.Max.Text + 1),
                 EnumerableStates = []
             };
 

@@ -20,42 +20,42 @@ namespace Br.Bibliography.Web.Controllers.Impl
 
         private ControllerUserRole(IRepositoryUserRole repository) : base(repository) { }
 
-        public ControllerUserRole(Context context) : this(RepositoryUserRole.Factory(ContextUserRole.Factory(context))) { }
+        public ControllerUserRole(Context context) : this(RepositoryUserRole.CreateRepository(ContextUserRole.CreateContext(context))) { }
 
         #endregion
 
         #region CREATE
 
         [HttpPost]
-        public override IPacketUserRole? HandleCreate([FromBody] EntityUserRole? entity) => PacketUserRole.Factory(Repository.Create(entity), HttpStatusCode.OK);
+        public override IPacketUserRole? HandleCreate([FromBody] EntityUserRole? entity) => PacketUserRole.CreatePacket(Repository.Create(entity), HttpStatusCode.OK);
 
         #endregion
 
         #region READ
 
         [HttpGet("{key:int}")]
-        public override IPacketUserRole? HandleRead(int? key) => PacketUserRole.Factory(Repository.Read(key), HttpStatusCode.OK);
+        public override IPacketUserRole? HandleRead(int? key) => PacketUserRole.CreatePacket(Repository.Read(key), HttpStatusCode.OK);
 
         #endregion
 
         #region UPDATE
 
         [HttpPut]
-        public override IPacketUserRole? HandleUpdate(int? key, [FromBody] EntityUserRole? entity) => PacketUserRole.Factory(Repository.Update(key, entity), HttpStatusCode.OK);
+        public override IPacketUserRole? HandleUpdate(int? key, [FromBody] EntityUserRole? entity) => PacketUserRole.CreatePacket(Repository.Update(key, entity), HttpStatusCode.OK);
 
         #endregion
 
         #region DELETE
 
         [HttpDelete("{key:int}")]
-        public override IPacketUserRole? HandleDelete(int? key) => PacketUserRole.Factory(Repository.Delete(key), HttpStatusCode.OK);
+        public override IPacketUserRole? HandleDelete(int? key) => PacketUserRole.CreatePacket(Repository.Delete(key), HttpStatusCode.OK);
 
         #endregion
 
         #region ENUMERABLE
 
         [HttpGet]
-        public override IEnumerable<IPacketUserRole>? HandleEnumerable() => Repository.Enumerable()?.Select(entity => PacketUserRole.Factory(Repository.Read(entity.Key), HttpStatusCode.OK));
+        public override IEnumerable<IPacketUserRole>? HandleEnumerable() => Repository.Enumerable()?.Select(entity => PacketUserRole.CreatePacket(Repository.Read(entity.Key), HttpStatusCode.OK));
 
         #endregion
     }

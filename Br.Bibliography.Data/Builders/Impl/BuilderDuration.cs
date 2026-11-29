@@ -30,7 +30,7 @@ namespace Br.Bibliography.Data.Builders.Impl
 
         #region Fluent
 
-        public override string[] EntityNameParts => [Constant.Base.DURATION];
+        public override string[] EntityNameParts => [Constant.Entity.DURATION];
 
         #endregion
 
@@ -76,7 +76,7 @@ namespace Br.Bibliography.Data.Builders.Impl
 
             e.Property(x => x.Text)
                 .HasColumnName(Fluent.TextColumnNameFromParams(EntityNameParts))
-                .HasMaxLength(Constant.Max.MaxText)
+                .HasMaxLength(Constant.Max.Text)
                 .HasColumnOrder(order++)
                 .IsRequired();
 
@@ -88,7 +88,7 @@ namespace Br.Bibliography.Data.Builders.Impl
                 .WithOne(x => x.EntityDuration)
                 .HasForeignKey(x => x.KeyDuration)
                 .HasPrincipalKey(x => x.Key)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Base.DURATION, Constant.Base.COURSE]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Entity.DURATION, Constant.Entity.COURSE]));
 
             #endregion
         }

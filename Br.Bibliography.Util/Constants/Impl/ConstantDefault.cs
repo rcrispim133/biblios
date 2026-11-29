@@ -12,7 +12,7 @@ namespace Br.Bibliography.Util.Constants.Impl
 
         #region Factory
 
-        public static IConstantDefault Factory() => new ConstantDefault();
+        public static IConstantDefault CreateConstant() => new ConstantDefault();
 
         #endregion
 

@@ -15,7 +15,7 @@ namespace Br.Bibliography.Data.Repositories.Impl
 
         #region FACTORY
 
-        public static IRepositoryUserClaim Factory(IContextUserClaim context) => new RepositoryUserClaim(context);
+        public static IRepositoryUserClaim CreateRepository(IContextUserClaim context) => new RepositoryUserClaim(context);
 
         #endregion
     }

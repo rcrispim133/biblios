@@ -30,7 +30,7 @@ namespace Br.Bibliography.Data.Builders.Impl
 
         #region Fluent
 
-        public override string[] EntityNameParts => [Constant.Base.LINE];
+        public override string[] EntityNameParts => [Constant.Entity.LINE];
 
         #endregion
 
@@ -60,7 +60,7 @@ namespace Br.Bibliography.Data.Builders.Impl
 
             e.HasIndex(x => x.KeySection)
                 .HasDatabaseName(Fluent.IndexDatabaseNameFromParams(
-                    [Constant.Base.LINE, Constant.Base.SECTION]))
+                    [Constant.Entity.LINE, Constant.Entity.SECTION]))
                 .IsUnique(false);
 
             #endregion
@@ -80,19 +80,19 @@ namespace Br.Bibliography.Data.Builders.Impl
                 .IsRequired();
 
             e.Property(x => x.LineMark)
-                .HasColumnName(Fluent.TextColumnNameFromParams([ Constant.Properties.MARK, Constant.Base.LINE]))
-                .HasMaxLength(Constant.Max.MaxMark)
+                .HasColumnName(Fluent.TextColumnNameFromParams([ Constant.Properties.MARK, Constant.Entity.LINE]))
+                .HasMaxLength(Constant.Max.Mark)
                 .HasColumnOrder(order++)
                 .IsRequired(false);
 
             e.Property(x => x.LineOrder)
-                .HasColumnName(Fluent.NumberColumnNameFromParams([Constant.Properties.ORDER, Constant.Base.LINE]))
+                .HasColumnName(Fluent.NumberColumnNameFromParams([Constant.Properties.ORDER, Constant.Entity.LINE]))
                 .HasColumnOrder(order++)
                 .IsRequired(false);
 
             e.Property(x => x.Text)
                 .HasColumnName(Fluent.TextColumnNameFromParams(EntityNameParts))
-                .HasMaxLength(Constant.Max.MaxText)
+                .HasMaxLength(Constant.Max.Text)
                 .HasColumnOrder(order++)
                 .IsRequired();
 
@@ -104,7 +104,7 @@ namespace Br.Bibliography.Data.Builders.Impl
                 .WithMany(x => x.EnumerableLine)
                 .HasForeignKey(x => x.KeySection)
                 .HasPrincipalKey(x => x.Key)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Base.LINE, Constant.Base.SECTION]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Entity.LINE, Constant.Entity.SECTION]));
 
             #endregion
         }

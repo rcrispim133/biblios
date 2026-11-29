@@ -24,7 +24,7 @@ namespace Br.Bibliography.Util.Constants.Base
 
         #region Entities
 
-        static abstract IConstantBase Base { get; }
+        static abstract IConstantEntity Entity { get; }
 
         #endregion
 

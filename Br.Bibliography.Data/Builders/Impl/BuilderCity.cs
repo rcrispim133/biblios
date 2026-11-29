@@ -30,7 +30,7 @@ namespace Br.Bibliography.Data.Builders.Impl
 
         #region Fluent
 
-        public override string[] EntityNameParts => [Constant.Base.CITY];
+        public override string[] EntityNameParts => [Constant.Entity.CITY];
 
         #endregion
 
@@ -60,7 +60,7 @@ namespace Br.Bibliography.Data.Builders.Impl
 
             e.HasIndex(x => x.KeyState)
                 .HasDatabaseName(Fluent.IndexDatabaseNameFromParams(
-                    [Constant.Base.CITY, Constant.Base.STATE]))
+                    [Constant.Entity.CITY, Constant.Entity.STATE]))
                 .IsUnique(false);
 
             #endregion
@@ -80,13 +80,13 @@ namespace Br.Bibliography.Data.Builders.Impl
                 .IsRequired();
 
             e.Property(x => x.KeyState)
-                .HasColumnName(Fluent.ForeignKeyColumnNameFromParams([Constant.Base.STATE]))
+                .HasColumnName(Fluent.ForeignKeyColumnNameFromParams([Constant.Entity.STATE]))
                 .HasColumnOrder(order++)
                 .IsRequired();
 
             e.Property(x => x.Text)
                 .HasColumnName(Fluent.TextColumnNameFromParams(EntityNameParts))
-                .HasMaxLength(Constant.Max.MaxText)
+                .HasMaxLength(Constant.Max.Text)
                 .HasColumnOrder(order++)
                 .IsRequired();
 
@@ -98,13 +98,13 @@ namespace Br.Bibliography.Data.Builders.Impl
                 .WithMany(x => x.EnumerableCity)
                 .HasForeignKey(x => x.KeyState)
                 .HasPrincipalKey(x=> x.Key)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Base.CITY, Constant.Base.STATE]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Entity.CITY, Constant.Entity.STATE]));
 
             e.HasMany(x => x.EnumerablePublisher)
                 .WithOne(x => x.EntityCity)
                 .HasForeignKey(x => x.KeyCity)
                 .HasPrincipalKey(x => x.Key)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Base.CITY, Constant.Base.PUBLISHER]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Entity.CITY, Constant.Entity.PUBLISHER]));
 
             #endregion
         }

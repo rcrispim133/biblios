@@ -31,7 +31,7 @@ namespace Br.Bibliography.Data.Builders.Impl
 
         #region Fluent
 
-        public override string[] EntityNameParts => [Constant.Base.DISCLAIMER];
+        public override string[] EntityNameParts => [Constant.Entity.DISCLAIMER];
 
 
         #endregion
@@ -77,8 +77,8 @@ namespace Br.Bibliography.Data.Builders.Impl
                 .IsRequired();
 
             e.Property(x => x.Desc)
-                .HasColumnName(Fluent.DescColumnNameFromParams([Constant.Base.DISCLAIMER]))
-                .HasMaxLength(Constant.Max.MaxDesc)
+                .HasColumnName(Fluent.DescColumnNameFromParams([Constant.Entity.DISCLAIMER]))
+                .HasMaxLength(Constant.Max.Desc)
                 .HasColumnOrder(order++)
                 .IsRequired();
 
@@ -90,7 +90,7 @@ namespace Br.Bibliography.Data.Builders.Impl
                 .WithOne(x => x.EntityDisclaimer)
                 .HasForeignKey(x => x.KeyDisclaimer)
                 .HasPrincipalKey(x => x.Key)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Base.DISCLAIMER, Constant.Base.TITLE]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Entity.DISCLAIMER, Constant.Entity.TITLE]));
 
             #endregion
         }

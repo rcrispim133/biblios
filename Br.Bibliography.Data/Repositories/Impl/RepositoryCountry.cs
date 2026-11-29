@@ -18,7 +18,7 @@ namespace Br.Bibliography.Data.Repositories.Impl
 
         #region FACTORY
 
-        public static IRepositoryCountry Factory(IContextCountry context) => new RepositoryCountry(context);
+        public static IRepositoryCountry CreateRepository(IContextCountry context) => new RepositoryCountry(context);
 
         #endregion
     }

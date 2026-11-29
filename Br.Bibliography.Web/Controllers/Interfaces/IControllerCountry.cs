@@ -1,10 +1,10 @@
 ﻿using Br.Bibliography.Model.Entities.Impl;
 using Br.Bibliography.Web.Controllers.Base;
-using Br.Bibliography.Web.Packets.Impl;
+using Br.Bibliography.Web.Packets.Interfaces;
 
 namespace Br.Bibliography.Web.Controllers.Interfaces
 {
-    public interface IControllerCountry : IController<EntityCountry, PacketCountry>
+    public interface IControllerCountry : IController<EntityCountry, IPacketCountry>
     {
     }
 }

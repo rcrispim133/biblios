@@ -14,9 +14,7 @@ namespace Br.Bibliography.Data.Exceptions.Testing.Impl
 
         #endregion
 
-        #region THROW
-
-        // TODO: static abstract
+        #region THROW // TODO: MESSAGE
 
         public static ExceptionTestingCountry Throw() => new ExceptionTestingCountry(null);
 

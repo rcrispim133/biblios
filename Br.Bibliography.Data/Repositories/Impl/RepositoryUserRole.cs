@@ -18,7 +18,7 @@ namespace Br.Bibliography.Data.Repositories.Impl
 
         #region FACTORY
 
-        public static IRepositoryUserRole Factory(IContextUserRole context) => new RepositoryUserRole(context);
+        public static IRepositoryUserRole CreateRepository(IContextUserRole context) => new RepositoryUserRole(context);
 
         #endregion
     }

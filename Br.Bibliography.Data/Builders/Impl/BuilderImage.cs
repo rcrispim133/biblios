@@ -30,7 +30,7 @@ namespace Br.Bibliography.Data.Builders.Impl
 
         #region Fluent
 
-        public override string[] EntityNameParts => [Constant.Base.IMAGE];
+        public override string[] EntityNameParts => [Constant.Entity.IMAGE];
 
         #endregion
 
@@ -77,13 +77,13 @@ namespace Br.Bibliography.Data.Builders.Impl
             e.Property(x => x.Text)
                 .HasColumnName(Fluent.TextColumnNameFromParams(EntityNameParts))
                 .HasColumnOrder(order++)
-                .HasMaxLength(Constant.Max.MaxText)
+                .HasMaxLength(Constant.Max.Text)
                 .IsRequired();
 
             e.Property(x => x.Raw)
-                .HasColumnName(Fluent.RawColumnNameFromParams([ Constant.Base.IMAGE ]))
+                .HasColumnName(Fluent.RawColumnNameFromParams([ Constant.Entity.IMAGE ]))
                 .HasColumnOrder(order++)
-                .HasMaxLength(Constant.Max.MaxRaw)
+                .HasMaxLength(Constant.Max.Raw)
                 .IsRequired();
 
             #endregion
@@ -94,7 +94,7 @@ namespace Br.Bibliography.Data.Builders.Impl
                 .WithOne(x => x.EntityImage)
                 .HasForeignKey(x => x.KeyImage)
                 .HasPrincipalKey(x => x.Key)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([ Constant.Base.IMAGE, Constant.Base.BIBLIO, Constant.Base.IMAGE ]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([ Constant.Entity.IMAGE, Constant.Entity.BIBLIO, Constant.Entity.IMAGE ]));
 
             #endregion
         }

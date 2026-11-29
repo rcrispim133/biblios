@@ -21,7 +21,7 @@ namespace Br.Bibliography.Data.Contexts.Impl
 
         #region Factory
 
-        public static IContextCountry Factory(Context context) => new ContextCountry(context);
+        public static IContextCountry CreateContext(Context context) => new ContextCountry(context);
 
         #endregion
 

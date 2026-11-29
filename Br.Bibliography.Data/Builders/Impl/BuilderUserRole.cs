@@ -30,7 +30,7 @@ namespace Br.Bibliography.Data.Builders.Impl
 
         #region Fluent
 
-        public override string[] EntityNameParts => [Constant.Base.USER, Constant.Base.ROLE];
+        public override string[] EntityNameParts => [Constant.Entity.USER, Constant.Entity.ROLE];
 
         #endregion
 
@@ -60,12 +60,12 @@ namespace Br.Bibliography.Data.Builders.Impl
 
             e.HasIndex(x => x.UserId)
                 .HasDatabaseName(Fluent.IdentityDatabaseNameFromParams(
-                    [Constant.Base.USER, Constant.Base.ROLE, Constant.Base.USER]))
+                    [Constant.Entity.USER, Constant.Entity.ROLE, Constant.Entity.USER]))
                 .IsUnique(false);
 
             e.HasIndex(x => x.RoleId)
                 .HasDatabaseName(Fluent.IdentityDatabaseNameFromParams(
-                    [Constant.Base.USER, Constant.Base.ROLE, Constant.Base.ROLE]))
+                    [Constant.Entity.USER, Constant.Entity.ROLE, Constant.Entity.ROLE]))
                 .IsUnique(false);
 
             #endregion
@@ -85,12 +85,12 @@ namespace Br.Bibliography.Data.Builders.Impl
                 .IsRequired();
 
             e.Property(x => x.UserId)
-                .HasColumnName(Fluent.IdentityColumnNameFromParams([Constant.Base.USER]))
+                .HasColumnName(Fluent.IdentityColumnNameFromParams([Constant.Entity.USER]))
                 .HasColumnOrder(order++)
                 .IsRequired();
 
             e.Property(x => x.RoleId)
-                .HasColumnName(Fluent.IdentityColumnNameFromParams([Constant.Base.ROLE]))
+                .HasColumnName(Fluent.IdentityColumnNameFromParams([Constant.Entity.ROLE]))
                 .HasColumnOrder(order++)
                 .IsRequired();
 
@@ -102,13 +102,13 @@ namespace Br.Bibliography.Data.Builders.Impl
                 .WithMany(x => x.EnumerableUserRole)
                 .HasForeignKey(x => x.UserId)
                 .HasPrincipalKey(x => x.Id)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Base.USER, Constant.Base.ROLE, Constant.Base.USER]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Entity.USER, Constant.Entity.ROLE, Constant.Entity.USER]));
 
             e.HasOne(x => x.EntityRole)
                 .WithMany(x => x.EnumerableUserRole)
                 .HasForeignKey(x => x.RoleId)
                 .HasPrincipalKey(x => x.Id)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Base.USER, Constant.Base.ROLE, Constant.Base.ROLE]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Entity.USER, Constant.Entity.ROLE, Constant.Entity.ROLE]));
 
             #endregion
         }

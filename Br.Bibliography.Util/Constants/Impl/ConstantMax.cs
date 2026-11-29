@@ -12,33 +12,33 @@ namespace Br.Bibliography.Util.Constants.Impl
 
         #region Factory
 
-        public static IConstantMax Factory() => new ConstantMax();
+        public static IConstantMax CreateConstant() => new ConstantMax();
 
         #endregion
 
         #region Constants
 
-        public int MaxText => 144;
+        public int Text => 144;
 
-        public int MaxDesc => 500;
+        public int Desc => 500;
 
-        public int MaxAcronym => 8;
+        public int Acronym => 8;
 
-        public int MaxRaw => 1024 * 1024;
+        public int Raw => 1024 * 1024;
 
-        public int MaxName => 96;
+        public int Name => 96;
 
-        public int MaxRole => 16;
+        public int Role => 16;
 
-        public int MaxUsername => 24;
+        public int Username => 24;
 
-        public int MaxEmail => 96;
+        public int Email => 96;
 
-        public int MaxPassword => 32;
+        public int Password => 32;
 
-        public int MaxClaim => 16;
+        public int Claim => 16;
 
-        public int MaxMark => 4;
+        public int Mark => 4;
 
         #endregion
     }

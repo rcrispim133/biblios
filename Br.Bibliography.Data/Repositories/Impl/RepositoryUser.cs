@@ -15,7 +15,7 @@ namespace Br.Bibliography.Data.Repositories.Impl
 
         #region FACTORY
 
-        public static IRepositoryUser Factory(IContextUser context) => new RepositoryUser(context);
+        public static IRepositoryUser CreateRepository(IContextUser context) => new RepositoryUser(context);
 
         #endregion
     }

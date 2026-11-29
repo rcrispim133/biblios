@@ -30,7 +30,7 @@ namespace Br.Bibliography.Data.Builders.Impl
 
         #region Fluent
 
-        public override string[] EntityNameParts => [Constant.Base.YEAR];
+        public override string[] EntityNameParts => [Constant.Entity.YEAR];
 
         #endregion
 
@@ -81,7 +81,7 @@ namespace Br.Bibliography.Data.Builders.Impl
                 .WithOne(x => x.EntityYear)
                 .HasForeignKey(x => x.KeyYear)
                 .HasPrincipalKey(x => x.Key)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Base.YEAR, Constant.Base.TITLE]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Entity.YEAR, Constant.Entity.TITLE]));
 
             #endregion
         }

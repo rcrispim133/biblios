@@ -30,7 +30,7 @@ namespace Br.Bibliography.Data.Builders.Impl
 
         #region Fluent
 
-        public override string[] EntityNameParts => [Constant.Base.COURSE];
+        public override string[] EntityNameParts => [Constant.Entity.COURSE];
 
         #endregion
 
@@ -60,22 +60,22 @@ namespace Br.Bibliography.Data.Builders.Impl
 
             e.HasIndex(x => x.KeyUnit)
                 .HasDatabaseName(Fluent.IndexDatabaseNameFromParams(
-                    [Constant.Base.COURSE, Constant.Base.UNIT]))
+                    [Constant.Entity.COURSE, Constant.Entity.UNIT]))
                 .IsUnique(false);
 
             e.HasIndex(x => x.KeyPeriod)
                 .HasDatabaseName(Fluent.IndexDatabaseNameFromParams(
-                    [Constant.Base.COURSE, Constant.Base.PERIOD]))
+                    [Constant.Entity.COURSE, Constant.Entity.PERIOD]))
                 .IsUnique(false);
 
             e.HasIndex(x => x.KeyCycle)
                 .HasDatabaseName(Fluent.IndexDatabaseNameFromParams(
-                    [Constant.Base.COURSE, Constant.Base.CYCLE]))
+                    [Constant.Entity.COURSE, Constant.Entity.CYCLE]))
                 .IsUnique(false);
 
             e.HasIndex(x => x.KeyDuration)
                 .HasDatabaseName(Fluent.IndexDatabaseNameFromParams(
-                    [Constant.Base.COURSE, Constant.Base.DURATION]))
+                    [Constant.Entity.COURSE, Constant.Entity.DURATION]))
                 .IsUnique(false);
 
             #endregion
@@ -95,28 +95,28 @@ namespace Br.Bibliography.Data.Builders.Impl
                 .IsRequired();
 
             e.Property(x => x.KeyUnit)
-                .HasColumnName(Fluent.ForeignKeyColumnNameFromParams([Constant.Base.UNIT]))
+                .HasColumnName(Fluent.ForeignKeyColumnNameFromParams([Constant.Entity.UNIT]))
                 .HasColumnOrder(order++)
                 .IsRequired();
 
             e.Property(x => x.KeyPeriod)
-                .HasColumnName(Fluent.ForeignKeyColumnNameFromParams([Constant.Base.PERIOD]))
+                .HasColumnName(Fluent.ForeignKeyColumnNameFromParams([Constant.Entity.PERIOD]))
                 .HasColumnOrder(order++)
                 .IsRequired();
 
             e.Property(x => x.KeyCycle)
-                .HasColumnName(Fluent.ForeignKeyColumnNameFromParams([Constant.Base.CYCLE]))
+                .HasColumnName(Fluent.ForeignKeyColumnNameFromParams([Constant.Entity.CYCLE]))
                 .HasColumnOrder(order++)
                 .IsRequired();
 
             e.Property(x => x.KeyDuration)
-                .HasColumnName(Fluent.ForeignKeyColumnNameFromParams([Constant.Base.DURATION]))
+                .HasColumnName(Fluent.ForeignKeyColumnNameFromParams([Constant.Entity.DURATION]))
                 .HasColumnOrder(order++)
                 .IsRequired();
 
             e.Property(x => x.Text)
                 .HasColumnName(Fluent.TextColumnNameFromParams(EntityNameParts))
-                .HasMaxLength(Constant.Max.MaxText)
+                .HasMaxLength(Constant.Max.Text)
                 .HasColumnOrder(order++)
                 .IsRequired();
 
@@ -128,31 +128,31 @@ namespace Br.Bibliography.Data.Builders.Impl
                 .WithMany(x => x.EnumerableCourse)
                 .HasForeignKey(x => x.KeyUnit)
                 .HasPrincipalKey(x => x.Key)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Base.COURSE, Constant.Base.UNIT]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Entity.COURSE, Constant.Entity.UNIT]));
 
             e.HasOne(x => x.EntityPeriod)
                 .WithMany(x => x.EnumerableCourse)
                 .HasForeignKey(x => x.KeyPeriod)
                 .HasPrincipalKey(x => x.Key)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Base.COURSE, Constant.Base.PERIOD]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Entity.COURSE, Constant.Entity.PERIOD]));
 
             e.HasOne(x => x.EntityCycle)
                 .WithMany(x => x.EnumerableCourse)
                 .HasForeignKey(x => x.KeyCycle)
                 .HasPrincipalKey(x => x.Key)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Base.COURSE, Constant.Base.CYCLE]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Entity.COURSE, Constant.Entity.CYCLE]));
 
             e.HasOne(x => x.EntityDuration)
                 .WithMany(x => x.EnumerableCourse)
                 .HasForeignKey(x => x.KeyDuration)
                 .HasPrincipalKey(x => x.Key)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Base.COURSE, Constant.Base.DURATION]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Entity.COURSE, Constant.Entity.DURATION]));
 
             e.HasMany(x => x.EnumerableLectureCourse)
                 .WithOne(x => x.EntityCourse)
                 .HasForeignKey(x => x.KeyCourse)
                 .HasPrincipalKey(x => x.Key)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Base.COURSE, Constant.Base.LECTURE, Constant.Base.COURSE]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Entity.COURSE, Constant.Entity.LECTURE, Constant.Entity.COURSE]));
 
             #endregion
         }

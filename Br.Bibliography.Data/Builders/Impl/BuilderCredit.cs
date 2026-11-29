@@ -31,7 +31,7 @@ namespace Br.Bibliography.Data.Builders.Impl
 
         #region Fluent
 
-        public override string[] EntityNameParts => [Constant.Base.CREDIT];
+        public override string[] EntityNameParts => [Constant.Entity.CREDIT];
 
         #endregion
 
@@ -77,7 +77,7 @@ namespace Br.Bibliography.Data.Builders.Impl
 
             e.Property(x => x.Text)
                 .HasColumnName(Fluent.TextColumnNameFromParams(EntityNameParts))
-                .HasMaxLength(Constant.Max.MaxText)
+                .HasMaxLength(Constant.Max.Text)
                 .HasColumnOrder(order++)
                 .IsRequired();
 
@@ -89,7 +89,7 @@ namespace Br.Bibliography.Data.Builders.Impl
                 .WithOne(x => x.EntityCredit)
                 .HasForeignKey(x => x.KeyCredit)
                 .HasPrincipalKey(x => x.Key)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([ Constant.Base.CREDIT, Constant.Base.LECTURE ]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([ Constant.Entity.CREDIT, Constant.Entity.LECTURE ]));
 
             #endregion
         }

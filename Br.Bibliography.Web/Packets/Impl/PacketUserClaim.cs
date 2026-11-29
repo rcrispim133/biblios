@@ -17,7 +17,7 @@ namespace Br.Bibliography.Web.Packets.Impl
 
         #region FACTORY
 
-        public static PacketUserClaim Factory(EntityUserClaim? payload, HttpStatusCode httpStatusCode) => new PacketUserClaim(payload, httpStatusCode);
+        public static IPacketUserClaim CreatePacket(EntityUserClaim? payload, HttpStatusCode httpStatusCode) => new PacketUserClaim(payload, httpStatusCode);
 
         #endregion
     }

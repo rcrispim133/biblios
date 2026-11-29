@@ -12,7 +12,7 @@ namespace Br.Bibliography.Util.Constants.Impl
 
         #region Factory
 
-        public static IConstantChar Factory() => new ConstantChar();
+        public static IConstantChar CreateConstant() => new ConstantChar();
 
         #endregion
 

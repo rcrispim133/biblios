@@ -31,7 +31,7 @@ namespace Br.Bibliography.Data.Builders.Impl
 
         #region Fluent
 
-        public override string[] EntityNameParts => [Constant.Base.AUTHOR];
+        public override string[] EntityNameParts => [Constant.Entity.AUTHOR];
 
         #endregion
 
@@ -77,14 +77,14 @@ namespace Br.Bibliography.Data.Builders.Impl
 
             e.Property(x => x.Acronym)
                 .HasColumnName(Fluent.AcronymColumnNameFromParams(EntityNameParts))
-                .HasMaxLength(Constant.Max.MaxAcronym)
+                .HasMaxLength(Constant.Max.Acronym)
                 .HasColumnOrder(order++)
                 .IsRequired();
 
             e.Property(x => x.Text)
                 .HasColumnName(Fluent.TextColumnNameFromParams(EntityNameParts))
                 .HasColumnOrder(order++)
-                .HasMaxLength(Constant.Max.MaxText)
+                .HasMaxLength(Constant.Max.Text)
                 .IsRequired();
 
             #endregion
@@ -95,7 +95,7 @@ namespace Br.Bibliography.Data.Builders.Impl
                 .WithOne(x => x.EntityAuthor)
                 .HasForeignKey(x => x.KeyAuthor)
                 .HasPrincipalKey(x => x.Key)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([ Constant.Base.AUTHOR, Constant.Base.BIBLIO, Constant.Base.AUTHOR ]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([ Constant.Entity.AUTHOR, Constant.Entity.BIBLIO, Constant.Entity.AUTHOR ]));
 
             #endregion
         }

@@ -1,6 +1,6 @@
 ﻿namespace Br.Bibliography.Util.Constants.Interfaces
 {
-    public interface IConstantBase
+    public interface IConstantEntity
     {
         string CREDIT { get; }
 

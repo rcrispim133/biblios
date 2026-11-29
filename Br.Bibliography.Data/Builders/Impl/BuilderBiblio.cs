@@ -30,7 +30,7 @@ namespace Br.Bibliography.Data.Builders.Impl
 
         #region Fluent
 
-        public override string[] EntityNameParts => [Constant.Base.BIBLIO];
+        public override string[] EntityNameParts => [Constant.Entity.BIBLIO];
 
         #endregion
 
@@ -82,25 +82,25 @@ namespace Br.Bibliography.Data.Builders.Impl
                 .WithOne(x => x.EntityBiblio)
                 .HasForeignKey(x => x.KeyBiblio)
                 .HasPrincipalKey(x => x.Key)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([ Constant.Base.BIBLIO, Constant.Base.BIBLIO, Constant.Base.AUTHOR ]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([ Constant.Entity.BIBLIO, Constant.Entity.BIBLIO, Constant.Entity.AUTHOR ]));
 
             e.HasMany(x => x.EnumerableTitleBiblio)
                 .WithOne(x => x.EntityBiblio)
                 .HasForeignKey(x => x.KeyBiblio)
                 .HasPrincipalKey(x => x.Key)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([ Constant.Base.BIBLIO, Constant.Base.TITLE, Constant.Base.BIBLIO ]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([ Constant.Entity.BIBLIO, Constant.Entity.TITLE, Constant.Entity.BIBLIO ]));
 
             e.HasMany(x => x.EnumerableBiblioImage)
                 .WithOne(x => x.EntityBiblio)
                 .HasForeignKey(x => x.KeyBiblio)
                 .HasPrincipalKey(x => x.Key)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([ Constant.Base.BIBLIO, Constant.Base.BIBLIO, Constant.Base.IMAGE ]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([ Constant.Entity.BIBLIO, Constant.Entity.BIBLIO, Constant.Entity.IMAGE ]));
 
             e.HasMany(x => x.EnumerableBiblioLecture)
                 .WithOne(x => x.EntityBiblio)
                 .HasForeignKey(x => x.KeyBiblio)
                 .HasPrincipalKey(x => x.Key)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([ Constant.Base.BIBLIO, Constant.Base.BIBLIO, Constant.Base.LECTURE ]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([ Constant.Entity.BIBLIO, Constant.Entity.BIBLIO, Constant.Entity.LECTURE ]));
 
             #endregion
         }

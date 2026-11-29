@@ -30,7 +30,7 @@ namespace Br.Bibliography.Data.Builders.Impl
 
         #region Fluent
 
-        public override string[] EntityNameParts => [Constant.Base.TITLE, Constant.Base.URL];
+        public override string[] EntityNameParts => [Constant.Entity.TITLE, Constant.Entity.URL];
 
         #endregion
         
@@ -60,12 +60,12 @@ namespace Br.Bibliography.Data.Builders.Impl
 
             e.HasIndex(x => x.KeyTitle)
                 .HasDatabaseName(Fluent.IndexDatabaseNameFromParams(
-                    [Constant.Base.TITLE, Constant.Base.URL, Constant.Base.TITLE]))
+                    [Constant.Entity.TITLE, Constant.Entity.URL, Constant.Entity.TITLE]))
                 .IsUnique(false);
 
             e.HasIndex(x => x.KeyUrl)
                 .HasDatabaseName(Fluent.IndexDatabaseNameFromParams(
-                    [Constant.Base.TITLE, Constant.Base.URL, Constant.Base.URL]))
+                    [Constant.Entity.TITLE, Constant.Entity.URL, Constant.Entity.URL]))
                 .IsUnique(false);
 
             #endregion
@@ -85,12 +85,12 @@ namespace Br.Bibliography.Data.Builders.Impl
                 .IsRequired();
 
             e.Property(x => x.KeyTitle)
-                .HasColumnName(Fluent.ForeignKeyColumnNameFromParams([Constant.Base.TITLE]))
+                .HasColumnName(Fluent.ForeignKeyColumnNameFromParams([Constant.Entity.TITLE]))
                 .HasColumnOrder(order++)
                 .IsRequired();
 
             e.Property(x => x.KeyUrl)
-                .HasColumnName(Fluent.ForeignKeyColumnNameFromParams([Constant.Base.URL]))
+                .HasColumnName(Fluent.ForeignKeyColumnNameFromParams([Constant.Entity.URL]))
                 .HasColumnOrder(order++)
                 .IsRequired();
 
@@ -102,13 +102,13 @@ namespace Br.Bibliography.Data.Builders.Impl
                 .WithMany(x => x.EnumerableTitleUrl)
                 .HasForeignKey(x => x.KeyTitle)
                 .HasPrincipalKey(x => x.Key)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Base.TITLE, Constant.Base.URL, Constant.Base.TITLE]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Entity.TITLE, Constant.Entity.URL, Constant.Entity.TITLE]));
 
             e.HasOne(x => x.EntityUrl)
                 .WithMany(x => x.EnumerableTitleUrl)
                 .HasForeignKey(x => x.KeyUrl)
                 .HasPrincipalKey(x => x.Key)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Base.TITLE, Constant.Base.URL, Constant.Base.URL]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Entity.TITLE, Constant.Entity.URL, Constant.Entity.URL]));
 
             #endregion
         }

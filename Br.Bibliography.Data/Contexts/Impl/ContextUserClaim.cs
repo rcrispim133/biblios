@@ -21,7 +21,7 @@ namespace Br.Bibliography.Data.Contexts.Impl
 
         #region Factory
 
-        public static IContextUserClaim Factory(Context context) => new ContextUserClaim(context);
+        public static IContextUserClaim CreateContext(Context context) => new ContextUserClaim(context);
 
         #endregion
 

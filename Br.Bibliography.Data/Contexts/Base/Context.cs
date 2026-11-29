@@ -39,7 +39,7 @@ namespace Br.Bibliography.Data.Contexts.Base
 
         private static Context? _context = null;
 
-        public static Context Factory() => _context = _context ?? new Context();
+        public static Context CreateContext() => _context = _context ?? new Context();
 
         public DbSet<EntityAuthor> DbSetAuthor { get; set; }
         public DbSet<EntityBiblio> DbSetBiblio { get; set; }

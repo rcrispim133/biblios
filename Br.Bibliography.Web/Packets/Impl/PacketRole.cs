@@ -15,9 +15,9 @@ namespace Br.Bibliography.Web.Packets.Impl
 
         #endregion
 
-        #region FACTORY // TODO: static abstract
+        #region FACTORY
 
-        public static PacketRole Factory(EntityRole? payload, HttpStatusCode httpStatusCode) => new PacketRole(payload, httpStatusCode);
+        public static IPacketRole CreatePacket(EntityRole? payload, HttpStatusCode httpStatusCode) => new PacketRole(payload, httpStatusCode);
 
         #endregion
     }

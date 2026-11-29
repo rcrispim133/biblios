@@ -20,42 +20,42 @@ namespace Br.Bibliography.Web.Controllers.Impl
 
         private ControllerRole(IRepositoryRole repository) : base (repository) { }
 
-        public ControllerRole(Context context) : this(RepositoryRole.Factory(ContextRole.Factory(context))) { }
+        public ControllerRole(Context context) : this(RepositoryRole.CreateRepository(ContextRole.CreateContext(context))) { }
 
         #endregion
 
         #region CREATE
 
         [HttpPost]
-        public override IPacketRole? HandleCreate([FromBody] EntityRole? entity) => PacketRole.Factory(Repository.Create(entity), HttpStatusCode.OK);
+        public override IPacketRole? HandleCreate([FromBody] EntityRole? entity) => PacketRole.CreatePacket(Repository.Create(entity), HttpStatusCode.OK);
 
         #endregion
 
         #region READ
 
         [HttpGet("{key:int}")]
-        public override IPacketRole? HandleRead(int? key) => PacketRole.Factory(Repository.Read(key), HttpStatusCode.OK);
+        public override IPacketRole? HandleRead(int? key) => PacketRole.CreatePacket(Repository.Read(key), HttpStatusCode.OK);
 
         #endregion
 
         #region UPDATE
 
         [HttpPut]
-        public override IPacketRole? HandleUpdate(int? key, [FromBody] EntityRole? entity) => PacketRole.Factory(Repository.Update(key, entity), HttpStatusCode.OK);
+        public override IPacketRole? HandleUpdate(int? key, [FromBody] EntityRole? entity) => PacketRole.CreatePacket(Repository.Update(key, entity), HttpStatusCode.OK);
 
         #endregion
 
         #region DELETE
 
         [HttpDelete("{key:int}")]
-        public override IPacketRole? HandleDelete(int? key) => PacketRole.Factory(Repository.Delete(key), HttpStatusCode.OK);
+        public override IPacketRole? HandleDelete(int? key) => PacketRole.CreatePacket(Repository.Delete(key), HttpStatusCode.OK);
 
         #endregion
 
         #region ENUMERABLE
 
         [HttpGet]
-        public override IEnumerable<IPacketRole>? HandleEnumerable() => Repository.Enumerable()?.Select(entity => PacketRole.Factory(Repository.Read(entity.Key), HttpStatusCode.OK));
+        public override IEnumerable<IPacketRole>? HandleEnumerable() => Repository.Enumerable()?.Select(entity => PacketRole.CreatePacket(Repository.Read(entity.Key), HttpStatusCode.OK));
 
         #endregion
     }

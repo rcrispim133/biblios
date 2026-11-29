@@ -12,7 +12,7 @@ namespace Br.Bibliography.Util.Constants.Impl
 
         #region Factory
 
-        public static IConstantTesting Factory() => new ConstantTesting();
+        public static IConstantTesting CreateConstant() => new ConstantTesting();
 
         #endregion
 

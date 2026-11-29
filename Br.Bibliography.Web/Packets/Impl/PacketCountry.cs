@@ -17,7 +17,7 @@ namespace Br.Bibliography.Web.Packets.Impl
 
         #region FACTORY
 
-        public static PacketCountry Factory(EntityCountry? payload, HttpStatusCode httpStatusCode) => new PacketCountry(payload, httpStatusCode);
+        public static IPacketCountry CreatePacket(EntityCountry? payload, HttpStatusCode httpStatusCode) => new PacketCountry(payload, httpStatusCode);
 
         #endregion
     }

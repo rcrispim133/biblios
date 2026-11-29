@@ -30,7 +30,7 @@ namespace Br.Bibliography.Data.Builders.Impl
 
         #region Fluent
 
-        public override string[] EntityNameParts => [Constant.Base.PRE];
+        public override string[] EntityNameParts => [Constant.Entity.PRE];
 
         #endregion
 
@@ -82,7 +82,7 @@ namespace Br.Bibliography.Data.Builders.Impl
                 .WithOne(x => x.EntityPre)
                 .HasForeignKey(x => x.KeyPre)
                 .HasPrincipalKey(x => x.Key)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([ Constant.Base.PRE, Constant.Base.LECTURE, Constant.Base.PRE ]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([ Constant.Entity.PRE, Constant.Entity.LECTURE, Constant.Entity.PRE ]));
 
             #endregion
         }

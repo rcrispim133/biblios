@@ -30,7 +30,7 @@ namespace Br.Bibliography.Data.Builders.Impl
 
         #region Fluent
 
-        public override string[] EntityNameParts => [Constant.Base.LECTURE, Constant.Base.COURSE];
+        public override string[] EntityNameParts => [Constant.Entity.LECTURE, Constant.Entity.COURSE];
 
         #endregion
 
@@ -60,12 +60,12 @@ namespace Br.Bibliography.Data.Builders.Impl
 
             e.HasIndex(x => x.KeyLecture)
                 .HasDatabaseName(Fluent.IndexDatabaseNameFromParams(
-                    [Constant.Base.LECTURE, Constant.Base.COURSE, Constant.Base.LECTURE]))
+                    [Constant.Entity.LECTURE, Constant.Entity.COURSE, Constant.Entity.LECTURE]))
                 .IsUnique(false);
 
             e.HasIndex(x => x.KeyCourse)
                 .HasDatabaseName(Fluent.IndexDatabaseNameFromParams(
-                    [Constant.Base.LECTURE, Constant.Base.COURSE, Constant.Base.COURSE]))
+                    [Constant.Entity.LECTURE, Constant.Entity.COURSE, Constant.Entity.COURSE]))
                 .IsUnique(false);
 
             #endregion
@@ -85,12 +85,12 @@ namespace Br.Bibliography.Data.Builders.Impl
                 .IsRequired();
 
             e.Property(x => x.KeyLecture)
-                .HasColumnName(Fluent.ForeignKeyColumnNameFromParams([Constant.Base.LECTURE]))
+                .HasColumnName(Fluent.ForeignKeyColumnNameFromParams([Constant.Entity.LECTURE]))
                 .HasColumnOrder(order++)
                 .IsRequired();
 
             e.Property(x => x.KeyCourse)
-                .HasColumnName(Fluent.ForeignKeyColumnNameFromParams([Constant.Base.COURSE]))
+                .HasColumnName(Fluent.ForeignKeyColumnNameFromParams([Constant.Entity.COURSE]))
                 .HasColumnOrder(order++)
                 .IsRequired();
 
@@ -102,13 +102,13 @@ namespace Br.Bibliography.Data.Builders.Impl
                 .WithMany(x => x.EnumerableLectureCourse)
                 .HasForeignKey(x => x.KeyLecture)
                 .HasPrincipalKey(x => x.Key)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Base.LECTURE, Constant.Base.COURSE, Constant.Base.LECTURE]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Entity.LECTURE, Constant.Entity.COURSE, Constant.Entity.LECTURE]));
 
             e.HasOne(x => x.EntityCourse)
                 .WithMany(x => x.EnumerableLectureCourse)
                 .HasForeignKey(x => x.KeyCourse)
                 .HasPrincipalKey(x => x.Key)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Base.LECTURE, Constant.Base.COURSE, Constant.Base.COURSE]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Entity.LECTURE, Constant.Entity.COURSE, Constant.Entity.COURSE]));
 
             #endregion
         }

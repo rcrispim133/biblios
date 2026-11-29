@@ -12,7 +12,7 @@ namespace Br.Bibliography.Util.Constants.Impl
 
         #region Factory
 
-        public static IConstantPrefix Factory() => new ConstantPrefix();
+        public static IConstantPrefix CreateConstant() => new ConstantPrefix();
 
         #endregion
 

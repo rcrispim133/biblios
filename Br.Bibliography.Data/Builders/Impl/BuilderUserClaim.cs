@@ -30,7 +30,7 @@ namespace Br.Bibliography.Data.Builders.Impl
 
         #region Fluent
 
-        public override string[] EntityNameParts => [Constant.Base.USER, Constant.Base.CLAIM];
+        public override string[] EntityNameParts => [Constant.Entity.USER, Constant.Entity.CLAIM];
 
         #endregion
         
@@ -60,12 +60,12 @@ namespace Br.Bibliography.Data.Builders.Impl
 
             e.HasIndex(x => x.Id)
                 .HasDatabaseName(Fluent.IdentityDatabaseNameFromParams(
-                    [Constant.Base.USER, Constant.Base.CLAIM ]))
+                    [Constant.Entity.USER, Constant.Entity.CLAIM ]))
                 .IsUnique();
 
             e.HasIndex(x => x.UserId)
                 .HasDatabaseName(Fluent.IdentityDatabaseNameFromParams(
-                    [Constant.Base.USER, Constant.Base.CLAIM, Constant.Base.USER ]))
+                    [Constant.Entity.USER, Constant.Entity.CLAIM, Constant.Entity.USER ]))
                 .IsUnique(false);
 
             #endregion
@@ -79,7 +79,7 @@ namespace Br.Bibliography.Data.Builders.Impl
             #region Properties
 
             e.Property(x => x.Id)
-                .HasColumnName(Fluent.IdentityColumnNameFromParams([Constant.Base.USER, Constant.Base.CLAIM]))
+                .HasColumnName(Fluent.IdentityColumnNameFromParams([Constant.Entity.USER, Constant.Entity.CLAIM]))
                 .HasColumnOrder(order++)
                 .IsRequired();
 
@@ -90,19 +90,19 @@ namespace Br.Bibliography.Data.Builders.Impl
                 .IsRequired();
 
             e.Property(x => x.UserId)
-                .HasColumnName(Fluent.IdentityColumnNameFromParams([Constant.Base.USER]))
+                .HasColumnName(Fluent.IdentityColumnNameFromParams([Constant.Entity.USER]))
                 .HasColumnOrder(order++)
                 .IsRequired();
 
             e.Property(x => x.ClaimType)
-                .HasColumnName(Fluent.TextColumnNameFromParams([Constant.Base.USER, Constant.Base.CLAIM, Constant.Base.TYPE]))
-                .HasMaxLength(Constant.Max.MaxClaim)
+                .HasColumnName(Fluent.TextColumnNameFromParams([Constant.Entity.USER, Constant.Entity.CLAIM, Constant.Entity.TYPE]))
+                .HasMaxLength(Constant.Max.Claim)
                 .HasColumnOrder(order++)
                 .IsRequired();
 
             e.Property(x => x.ClaimValue)
-                .HasColumnName(Fluent.TextColumnNameFromParams([Constant.Base.USER, Constant.Base.CLAIM, Constant.Properties.VALUE ]))
-                .HasMaxLength(Constant.Max.MaxClaim)
+                .HasColumnName(Fluent.TextColumnNameFromParams([Constant.Entity.USER, Constant.Entity.CLAIM, Constant.Properties.VALUE ]))
+                .HasMaxLength(Constant.Max.Claim)
                 .HasColumnOrder(order++)
                 .IsRequired();
 
@@ -114,7 +114,7 @@ namespace Br.Bibliography.Data.Builders.Impl
                 .WithMany(x => x.EnumerableUserClaim)
                 .HasForeignKey(x => x.UserId)
                 .HasPrincipalKey(x => x.Key)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Base.USER, Constant.Base.CLAIM, Constant.Base.USER]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Entity.USER, Constant.Entity.CLAIM, Constant.Entity.USER]));
 
             #endregion
         }

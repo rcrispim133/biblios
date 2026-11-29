@@ -2,17 +2,17 @@
 
 namespace Br.Bibliography.Util.Constants.Impl
 {
-    public class ConstantBase : IConstantBase
+    public class ConstantEntity : IConstantEntity
     {
         #region Constructor
 
-        private ConstantBase() { }
+        private ConstantEntity() { }
 
         #endregion
 
         #region Factory
 
-        public static IConstantBase Factory() => new ConstantBase();
+        public static IConstantEntity CreateConstant() => new ConstantEntity();
 
         #endregion
 

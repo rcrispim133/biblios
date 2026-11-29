@@ -17,7 +17,7 @@ namespace Br.Bibliography.Web.Packets.Impl
 
         #region FACTORY
 
-        public static PacketUserRole Factory(EntityUserRole? payload, HttpStatusCode httpStatusCode) => new PacketUserRole(payload, httpStatusCode);
+        public static IPacketUserRole CreatePacket(EntityUserRole? payload, HttpStatusCode httpStatusCode) => new PacketUserRole(payload, httpStatusCode);
 
         #endregion
     }

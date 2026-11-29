@@ -12,7 +12,7 @@ namespace Br.Bibliography.Util.Constants.Impl
 
         #region Factory
 
-        public static IConstantRepository Factory() => new ConstantRepository();
+        public static IConstantRepository CreateConstant() => new ConstantRepository();
 
         #endregion
 

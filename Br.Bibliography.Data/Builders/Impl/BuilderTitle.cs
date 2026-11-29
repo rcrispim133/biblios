@@ -30,7 +30,7 @@ namespace Br.Bibliography.Data.Builders.Impl
 
         #region Fluent
 
-        public override string[] EntityNameParts => [Constant.Base.TITLE];
+        public override string[] EntityNameParts => [Constant.Entity.TITLE];
 
         #endregion
 
@@ -60,27 +60,27 @@ namespace Br.Bibliography.Data.Builders.Impl
 
             e.HasIndex(x => x.KeyEdition)
                 .HasDatabaseName(Fluent.IndexDatabaseNameFromParams(
-                    [Constant.Base.TITLE, Constant.Base.EDITION]))
+                    [Constant.Entity.TITLE, Constant.Entity.EDITION]))
                 .IsUnique(false);
 
             e.HasIndex(x => x.KeyPublisher)
                 .HasDatabaseName(Fluent.IndexDatabaseNameFromParams(
-                    [Constant.Base.TITLE, Constant.Base.PUBLISHER]))
+                    [Constant.Entity.TITLE, Constant.Entity.PUBLISHER]))
                 .IsUnique(false);
 
             e.HasIndex(x => x.KeyLanguage)
                 .HasDatabaseName(Fluent.IndexDatabaseNameFromParams(
-                    [Constant.Base.TITLE, Constant.Base.LANGUAGE]))
+                    [Constant.Entity.TITLE, Constant.Entity.LANGUAGE]))
                 .IsUnique(false);
 
             e.HasIndex(x => x.KeyYear)
                .HasDatabaseName(Fluent.IndexDatabaseNameFromParams(
-                   [Constant.Base.TITLE, Constant.Base.YEAR]))
+                   [Constant.Entity.TITLE, Constant.Entity.YEAR]))
                .IsUnique(false);
 
             e.HasIndex(x => x.KeyDisclaimer)
                .HasDatabaseName(Fluent.IndexDatabaseNameFromParams(
-                   [Constant.Base.TITLE, Constant.Base.DISCLAIMER]))
+                   [Constant.Entity.TITLE, Constant.Entity.DISCLAIMER]))
                .IsUnique(false);
 
             #endregion
@@ -101,7 +101,7 @@ namespace Br.Bibliography.Data.Builders.Impl
 
             e.Property(x => x.Text)
                 .HasColumnName(Fluent.TextColumnNameFromParams(EntityNameParts))
-                .HasMaxLength(Constant.Max.MaxText)
+                .HasMaxLength(Constant.Max.Text)
                 .HasColumnOrder(order++)
                 .IsRequired();
 
@@ -113,43 +113,43 @@ namespace Br.Bibliography.Data.Builders.Impl
                 .WithMany(x => x.EnumerableTitle)
                 .HasForeignKey(x => x.KeyEdition)
                 .HasPrincipalKey(x => x.Key)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Base.TITLE, Constant.Base.EDITION]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Entity.TITLE, Constant.Entity.EDITION]));
 
             e.HasOne(x => x.EntityPublisher)
                 .WithMany(x => x.EnumerableTitle)
                 .HasForeignKey(x => x.KeyPublisher)
                 .HasPrincipalKey(x => x.Key)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Base.TITLE, Constant.Base.PUBLISHER]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Entity.TITLE, Constant.Entity.PUBLISHER]));
 
             e.HasOne(x => x.EntityLanguage)
                 .WithMany(x => x.EnumerableTitle)
                 .HasForeignKey(x => x.KeyLanguage)
                 .HasPrincipalKey(x => x.Key)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Base.TITLE, Constant.Base.LANGUAGE]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Entity.TITLE, Constant.Entity.LANGUAGE]));
 
             e.HasOne(x => x.EntityYear)
                 .WithMany(x => x.EnumerableTitle)
                 .HasForeignKey(x => x.KeyYear)
                 .HasPrincipalKey(x => x.Key)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Base.TITLE, Constant.Base.YEAR]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Entity.TITLE, Constant.Entity.YEAR]));
 
             e.HasOne(x => x.EntityDisclaimer)
                 .WithMany(x => x.EnumerableTitle)
                 .HasForeignKey(x => x.KeyDisclaimer)
                 .HasPrincipalKey(x => x.Key)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Base.TITLE, Constant.Base.DISCLAIMER]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Entity.TITLE, Constant.Entity.DISCLAIMER]));
 
             e.HasMany(x => x.EnumerableTitleUrl)
                 .WithOne(x => x.EntityTitle)
                 .HasForeignKey(x => x.KeyTitle)
                 .HasPrincipalKey(x => x.Key)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Base.TITLE, Constant.Base.TITLE, Constant.Base.URL]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Entity.TITLE, Constant.Entity.TITLE, Constant.Entity.URL]));
 
             e.HasMany(x => x.EnumerableTitleBiblio)
                 .WithOne(x => x.EntityTitle)
                 .HasForeignKey(x => x.KeyTitle)
                 .HasPrincipalKey(x => x.Key)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Base.TITLE, Constant.Base.TITLE, Constant.Base.BIBLIO]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Entity.TITLE, Constant.Entity.TITLE, Constant.Entity.BIBLIO]));
 
             #endregion
         }

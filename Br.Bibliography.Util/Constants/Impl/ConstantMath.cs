@@ -6,7 +6,7 @@ namespace Br.Bibliography.Util.Constants.Impl
     {
         private ConstantMath() { }
 
-        public static IConstantMath Factory() => new ConstantMath();
+        public static IConstantMath CreateConstant() => new ConstantMath();
 
         public int Zero => 0;
 

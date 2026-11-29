@@ -21,7 +21,7 @@ namespace Br.Bibliography.Data.Contexts.Impl
 
         #region Factory
 
-        public static IContextUser Factory(Context context) => new ContextUser(context);
+        public static IContextUser CreateContext(Context context) => new ContextUser(context);
 
         #endregion
 

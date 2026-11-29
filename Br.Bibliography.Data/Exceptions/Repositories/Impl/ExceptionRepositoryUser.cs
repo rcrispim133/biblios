@@ -16,7 +16,7 @@ namespace Br.Bibliography.Data.Exceptions.Repositories.Impl
 
         #region THROW
 
-        public static ExceptionRepositoryUser Throw() => new ExceptionRepositoryUser(null); // TODO: static abstract
+        public static ExceptionRepositoryUser Throw() => new ExceptionRepositoryUser(null); // TODO: MESSAGE
 
         #endregion
     }

@@ -13,7 +13,7 @@ namespace Br.Bibliography.Util.Constants.Impl
 
         #region Factory
 
-        public static IConstantString Factory() => new ConstantString();
+        public static IConstantString CreateConstant() => new ConstantString();
 
         #endregion
 
@@ -23,11 +23,11 @@ namespace Br.Bibliography.Util.Constants.Impl
 
         public string EMPTY => string.Empty;
 
-        public string WHITESPACE => new string(Constant.Char.EMPTY, Constant.Max.MaxText);
+        public string WHITESPACE => new string(Constant.Char.EMPTY, Constant.Max.Text);
 
         public string RANDOM => Path.GetRandomFileName();
 
-        public string BLANK => new string(Constant.Char.EMPTY, Constant.Max.MaxText);
+        public string BLANK => new string(Constant.Char.EMPTY, Constant.Max.Text);
 
         public string DEFAULT => "DEFAULT";
 

@@ -31,7 +31,7 @@ namespace Br.Bibliography.Data.Builders.Impl
 
         #region Fluent
 
-        public override string[] EntityNameParts => [Constant.Base.PUBLISHER];
+        public override string[] EntityNameParts => [Constant.Entity.PUBLISHER];
 
         #endregion
         
@@ -61,7 +61,7 @@ namespace Br.Bibliography.Data.Builders.Impl
 
             e.HasIndex(x => x.KeyCity)
                 .HasDatabaseName(Fluent.IndexDatabaseNameFromParams(
-                    [Constant.Base.PUBLISHER, Constant.Base.CITY]))
+                    [Constant.Entity.PUBLISHER, Constant.Entity.CITY]))
                 .IsUnique(false);
 
             #endregion
@@ -82,7 +82,7 @@ namespace Br.Bibliography.Data.Builders.Impl
 
             e.Property(x => x.Text)
                 .HasColumnName(Fluent.TextColumnNameFromParams(EntityNameParts))
-                .HasMaxLength(Constant.Max.MaxText)
+                .HasMaxLength(Constant.Max.Text)
                 .HasColumnOrder(order++)
                 .IsRequired();
 
@@ -94,13 +94,13 @@ namespace Br.Bibliography.Data.Builders.Impl
                 .WithMany(x => x.EnumerablePublisher)
                 .HasForeignKey(x => x.KeyCity)
                 .HasPrincipalKey(x => x.Key)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Base.PUBLISHER, Constant.Base.CITY]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Entity.PUBLISHER, Constant.Entity.CITY]));
 
             e.HasMany(x => x.EnumerableTitle)
                 .WithOne(x => x.EntityPublisher)
                 .HasForeignKey(x => x.KeyPublisher)
                 .HasPrincipalKey(x => x.Key)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Base.PUBLISHER, Constant.Base.TITLE]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Entity.PUBLISHER, Constant.Entity.TITLE]));
 
             #endregion
         }

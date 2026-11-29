@@ -30,7 +30,7 @@ namespace Br.Bibliography.Data.Builders.Impl
 
         #region Fluent
 
-        public override string[] EntityNameParts => [Constant.Base.USER];
+        public override string[] EntityNameParts => [Constant.Entity.USER];
 
         #endregion
 
@@ -60,7 +60,7 @@ namespace Br.Bibliography.Data.Builders.Impl
 
             e.HasIndex(x => x.Id)
                 .HasDatabaseName(Fluent.IdentityDatabaseNameFromParams(
-                    [Constant.Base.USER]))
+                    [Constant.Entity.USER]))
                 .IsUnique();
 
             e.HasIndex(x => x.Email).HasDatabaseName(
@@ -84,7 +84,7 @@ namespace Br.Bibliography.Data.Builders.Impl
             #region Properties
 
             e.Property(x => x.Id)
-                .HasColumnName(Fluent.IdentityColumnNameFromParams([Constant.Base.USER]))
+                .HasColumnName(Fluent.IdentityColumnNameFromParams([Constant.Entity.USER]))
                 .HasColumnOrder(order++)
                 .IsRequired();
 
@@ -96,13 +96,13 @@ namespace Br.Bibliography.Data.Builders.Impl
 
             e.Property(x => x.UserName)
                 .HasColumnName(Fluent.TextColumnNameFromParams([Constant.Properties.USERNAME]))
-                .HasMaxLength(Constant.Max.MaxUsername)
+                .HasMaxLength(Constant.Max.Username)
                 .HasColumnOrder(order++)
                 .IsRequired();
 
             e.Property(x => x.Email)
                 .HasColumnName(Fluent.TextColumnNameFromParams([Constant.Properties.EMAIL]))
-                .HasMaxLength(Constant.Max.MaxEmail)
+                .HasMaxLength(Constant.Max.Email)
                 .HasColumnOrder(order++)
                 .IsRequired();
 
@@ -114,7 +114,7 @@ namespace Br.Bibliography.Data.Builders.Impl
 
             e.Property(x => x.PasswordHash)
                 .HasColumnName(Fluent.TextColumnNameFromParams([Constant.Properties.PASSWORD]))
-                .HasMaxLength(Constant.Max.MaxPassword)
+                .HasMaxLength(Constant.Max.Password)
                 .HasColumnOrder(order++)
                 .IsRequired();
 
@@ -126,13 +126,13 @@ namespace Br.Bibliography.Data.Builders.Impl
                 .WithOne(x => x.EntityUser)
                 .HasForeignKey(x => x.UserId)
                 .HasPrincipalKey(x => x.Id)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Base.USER, Constant.Base.USER, Constant.Base.CLAIM ]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Entity.USER, Constant.Entity.USER, Constant.Entity.CLAIM ]));
 
             e.HasMany(x => x.EnumerableUserRole)
                 .WithOne(x => x.EntityUser)
                 .HasForeignKey(x => x.UserId)
                 .HasPrincipalKey(x => x.Id)
-                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Base.USER, Constant.Base.USER, Constant.Base.ROLE]));
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Entity.USER, Constant.Entity.USER, Constant.Entity.ROLE]));
 
             #endregion
         }

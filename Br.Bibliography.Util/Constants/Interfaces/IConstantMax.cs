@@ -4,27 +4,27 @@
     {
         #region Constants
 
-        int MaxText { get; }
+        int Text { get; }
 
-        int MaxDesc { get; }
+        int Desc { get; }
 
-        int MaxAcronym { get; }
+        int Acronym { get; }
 
-        int MaxRaw { get; }
+        int Raw { get; }
 
-        int MaxName { get; }
+        int Name { get; }
 
-        int MaxRole { get; }
+        int Role { get; }
 
-        int MaxUsername { get; }
+        int Username { get; }
 
-        int MaxEmail { get; }
+        int Email { get; }
 
-        int MaxPassword { get; }
+        int Password { get; }
 
-        int MaxClaim { get; }
+        int Claim { get; }
 
-        int MaxMark { get; }
+        int Mark { get; }
 
         #endregion
     }
