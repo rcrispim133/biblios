@@ -1,9 +1,9 @@
-﻿using Br.Bibliography.Model.Entities.Interfaces;
+﻿using Br.Bibliography.Model.Entities.Interfaces.UserRole;
 using Microsoft.AspNetCore.Identity;
 
 namespace Br.Bibliography.Model.Entities.Impl
 {
-    public class EntityUserRole : IdentityUserRole<int>, IEntityUserRole
+    public class EntityUserRole : IdentityUserRole<int>, IEntityUserRoleFacade
     {
         #region Keys
 

@@ -1,9 +1,9 @@
 ﻿using Br.Bibliography.Model.Entities.Base;
-using Br.Bibliography.Model.Entities.Interfaces;
+using Br.Bibliography.Model.Entities.Interfaces.State;
 
 namespace Br.Bibliography.Model.Entities.Impl
 {
-    public class EntityState : Entity<EntityState>, IEntityState
+    public class EntityState : Entity<EntityState>, IEntityStateFacade
     {
         #region Keys
 

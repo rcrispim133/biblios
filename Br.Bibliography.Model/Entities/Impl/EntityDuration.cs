@@ -1,9 +1,9 @@
 ﻿using Br.Bibliography.Model.Entities.Base;
-using Br.Bibliography.Model.Entities.Interfaces;
+using Br.Bibliography.Model.Entities.Interfaces.Duration;
 
 namespace Br.Bibliography.Model.Entities.Impl
 {
-    public class EntityDuration : Entity<EntityDuration>, IEntityDuration
+    public class EntityDuration : Entity<EntityDuration>, IEntityDurationFacade
     {
         #region Keys
 

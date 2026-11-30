@@ -1,9 +1,9 @@
 ﻿using Br.Bibliography.Model.Entities.Base;
-using Br.Bibliography.Model.Entities.Interfaces;
+using Br.Bibliography.Model.Entities.Interfaces.Image;
 
 namespace Br.Bibliography.Model.Entities.Impl
 {
-    public class EntityImage : Entity<EntityImage>, IEntityImage
+    public class EntityImage : Entity<EntityImage>, IEntityImageFacade
     {
         #region Keys
 

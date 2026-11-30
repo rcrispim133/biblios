@@ -1,9 +1,9 @@
 ﻿using Br.Bibliography.Model.Entities.Base;
-using Br.Bibliography.Model.Entities.Interfaces;
+using Br.Bibliography.Model.Entities.Interfaces.Credit;
 
 namespace Br.Bibliography.Model.Entities.Impl
 {
-    public class EntityCredit : Entity<EntityCredit>, IEntityCredit
+    public class EntityCredit : Entity<EntityCredit>, IEntityCreditFacade
     {
         #region Keys
 

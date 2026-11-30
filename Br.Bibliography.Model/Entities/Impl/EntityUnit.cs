@@ -1,9 +1,9 @@
 ﻿using Br.Bibliography.Model.Entities.Base;
-using Br.Bibliography.Model.Entities.Interfaces;
+using Br.Bibliography.Model.Entities.Interfaces.Unit;
 
 namespace Br.Bibliography.Model.Entities.Impl
 {
-    public class EntityUnit : Entity<EntityUnit>, IEntityUnit
+    public class EntityUnit : Entity<EntityUnit>, IEntityUnitFacade
     {
         #region Keys
 

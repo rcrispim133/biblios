@@ -18,37 +18,5 @@ namespace Br.Bibliography.Test.Units.Base
         TRecord Record { get; init; }
 
         #endregion
-
-        #region BASE
-
-        void SuccessCreateEntityBaseDefault();
-
-        void SuccessCreateEntityBaseZeroKey();
-
-        void SuccessCreateEntityBaseMinKey();
-
-        void SuccessCreateEntityBaseMaxKey();
-
-        void SuccessCreateEntityBaseRandomKey();
-
-        #endregion
-
-        #region TEXT
-
-        void SuccessCreateEntityTextDefault();
-
-        void SuccessCreateEntityTextBlank();
-
-        void SuccessCreateEntityTextEmpty();
-
-        void SuccessCreateEntityTextOverflow();
-
-        void SuccessCreateEntityTextRandom();
-
-        void ErrorCreateEntityBaseNull();
-
-        void ErrorCreateEntityTextNull();
-
-        #endregion
     }
 }

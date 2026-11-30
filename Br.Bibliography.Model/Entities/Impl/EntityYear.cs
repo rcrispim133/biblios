@@ -1,9 +1,9 @@
 ﻿using Br.Bibliography.Model.Entities.Base;
-using Br.Bibliography.Model.Entities.Interfaces;
+using Br.Bibliography.Model.Entities.Interfaces.Year;
 
 namespace Br.Bibliography.Model.Entities.Impl
 {
-    public class EntityYear : Entity<EntityYear>, IEntityYear
+    public class EntityYear : Entity<EntityYear>, IEntityYearFacade
     {
         #region Keys
 

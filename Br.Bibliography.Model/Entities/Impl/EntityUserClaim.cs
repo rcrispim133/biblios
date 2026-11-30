@@ -1,9 +1,9 @@
-﻿using Br.Bibliography.Model.Entities.Interfaces;
+﻿using Br.Bibliography.Model.Entities.Interfaces.UserClaim;
 using Microsoft.AspNetCore.Identity;
 
 namespace Br.Bibliography.Model.Entities.Impl
 {
-    public class EntityUserClaim : IdentityUserClaim<int>, IEntityUserClaim
+    public class EntityUserClaim : IdentityUserClaim<int>, IEntityUserClaimFacade
     {
         #region Keys
 

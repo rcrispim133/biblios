@@ -1,9 +1,9 @@
-﻿using Br.Bibliography.Model.Entities.Interfaces;
+﻿using Br.Bibliography.Model.Entities.Interfaces.UserLogin;
 using Microsoft.AspNetCore.Identity;
 
 namespace Br.Bibliography.Model.Entities.Impl
 {
-    public class EntityUserLogin : IdentityUserLogin<int>, IEntityUserLogin
+    public class EntityUserLogin : IdentityUserLogin<int>, IEntityUserLoginFacade
     {
         #region Keys
 

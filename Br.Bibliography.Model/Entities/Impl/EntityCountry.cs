@@ -1,9 +1,9 @@
 ﻿using Br.Bibliography.Model.Entities.Base;
-using Br.Bibliography.Model.Entities.Interfaces;
+using Br.Bibliography.Model.Entities.Interfaces.Country;
 
 namespace Br.Bibliography.Model.Entities.Impl
 {
-    public class EntityCountry : Entity<EntityCountry>, IEntityCountry
+    public class EntityCountry : Entity<EntityCountry>, IEntityCountryFacade
     {
         #region Keys
 

@@ -1,9 +1,9 @@
 ﻿using Br.Bibliography.Model.Entities.Base;
-using Br.Bibliography.Model.Entities.Interfaces;
+using Br.Bibliography.Model.Entities.Interfaces.Course;
 
 namespace Br.Bibliography.Model.Entities.Impl
 {
-    public class EntityCourse : Entity<EntityCourse>, IEntityCourse
+    public class EntityCourse : Entity<EntityCourse>, IEntityCourseFacade
     {
         #region Keys
 

@@ -1,9 +1,9 @@
 ﻿using Br.Bibliography.Model.Entities.Base;
-using Br.Bibliography.Model.Entities.Interfaces;
+using Br.Bibliography.Model.Entities.Interfaces.LectureTeacher;
 
 namespace Br.Bibliography.Model.Entities.Impl
 {
-    public class EntityLectureTeacher: Entity<EntityLectureTeacher>, IEntityLectureTeacher
+    public class EntityLectureTeacher: Entity<EntityLectureTeacher>, IEntityLectureTeacherFacade
     {
         #region Keys
 
