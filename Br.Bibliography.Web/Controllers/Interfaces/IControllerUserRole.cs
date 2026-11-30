@@ -7,4 +7,5 @@ namespace Br.Bibliography.Web.Controllers.Interfaces
     public interface IControllerUserRole : IController<EntityUserRole, IPacketUserRole>
     {
     }
+    
 }

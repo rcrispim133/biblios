@@ -24,6 +24,12 @@ namespace Br.Bibliography.Web.Controllers.Impl
 
         #endregion
 
+        #region FACTORY
+
+        public static IControllerUser CreateContext(Context context) => new ControllerUser(context);
+
+        #endregion
+
         #region CREATE
 
         [HttpPost]
