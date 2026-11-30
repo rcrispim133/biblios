@@ -6,8 +6,6 @@
         IEntityCourseText,
         IEntityCourseCompose,
         IEntityCourseEnumerable,
-        IEntityCourseDesc,
-        IEntityCourseName,
         IEntityCourseKey,
         IEntityCourseId
     {

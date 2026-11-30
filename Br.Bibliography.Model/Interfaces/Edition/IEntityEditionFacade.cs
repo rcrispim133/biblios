@@ -6,8 +6,6 @@
         IEntityEditionText,
         IEntityEditionCompose,
         IEntityEditionEnumerable,
-        IEntityEditionDesc,
-        IEntityEditionName,
         IEntityEditionKey,
         IEntityEditionId
     {

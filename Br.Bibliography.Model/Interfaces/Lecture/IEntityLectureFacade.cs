@@ -7,8 +7,6 @@
         IEntityLectureAcronym,
         IEntityLectureCompose,
         IEntityLectureEnumerable,
-        IEntityLectureDesc,
-        IEntityLectureName,
         IEntityLectureKey,
         IEntityLectureId
     {

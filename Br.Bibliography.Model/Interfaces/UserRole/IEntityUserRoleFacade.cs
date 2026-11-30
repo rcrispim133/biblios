@@ -5,8 +5,6 @@
         IEntityUserRoleBase,
         IEntityUserRoleCompose,
         IEntityUserRoleEnumerable,
-        IEntityUserRoleDesc,
-        IEntityUserRoleName,
         IEntityUserRoleKey,
         IEntityUserRoleId
     {

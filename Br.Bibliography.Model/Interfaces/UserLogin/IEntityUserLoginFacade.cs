@@ -5,8 +5,6 @@
         IEntityUserLoginBase,
         IEntityUserLoginCompose,
         IEntityUserLoginEnumerable,
-        IEntityUserLoginDesc,
-        IEntityUserLoginName,
         IEntityUserLoginKey,
         IEntityUserLoginId
     {

@@ -5,8 +5,6 @@
         IEntityLecturePreBase,
         IEntityLecturePreCompose,
         IEntityLecturePreEnumerable,
-        IEntityLecturePreDesc,
-        IEntityLecturePreName,
         IEntityLecturePreKey,
         IEntityLecturePreId
     {

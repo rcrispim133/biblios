@@ -6,8 +6,6 @@
         IEntityWorkText,
         IEntityWorkCompose,
         IEntityWorkEnumerable,
-        IEntityWorkDesc,
-        IEntityWorkName,
         IEntityWorkKey,
         IEntityWorkId
     {

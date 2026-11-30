@@ -6,8 +6,6 @@
         IEntityUrlText,
         IEntityUrlCompose,
         IEntityUrlEnumerable,
-        IEntityUrlDesc,
-        IEntityUrlName,
         IEntityUrlKey,
         IEntityUrlId
     {

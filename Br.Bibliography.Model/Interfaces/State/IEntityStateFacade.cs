@@ -6,8 +6,6 @@
         IEntityStateText,
         IEntityStateCompose,
         IEntityStateEnumerable,
-        IEntityStateDesc,
-        IEntityStateName,
         IEntityStateKey,
         IEntityStateId
     {

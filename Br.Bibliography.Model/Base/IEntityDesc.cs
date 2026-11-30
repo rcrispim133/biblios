@@ -2,5 +2,6 @@
 {
     public interface IEntityDesc<TEntity> : IEntity<TEntity> where TEntity : class, IEntityDesc<TEntity>
     {
+        string? Desc { get; set; }
     }
 }

@@ -5,8 +5,6 @@
         IEntityUserClaimBase,
         IEntityUserClaimCompose,
         IEntityUserClaimEnumerable,
-        IEntityUserClaimDesc,
-        IEntityUserClaimName,
         IEntityUserClaimKey,
         IEntityUserClaimId
     {

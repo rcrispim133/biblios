@@ -119,7 +119,7 @@ namespace Br.Bibliography.Data.Builders.Impl
 
             e.Property(x => x.Acronym)
                 .HasColumnName(Fluent.AcronymColumnNameFromParams(EntityNameParts))
-                .HasMaxLength(Constant.Max.Desc)
+                .HasMaxLength(Constant.Max.Acronym)
                 .HasColumnOrder(order++)
                 .IsRequired();
 

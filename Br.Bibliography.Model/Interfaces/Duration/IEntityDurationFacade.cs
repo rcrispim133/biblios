@@ -6,8 +6,6 @@
         IEntityDurationText,
         IEntityDurationCompose,
         IEntityDurationEnumerable,
-        IEntityDurationDesc,
-        IEntityDurationName,
         IEntityDurationKey,
         IEntityDurationId
     {

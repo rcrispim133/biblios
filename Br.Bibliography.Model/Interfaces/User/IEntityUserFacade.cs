@@ -5,8 +5,6 @@
         IEntityUserBase,
         IEntityUserCompose,
         IEntityUserEnumerable,
-        IEntityUserDesc,
-        IEntityUserName,
         IEntityUserKey,
         IEntityUserId
     {

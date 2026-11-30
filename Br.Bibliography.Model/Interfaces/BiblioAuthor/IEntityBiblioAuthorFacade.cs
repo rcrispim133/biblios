@@ -5,8 +5,6 @@
         IEntityBiblioAuthorBase,
         IEntityBiblioAuthorCompose,
         IEntityBiblioAuthorEnumerable,
-        IEntityBiblioAuthorDesc,
-        IEntityBiblioAuthorName,
         IEntityBiblioAuthorKey,
         IEntityBiblioAuthorId
     {

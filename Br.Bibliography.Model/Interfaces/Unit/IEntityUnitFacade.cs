@@ -7,8 +7,6 @@
         IEntityUnitAcronym,
         IEntityUnitCompose,
         IEntityUnitEnumerable,
-        IEntityUnitDesc,
-        IEntityUnitName,
         IEntityUnitKey,
         IEntityUnitId
     {

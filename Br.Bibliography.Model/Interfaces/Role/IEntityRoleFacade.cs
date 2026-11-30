@@ -5,7 +5,6 @@
         IEntityRoleBase,
         IEntityRoleCompose,
         IEntityRoleEnumerable,
-        IEntityRoleDesc,
         IEntityRoleName,
         IEntityRoleKey,
         IEntityRoleId

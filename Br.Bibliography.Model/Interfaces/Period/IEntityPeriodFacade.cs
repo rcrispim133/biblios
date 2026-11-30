@@ -6,8 +6,6 @@
         IEntityPeriodText,
         IEntityPeriodCompose,
         IEntityPeriodEnumerable,
-        IEntityPeriodDesc,
-        IEntityPeriodName,
         IEntityPeriodKey,
         IEntityPeriodId
     {

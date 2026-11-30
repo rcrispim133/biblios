@@ -6,8 +6,6 @@
         IEntityImageText,
         IEntityImageCompose,
         IEntityImageEnumerable,
-        IEntityImageDesc,
-        IEntityImageName,
         IEntityImageKey,
         IEntityImageId
     {

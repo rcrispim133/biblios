@@ -5,8 +5,6 @@
         IEntitySectionBase,
         IEntitySectionCompose,
         IEntitySectionEnumerable,
-        IEntitySectionDesc,
-        IEntitySectionName,
         IEntitySectionKey,
         IEntitySectionId
     {

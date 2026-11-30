@@ -6,8 +6,6 @@
         IEntityTeacherText,
         IEntityTeacherCompose,
         IEntityTeacherEnumerable,
-        IEntityTeacherDesc,
-        IEntityTeacherName,
         IEntityTeacherKey,
         IEntityTeacherId
     {

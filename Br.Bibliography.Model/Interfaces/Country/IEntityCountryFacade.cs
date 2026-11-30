@@ -6,8 +6,6 @@
         IEntityCountryText,
         IEntityCountryCompose,
         IEntityCountryEnumerable,
-        IEntityCountryDesc,
-        IEntityCountryName,
         IEntityCountryKey,
         IEntityCountryId
     {

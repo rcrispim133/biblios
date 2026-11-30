@@ -6,7 +6,6 @@
         IEntityDisclaimerCompose,
         IEntityDisclaimerEnumerable,
         IEntityDisclaimerDesc,
-        IEntityDisclaimerName,
         IEntityDisclaimerKey,
         IEntityDisclaimerId
     {

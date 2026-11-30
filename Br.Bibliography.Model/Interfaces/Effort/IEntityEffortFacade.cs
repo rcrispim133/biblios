@@ -6,8 +6,6 @@
         IEntityEffortText,
         IEntityEffortCompose,
         IEntityEffortEnumerable,
-        IEntityEffortDesc,
-        IEntityEffortName,
         IEntityEffortKey,
         IEntityEffortId
     {
