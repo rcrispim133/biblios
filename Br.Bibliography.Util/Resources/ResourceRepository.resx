@@ -120,6 +120,21 @@
   <data name="CREATE_NULL_ARGUMENT" xml:space="preserve">
     <value>CREATE_NULL_ARGUMENT</value>
   </data>
+  <data name="DELETE_NOT_FOUND" xml:space="preserve">
+    <value>DELETE_NOT_FOUND</value>
+  </data>
+  <data name="DELETE_NULL_ARGUMENT" xml:space="preserve">
+    <value>DELETE_NULL_ARGUMENT</value>
+  </data>
+  <data name="ENUMERABLE_NOT_FOUND" xml:space="preserve">
+    <value>ENUMERABLE_NOT_FOUND</value>
+  </data>
+  <data name="READ_NOT_FOUND" xml:space="preserve">
+    <value>READ_NOT_FOUND</value>
+  </data>
+  <data name="SINGLE_NULL_ARGUMENT" xml:space="preserve">
+    <value>SINGLE_NULL_ARGUMENT</value>
+  </data>
   <data name="UPDATE_NULL_ARGUMENT" xml:space="preserve">
     <value>UPDATE_NULL_ARGUMENT</value>
   </data>

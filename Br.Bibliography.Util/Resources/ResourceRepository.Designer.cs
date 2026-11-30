@@ -70,6 +70,51 @@ namespace Br.Bibliography.Util.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to DELETE_NOT_FOUND.
+        /// </summary>
+        public static string DELETE_NOT_FOUND {
+            get {
+                return ResourceManager.GetString("DELETE_NOT_FOUND", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to DELETE_NULL_ARGUMENT.
+        /// </summary>
+        public static string DELETE_NULL_ARGUMENT {
+            get {
+                return ResourceManager.GetString("DELETE_NULL_ARGUMENT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ENUMERABLE_NOT_FOUND.
+        /// </summary>
+        public static string ENUMERABLE_NOT_FOUND {
+            get {
+                return ResourceManager.GetString("ENUMERABLE_NOT_FOUND", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to READ_NOT_FOUND.
+        /// </summary>
+        public static string READ_NOT_FOUND {
+            get {
+                return ResourceManager.GetString("READ_NOT_FOUND", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to SINGLE_NULL_ARGUMENT.
+        /// </summary>
+        public static string SINGLE_NULL_ARGUMENT {
+            get {
+                return ResourceManager.GetString("SINGLE_NULL_ARGUMENT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to UPDATE_NULL_ARGUMENT.
         /// </summary>
         public static string UPDATE_NULL_ARGUMENT {

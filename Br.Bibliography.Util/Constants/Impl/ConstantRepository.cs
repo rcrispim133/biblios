@@ -22,6 +22,16 @@ namespace Br.Bibliography.Util.Constants.Impl
 
         public string UPDATE_NULL_ARGUMENT => Resources.ResourceRepository.UPDATE_NULL_ARGUMENT;
 
+        public string READ_NOT_FOUND => Resources.ResourceRepository.READ_NOT_FOUND;
+
+        public string DELETE_NOT_FOUND => Resources.ResourceRepository.DELETE_NOT_FOUND;
+
+        public string DELETE_NULL_ARGUMENT => Resources.ResourceRepository.DELETE_NULL_ARGUMENT;
+
+        public string SINGLE_NULL_ARGUMENT => Resources.ResourceRepository.SINGLE_NULL_ARGUMENT;
+
+        public string ENUMERABLE_NOT_FOUND => Resources.ResourceRepository.ENUMERABLE_NOT_FOUND;
+
         #endregion
     }
 }
