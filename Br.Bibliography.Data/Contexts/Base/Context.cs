@@ -29,7 +29,7 @@ namespace Br.Bibliography.Data.Contexts.Base
         int,
         EntityUserClaim,
         EntityUserRole,
-        IdentityUserLogin<int>,
+        EntityUserLogin,
         IdentityRoleClaim<int>,
         IdentityUserToken<int>,
         IdentityUserPasskey<int>>
@@ -124,6 +124,8 @@ namespace Br.Bibliography.Data.Contexts.Base
 
         public DbSet<EntityUserClaim> DbSetUserClaim => UserClaims;
 
+        public DbSet<EntityUserLogin> DbSetUserLogin => UserLogins;
+
         public DbSet<EntityUserRole> DbSetUserRole => UserRoles;
 
         public DbSet<EntityWork> DbSetWork { get; set; }
@@ -191,6 +193,7 @@ namespace Br.Bibliography.Data.Contexts.Base
             BuilderUrl.Singleton.Build(builder);
             BuilderUser.Singleton.Build(builder);
             BuilderUserClaim.Singleton.Build(builder);
+            BuilderUserLogin.Singleton.Build(builder);
             BuilderUserRole.Singleton.Build(builder);
             BuilderWork.Singleton.Build(builder);
             BuilderYear.Singleton.Build(builder);

@@ -26,6 +26,10 @@
 
         string VALUE { get; }
 
+        string PROVIDER { get; }
+
+        string DISPLAY { get; }
+
         #endregion
     }
 }

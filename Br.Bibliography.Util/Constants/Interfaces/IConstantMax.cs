@@ -26,6 +26,8 @@
 
         int Mark { get; }
 
+        int Provider { get; }
+
         #endregion
     }
 }

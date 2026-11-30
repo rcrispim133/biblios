@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Br.Bibliography.Data.Migrations;
 
 /// <inheritdoc />
-public partial class _20261129140548_Test : Migration
+public partial class _20261130095933_Login : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -451,26 +451,6 @@ public partial class _20261129140548_Test : Migration
             });
 
         migrationBuilder.CreateTable(
-            name: "AspNetUserLogins",
-            columns: table => new
-            {
-                LoginProvider = table.Column<string>(type: "TEXT", nullable: false),
-                ProviderKey = table.Column<string>(type: "TEXT", nullable: false),
-                ProviderDisplayName = table.Column<string>(type: "TEXT", nullable: true),
-                UserId = table.Column<int>(type: "INTEGER", nullable: false)
-            },
-            constraints: table =>
-            {
-                table.PrimaryKey("PK_AspNetUserLogins", x => new { x.LoginProvider, x.ProviderKey });
-                table.ForeignKey(
-                    name: "FK_AspNetUserLogins_tbl_user_UserId",
-                    column: x => x.UserId,
-                    principalTable: "tbl_user",
-                    principalColumn: "key_user",
-                    onDelete: ReferentialAction.Cascade);
-            });
-
-        migrationBuilder.CreateTable(
             name: "AspNetUserTokens",
             columns: table => new
             {
@@ -506,6 +486,28 @@ public partial class _20261129140548_Test : Migration
                 table.PrimaryKey("pk_key_user_claim", x => x.key_user_claim);
                 table.ForeignKey(
                     name: "fk_user_claim_user",
+                    column: x => x.id_user,
+                    principalTable: "tbl_user",
+                    principalColumn: "key_user",
+                    onDelete: ReferentialAction.Cascade);
+            });
+
+        migrationBuilder.CreateTable(
+            name: "tbl_user_login",
+            columns: table => new
+            {
+                key_user_login = table.Column<int>(type: "INTEGER", nullable: false)
+                    .Annotation("Sqlite:Autoincrement", true),
+                id_user = table.Column<int>(type: "INTEGER", nullable: false),
+                txt_login_provider = table.Column<string>(type: "TEXT", maxLength: 32, nullable: false),
+                txt_provider_key = table.Column<string>(type: "TEXT", maxLength: 32, nullable: false),
+                txt_provider_display_name = table.Column<string>(type: "TEXT", maxLength: 32, nullable: true)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("pk_key_user_login", x => x.key_user_login);
+                table.ForeignKey(
+                    name: "fk_user_login_user",
                     column: x => x.id_user,
                     principalTable: "tbl_user",
                     principalColumn: "key_user",
@@ -872,11 +874,6 @@ public partial class _20261129140548_Test : Migration
             name: "IX_AspNetRoleClaims_RoleId",
             table: "AspNetRoleClaims",
             column: "RoleId");
-
-        migrationBuilder.CreateIndex(
-            name: "IX_AspNetUserLogins_UserId",
-            table: "AspNetUserLogins",
-            column: "UserId");
 
         migrationBuilder.CreateIndex(
             name: "idx_key_author",
@@ -1334,6 +1331,17 @@ public partial class _20261129140548_Test : Migration
             unique: true);
 
         migrationBuilder.CreateIndex(
+            name: "idx_id_user_login_user",
+            table: "tbl_user_login",
+            column: "id_user");
+
+        migrationBuilder.CreateIndex(
+            name: "idx_key_user_login",
+            table: "tbl_user_login",
+            column: "key_user_login",
+            unique: true);
+
+        migrationBuilder.CreateIndex(
             name: "idx_id_user_role_role",
             table: "tbl_user_role",
             column: "id_role");
@@ -1369,9 +1377,6 @@ public partial class _20261129140548_Test : Migration
             name: "AspNetRoleClaims");
 
         migrationBuilder.DropTable(
-            name: "AspNetUserLogins");
-
-        migrationBuilder.DropTable(
             name: "AspNetUserTokens");
 
         migrationBuilder.DropTable(
@@ -1403,6 +1408,9 @@ public partial class _20261129140548_Test : Migration
 
         migrationBuilder.DropTable(
             name: "tbl_user_claim");
+
+        migrationBuilder.DropTable(
+            name: "tbl_user_login");
 
         migrationBuilder.DropTable(
             name: "tbl_user_role");

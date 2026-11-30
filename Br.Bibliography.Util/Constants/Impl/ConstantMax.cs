@@ -40,6 +40,8 @@ namespace Br.Bibliography.Util.Constants.Impl
 
         public int Mark => 4;
 
+        public int Provider => 32;
+
         #endregion
     }
 }

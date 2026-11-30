@@ -134,6 +134,12 @@ namespace Br.Bibliography.Data.Builders.Impl
                 .HasPrincipalKey(x => x.Id)
                 .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Entity.USER, Constant.Entity.USER, Constant.Entity.ROLE]));
 
+            e.HasMany(x => x.EnumerableUserLogin)
+                .WithOne(x => x.EntityUser)
+                .HasForeignKey(x => x.UserId)
+                .HasPrincipalKey(x => x.Id)
+                .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Entity.USER, Constant.Entity.USER, Constant.Entity.LOGIN]));
+
             #endregion
         }
     }

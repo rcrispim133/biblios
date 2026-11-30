@@ -35,6 +35,9 @@ namespace Br.Bibliography.Model.Entities.Impl
         public IEnumerable<EntityUserRole>? EnumerableUserRole { get; init; }
             = new HashSet<EntityUserRole>();
 
+        public IEnumerable<EntityUserLogin>? EnumerableUserLogin { get; init; }
+            = new HashSet<EntityUserLogin>();
+
         #endregion
 
         #endregion

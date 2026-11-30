@@ -80,6 +80,8 @@ namespace Br.Bibliography.Util.Constants.Impl
 
         public string UNIT => "unit";
 
+        public string LOGIN => "login";
+
         #endregion
     }
 }

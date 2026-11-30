@@ -63,5 +63,7 @@
         string PERIOD { get; }
 
         string UNIT { get; }
+
+        string LOGIN { get; }
     }
 }

@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Br.Bibliography.Data.Migrations;
 
 [DbContext(typeof(Context))]
-[Migration("20261129140548_Test")]
-partial class _20261129140548_Test
+[Migration("20261130095933_Login")]
+partial class _20261130095933_Login
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -1390,6 +1390,54 @@ partial class _20261129140548_Test
                 b.ToTable("tbl_user_claim");
             });
 
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityUserLogin", b =>
+            {
+                var key = b.Property<int>("Key")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("key_user_login")
+                    .HasColumnOrder(0);
+
+                SqlitePropertyBuilderExtensions.UseAutoincrement(key);
+
+                b.Property<string>("LoginProvider")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("TEXT")
+                    .HasColumnName("txt_login_provider")
+                    .HasColumnOrder(2);
+
+                b.Property<string>("ProviderDisplayName")
+                    .HasMaxLength(32)
+                    .HasColumnType("TEXT")
+                    .HasColumnName("txt_provider_display_name")
+                    .HasColumnOrder(4);
+
+                b.Property<string>("ProviderKey")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("TEXT")
+                    .HasColumnName("txt_provider_key")
+                    .HasColumnOrder(3);
+
+                b.Property<int>("UserId")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("id_user")
+                    .HasColumnOrder(1);
+
+                b.HasKey("Key")
+                    .HasName("pk_key_user_login");
+
+                b.HasIndex("Key")
+                    .IsUnique()
+                    .HasDatabaseName("idx_key_user_login");
+
+                b.HasIndex("UserId")
+                    .HasDatabaseName("idx_id_user_login_user");
+
+                b.ToTable("tbl_user_login");
+            });
+
         modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityUserRole", b =>
             {
                 var key = b.Property<int>("Key")
@@ -1491,27 +1539,6 @@ partial class _20261129140548_Test
                 b.HasIndex("RoleId");
 
                 b.ToTable("AspNetRoleClaims");
-            });
-
-        modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<int>", b =>
-            {
-                b.Property<string>("LoginProvider")
-                    .HasColumnType("TEXT");
-
-                b.Property<string>("ProviderKey")
-                    .HasColumnType("TEXT");
-
-                b.Property<string>("ProviderDisplayName")
-                    .HasColumnType("TEXT");
-
-                b.Property<int>("UserId")
-                    .HasColumnType("INTEGER");
-
-                b.HasKey("LoginProvider", "ProviderKey");
-
-                b.HasIndex("UserId");
-
-                b.ToTable("AspNetUserLogins");
             });
 
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<int>", b =>
@@ -1894,6 +1921,18 @@ partial class _20261129140548_Test
                 b.Navigation("EntityUser");
             });
 
+        modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityUserLogin", b =>
+            {
+                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityUser", "EntityUser")
+                    .WithMany("EnumerableUserLogin")
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_user_login_user");
+
+                b.Navigation("EntityUser");
+            });
+
         modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityUserRole", b =>
             {
                 b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityRole", "EntityRole")
@@ -1922,15 +1961,6 @@ partial class _20261129140548_Test
                 b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityRole", null)
                     .WithMany()
                     .HasForeignKey("RoleId")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
-            });
-
-        modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<int>", b =>
-            {
-                b.HasOne("Br.Bibliography.Model.Entities.Impl.EntityUser", null)
-                    .WithMany()
-                    .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
             });
@@ -2093,6 +2123,8 @@ partial class _20261129140548_Test
         modelBuilder.Entity("Br.Bibliography.Model.Entities.Impl.EntityUser", b =>
             {
                 b.Navigation("EnumerableUserClaim");
+
+                b.Navigation("EnumerableUserLogin");
 
                 b.Navigation("EnumerableUserRole");
             });

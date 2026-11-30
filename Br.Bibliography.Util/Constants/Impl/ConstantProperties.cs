@@ -40,6 +40,10 @@ namespace Br.Bibliography.Util.Constants.Impl
 
         public string VALUE => "value";
 
+        public string PROVIDER => "provider";
+
+        public string DISPLAY => "display";
+
         #endregion
     }
 }

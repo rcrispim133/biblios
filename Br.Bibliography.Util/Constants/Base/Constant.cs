@@ -23,7 +23,7 @@ namespace Br.Bibliography.Util.Constants.Base
 
         #endregion
 
-        #region Base
+        #region Entity
 
         public static IConstantEntity Entity => ConstantEntity.CreateConstant();
 
