@@ -1,5 +1,5 @@
 ﻿using Br.Bibliography.Data.Repositories.Base;
-using Br.Bibliography.Model.Entities.Base;
+using Br.Bibliography.Model.Base;
 using Br.Bibliography.Web.Packets.Base;
 using Microsoft.AspNetCore.Mvc;
 

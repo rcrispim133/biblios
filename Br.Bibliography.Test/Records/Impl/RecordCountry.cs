@@ -1,4 +1,4 @@
-﻿using Br.Bibliography.Model.Entities.Impl;
+﻿using Br.Bibliography.Model.Impl;
 using Br.Bibliography.Test.Records.Interfaces;
 using Br.Bibliography.Util.Constants.Base;
 

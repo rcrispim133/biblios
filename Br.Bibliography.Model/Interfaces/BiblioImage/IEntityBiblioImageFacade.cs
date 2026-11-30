@@ -1,0 +1,14 @@
+﻿namespace Br.Bibliography.Model.Interfaces.BiblioImage
+{
+    public interface IEntityBiblioImageFacade :
+        IEntityBiblioImage,
+        IEntityBiblioImageBase,
+        IEntityBiblioImageCompose,
+        IEntityBiblioImageEnumerable,
+        IEntityBiblioImageDesc,
+        IEntityBiblioImageName,
+        IEntityBiblioImageKey,
+        IEntityBiblioImageId
+    {
+    }
+}

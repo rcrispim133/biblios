@@ -1,0 +1,9 @@
+﻿using Br.Bibliography.Model.Base;
+using Br.Bibliography.Model.Impl;
+
+namespace Br.Bibliography.Model.Interfaces.Title
+{
+    public interface IEntityTitleBase : IEntityBase<EntityTitle>
+    {
+    }
+}

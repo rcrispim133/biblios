@@ -1,6 +1,6 @@
 ﻿using Br.Bibliography.Data.Exceptions.Testing.Base;
 using Br.Bibliography.Data.Exceptions.Testing.Interfaces;
-using Br.Bibliography.Model.Entities.Impl;
+using Br.Bibliography.Model.Impl;
 
 namespace Br.Bibliography.Data.Exceptions.Testing.Impl
 {

@@ -1,4 +1,4 @@
-﻿using Br.Bibliography.Model.Entities.Base;
+﻿using Br.Bibliography.Model.Base;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 

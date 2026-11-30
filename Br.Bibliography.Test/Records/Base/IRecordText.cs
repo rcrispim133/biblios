@@ -1,4 +1,4 @@
-﻿using Br.Bibliography.Model.Entities.Base;
+﻿using Br.Bibliography.Model.Base;
 using Br.Bibliography.Web.Packets.Base;
 
 namespace Br.Bibliography.Test.Records.Base

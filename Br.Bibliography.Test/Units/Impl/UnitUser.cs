@@ -1,5 +1,5 @@
 ﻿using Br.Bibliography.Data.Contexts.Base;
-using Br.Bibliography.Model.Entities.Impl;
+using Br.Bibliography.Model.Impl;
 using Br.Bibliography.Test.Records.Impl;
 using Br.Bibliography.Test.Records.Interfaces;
 using Br.Bibliography.Test.Units.Base;

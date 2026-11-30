@@ -1,5 +1,5 @@
 ﻿using Br.Bibliography.Data.Builders.Base;
-using Br.Bibliography.Model.Entities.Impl;
+using Br.Bibliography.Model.Impl;
 using Br.Bibliography.Util.Constants.Base;
 using Br.Bibliography.Util.Fluent.Base;
 using Microsoft.EntityFrameworkCore;

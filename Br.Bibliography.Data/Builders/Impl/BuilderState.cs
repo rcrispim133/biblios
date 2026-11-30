@@ -37,7 +37,7 @@ namespace Br.Bibliography.Data.Builders.Impl
         {
             #region Entity
 
-            var e = builder.Entity<Model.Entities.Impl.EntityState>();
+            var e = builder.Entity<Model.Impl.EntityState>();
 
             #endregion
 

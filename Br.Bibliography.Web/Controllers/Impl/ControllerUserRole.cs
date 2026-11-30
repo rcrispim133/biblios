@@ -2,7 +2,7 @@
 using Br.Bibliography.Data.Contexts.Impl;
 using Br.Bibliography.Data.Repositories.Impl;
 using Br.Bibliography.Data.Repositories.Interfaces;
-using Br.Bibliography.Model.Entities.Impl;
+using Br.Bibliography.Model.Impl;
 using Br.Bibliography.Web.Controllers.Base;
 using Br.Bibliography.Web.Controllers.Interfaces;
 using Br.Bibliography.Web.Packets.Impl;

@@ -3,7 +3,7 @@ using Br.Bibliography.Data.Exceptions.Base;
 using Br.Bibliography.Data.Exceptions.Repositories.Impl;
 using Br.Bibliography.Data.Repositories.Base;
 using Br.Bibliography.Data.Repositories.Interfaces;
-using Br.Bibliography.Model.Entities.Impl;
+using Br.Bibliography.Model.Impl;
 
 namespace Br.Bibliography.Data.Repositories.Impl
 {

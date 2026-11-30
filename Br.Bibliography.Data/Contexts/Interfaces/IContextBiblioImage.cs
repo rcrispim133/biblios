@@ -1,5 +1,5 @@
 ﻿using Br.Bibliography.Data.Contexts.Base;
-using Br.Bibliography.Model.Entities.Impl;
+using Br.Bibliography.Model.Impl;
 
 namespace Br.Bibliography.Data.Contexts.Interfaces
 {

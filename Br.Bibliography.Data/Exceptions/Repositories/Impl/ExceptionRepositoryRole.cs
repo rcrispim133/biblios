@@ -1,6 +1,6 @@
 ﻿using Br.Bibliography.Data.Exceptions.Repositories.Base;
 using Br.Bibliography.Data.Exceptions.Repositories.Interfaces;
-using Br.Bibliography.Model.Entities.Impl;
+using Br.Bibliography.Model.Impl;
 
 namespace Br.Bibliography.Data.Exceptions.Repositories.Impl
 {

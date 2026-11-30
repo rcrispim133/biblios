@@ -1,12 +1,12 @@
 ﻿using Br.Bibliography.Data.Builders.Impl;
-using Br.Bibliography.Model.Entities.Base;
-using Br.Bibliography.Model.Entities.Impl;
+using Br.Bibliography.Model.Base;
+using Br.Bibliography.Model.Impl;
 using Br.Bibliography.Util.Constants.Base;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
-using EntityState = Br.Bibliography.Model.Entities.Impl.EntityState;
+using EntityState = Br.Bibliography.Model.Impl.EntityState;
 
 namespace Br.Bibliography.Data.Contexts.Base
 {

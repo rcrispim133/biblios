@@ -1,6 +1,6 @@
 ﻿using Br.Bibliography.Data.Exceptions.Base;
 using Br.Bibliography.Data.Exceptions.Repositories.Base;
-using Br.Bibliography.Model.Entities.Base;
+using Br.Bibliography.Model.Base;
 
 namespace Br.Bibliography.Data.Exceptions.Packets.Base
 {

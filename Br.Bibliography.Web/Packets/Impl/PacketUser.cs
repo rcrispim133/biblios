@@ -1,5 +1,5 @@
 ﻿using Br.Bibliography.Data.Exceptions.Packets.Impl;
-using Br.Bibliography.Model.Entities.Impl;
+using Br.Bibliography.Model.Impl;
 using Br.Bibliography.Web.Packets.Base;
 using Br.Bibliography.Web.Packets.Interfaces;
 using System.Net;
