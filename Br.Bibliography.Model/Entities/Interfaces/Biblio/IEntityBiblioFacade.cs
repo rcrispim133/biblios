@@ -3,8 +3,6 @@
     public interface IEntityBiblioFacade :
         IEntityBiblio,
         IEntityBiblioBase,
-        IEntityBiblioText,
-        IEntityBiblioAcronym,
         IEntityBiblioCompose,
         IEntityBiblioEnumerable,
         IEntityBiblioDesc,

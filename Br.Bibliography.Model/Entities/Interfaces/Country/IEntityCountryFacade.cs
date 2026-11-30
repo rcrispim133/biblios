@@ -4,7 +4,6 @@
         IEntityCountry,
         IEntityCountryBase,
         IEntityCountryText,
-        IEntityCountryAcronym,
         IEntityCountryCompose,
         IEntityCountryEnumerable,
         IEntityCountryDesc,

@@ -3,8 +3,6 @@
     public interface IEntityRoleFacade :
         IEntityRole,
         IEntityRoleBase,
-        IEntityRoleText,
-        IEntityRoleAcronym,
         IEntityRoleCompose,
         IEntityRoleEnumerable,
         IEntityRoleDesc,

@@ -3,8 +3,6 @@
     public interface IEntityPreFacade :
         IEntityPre,
         IEntityPreBase,
-        IEntityPreText,
-        IEntityPreAcronym,
         IEntityPreCompose,
         IEntityPreEnumerable,
         IEntityPreDesc,

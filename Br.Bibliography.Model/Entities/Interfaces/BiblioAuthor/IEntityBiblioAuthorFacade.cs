@@ -3,8 +3,6 @@
     public interface IEntityBiblioAuthorFacade :
         IEntityBiblioAuthor,
         IEntityBiblioAuthorBase,
-        IEntityBiblioAuthorText,
-        IEntityBiblioAuthorAcronym,
         IEntityBiblioAuthorCompose,
         IEntityBiblioAuthorEnumerable,
         IEntityBiblioAuthorDesc,

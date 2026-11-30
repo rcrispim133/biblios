@@ -4,7 +4,6 @@
         IEntityLine,
         IEntityLineBase,
         IEntityLineText,
-        IEntityLineAcronym,
         IEntityLineCompose,
         IEntityLineEnumerable,
         IEntityLineDesc,

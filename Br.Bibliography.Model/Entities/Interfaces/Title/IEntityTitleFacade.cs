@@ -4,7 +4,6 @@
         IEntityTitle,
         IEntityTitleBase,
         IEntityTitleText,
-        IEntityTitleAcronym,
         IEntityTitleCompose,
         IEntityTitleEnumerable,
         IEntityTitleDesc,

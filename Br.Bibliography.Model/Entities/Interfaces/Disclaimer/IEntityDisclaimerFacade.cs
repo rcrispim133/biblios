@@ -3,8 +3,6 @@
     public interface IEntityDisclaimerFacade :
         IEntityDisclaimer,
         IEntityDisclaimerBase,
-        IEntityDisclaimerText,
-        IEntityDisclaimerAcronym,
         IEntityDisclaimerCompose,
         IEntityDisclaimerEnumerable,
         IEntityDisclaimerDesc,

@@ -4,7 +4,6 @@
         IEntityCity,
         IEntityCityBase,
         IEntityCityText,
-        IEntityCityAcronym,
         IEntityCityCompose,
         IEntityCityEnumerable,
         IEntityCityDesc,

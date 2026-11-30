@@ -3,8 +3,6 @@
     public interface IEntityTitleUrlFacade :
         IEntityTitleUrl,
         IEntityTitleUrlBase,
-        IEntityTitleUrlText,
-        IEntityTitleUrlAcronym,
         IEntityTitleUrlCompose,
         IEntityTitleUrlEnumerable,
         IEntityTitleUrlDesc,

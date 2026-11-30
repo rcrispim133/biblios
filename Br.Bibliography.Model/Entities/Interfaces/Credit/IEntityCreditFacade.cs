@@ -4,7 +4,6 @@
         IEntityCredit,
         IEntityCreditBase,
         IEntityCreditText,
-        IEntityCreditAcronym,
         IEntityCreditCompose,
         IEntityCreditEnumerable,
         IEntityCreditDesc,

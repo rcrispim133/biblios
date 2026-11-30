@@ -3,8 +3,6 @@
     public interface IEntityUserRoleFacade :
         IEntityUserRole,
         IEntityUserRoleBase,
-        IEntityUserRoleText,
-        IEntityUserRoleAcronym,
         IEntityUserRoleCompose,
         IEntityUserRoleEnumerable,
         IEntityUserRoleDesc,

@@ -4,7 +4,6 @@
         IEntityDuration,
         IEntityDurationBase,
         IEntityDurationText,
-        IEntityDurationAcronym,
         IEntityDurationCompose,
         IEntityDurationEnumerable,
         IEntityDurationDesc,

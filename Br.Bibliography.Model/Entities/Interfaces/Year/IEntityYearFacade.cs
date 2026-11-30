@@ -3,8 +3,6 @@
     public interface IEntityYearFacade :
         IEntityYear,
         IEntityYearBase,
-        IEntityYearText,
-        IEntityYearAcronym,
         IEntityYearCompose,
         IEntityYearEnumerable,
         IEntityYearDesc,

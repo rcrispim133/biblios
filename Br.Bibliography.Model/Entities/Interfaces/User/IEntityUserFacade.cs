@@ -3,8 +3,6 @@
     public interface IEntityUserFacade :
         IEntityUser,
         IEntityUserBase,
-        IEntityUserText,
-        IEntityUserAcronym,
         IEntityUserCompose,
         IEntityUserEnumerable,
         IEntityUserDesc,

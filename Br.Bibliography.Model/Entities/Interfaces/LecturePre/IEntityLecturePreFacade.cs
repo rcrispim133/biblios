@@ -3,8 +3,6 @@
     public interface IEntityLecturePreFacade :
         IEntityLecturePre,
         IEntityLecturePreBase,
-        IEntityLecturePreText,
-        IEntityLecturePreAcronym,
         IEntityLecturePreCompose,
         IEntityLecturePreEnumerable,
         IEntityLecturePreDesc,

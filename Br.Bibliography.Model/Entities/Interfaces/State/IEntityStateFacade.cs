@@ -4,7 +4,6 @@
         IEntityState,
         IEntityStateBase,
         IEntityStateText,
-        IEntityStateAcronym,
         IEntityStateCompose,
         IEntityStateEnumerable,
         IEntityStateDesc,

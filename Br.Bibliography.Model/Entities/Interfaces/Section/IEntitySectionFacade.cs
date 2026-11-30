@@ -3,8 +3,6 @@
     public interface IEntitySectionFacade :
         IEntitySection,
         IEntitySectionBase,
-        IEntitySectionText,
-        IEntitySectionAcronym,
         IEntitySectionCompose,
         IEntitySectionEnumerable,
         IEntitySectionDesc,

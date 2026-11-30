@@ -3,8 +3,6 @@
     public interface IEntityBiblioImageFacade :
         IEntityBiblioImage,
         IEntityBiblioImageBase,
-        IEntityBiblioImageText,
-        IEntityBiblioImageAcronym,
         IEntityBiblioImageCompose,
         IEntityBiblioImageEnumerable,
         IEntityBiblioImageDesc,

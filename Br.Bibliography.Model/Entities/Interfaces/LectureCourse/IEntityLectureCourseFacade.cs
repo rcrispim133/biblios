@@ -3,8 +3,6 @@
     public interface IEntityLectureCourseFacade :
         IEntityLectureCourse,
         IEntityLectureCourseBase,
-        IEntityLectureCourseText,
-        IEntityLectureCourseAcronym,
         IEntityLectureCourseCompose,
         IEntityLectureCourseEnumerable,
         IEntityLectureCourseDesc,

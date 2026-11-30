@@ -4,7 +4,6 @@
         IEntityTeacher,
         IEntityTeacherBase,
         IEntityTeacherText,
-        IEntityTeacherAcronym,
         IEntityTeacherCompose,
         IEntityTeacherEnumerable,
         IEntityTeacherDesc,

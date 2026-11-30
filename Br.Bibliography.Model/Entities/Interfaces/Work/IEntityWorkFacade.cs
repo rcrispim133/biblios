@@ -4,7 +4,6 @@
         IEntityWork,
         IEntityWorkBase,
         IEntityWorkText,
-        IEntityWorkAcronym,
         IEntityWorkCompose,
         IEntityWorkEnumerable,
         IEntityWorkDesc,

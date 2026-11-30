@@ -4,7 +4,6 @@
         IEntityCourse,
         IEntityCourseBase,
         IEntityCourseText,
-        IEntityCourseAcronym,
         IEntityCourseCompose,
         IEntityCourseEnumerable,
         IEntityCourseDesc,

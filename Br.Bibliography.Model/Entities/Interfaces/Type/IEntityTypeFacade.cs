@@ -4,7 +4,6 @@
         IEntityType,
         IEntityTypeBase,
         IEntityTypeText,
-        IEntityTypeAcronym,
         IEntityTypeCompose,
         IEntityTypeEnumerable,
         IEntityTypeDesc,

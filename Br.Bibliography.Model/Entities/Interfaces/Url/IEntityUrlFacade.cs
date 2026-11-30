@@ -4,7 +4,6 @@
         IEntityUrl,
         IEntityUrlBase,
         IEntityUrlText,
-        IEntityUrlAcronym,
         IEntityUrlCompose,
         IEntityUrlEnumerable,
         IEntityUrlDesc,

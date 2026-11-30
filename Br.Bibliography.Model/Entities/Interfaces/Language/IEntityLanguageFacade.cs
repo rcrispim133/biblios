@@ -4,7 +4,6 @@
         IEntityLanguage,
         IEntityLanguageBase,
         IEntityLanguageText,
-        IEntityLanguageAcronym,
         IEntityLanguageCompose,
         IEntityLanguageEnumerable,
         IEntityLanguageDesc,

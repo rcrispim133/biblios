@@ -3,8 +3,6 @@
     public interface IEntityUserClaimFacade :
         IEntityUserClaim,
         IEntityUserClaimBase,
-        IEntityUserClaimText,
-        IEntityUserClaimAcronym,
         IEntityUserClaimCompose,
         IEntityUserClaimEnumerable,
         IEntityUserClaimDesc,

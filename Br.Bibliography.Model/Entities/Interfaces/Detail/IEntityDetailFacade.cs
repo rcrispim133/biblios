@@ -4,7 +4,6 @@
         IEntityDetail,
         IEntityDetailBase,
         IEntityDetailText,
-        IEntityDetailAcronym,
         IEntityDetailCompose,
         IEntityDetailEnumerable,
         IEntityDetailDesc,

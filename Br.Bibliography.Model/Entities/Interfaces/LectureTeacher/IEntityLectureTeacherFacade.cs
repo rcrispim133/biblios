@@ -3,8 +3,6 @@
     public interface IEntityLectureTeacherFacade :
         IEntityLectureTeacher,
         IEntityLectureTeacherBase,
-        IEntityLectureTeacherText,
-        IEntityLectureTeacherAcronym,
         IEntityLectureTeacherCompose,
         IEntityLectureTeacherEnumerable,
         IEntityLectureTeacherDesc,

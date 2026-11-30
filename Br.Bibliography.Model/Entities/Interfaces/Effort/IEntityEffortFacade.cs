@@ -4,7 +4,6 @@
         IEntityEffort,
         IEntityEffortBase,
         IEntityEffortText,
-        IEntityEffortAcronym,
         IEntityEffortCompose,
         IEntityEffortEnumerable,
         IEntityEffortDesc,

@@ -3,8 +3,6 @@
     public interface IEntityUserLoginFacade :
         IEntityUserLogin,
         IEntityUserLoginBase,
-        IEntityUserLoginText,
-        IEntityUserLoginAcronym,
         IEntityUserLoginCompose,
         IEntityUserLoginEnumerable,
         IEntityUserLoginDesc,

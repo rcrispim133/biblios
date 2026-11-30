@@ -4,7 +4,6 @@
         IEntityEdition,
         IEntityEditionBase,
         IEntityEditionText,
-        IEntityEditionAcronym,
         IEntityEditionCompose,
         IEntityEditionEnumerable,
         IEntityEditionDesc,

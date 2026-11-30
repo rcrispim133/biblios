@@ -4,7 +4,6 @@
         IEntityCycle,
         IEntityCycleBase,
         IEntityCycleText,
-        IEntityCycleAcronym,
         IEntityCycleCompose,
         IEntityCycleEnumerable,
         IEntityCycleDesc,

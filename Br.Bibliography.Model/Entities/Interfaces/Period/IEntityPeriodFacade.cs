@@ -4,7 +4,6 @@
         IEntityPeriod,
         IEntityPeriodBase,
         IEntityPeriodText,
-        IEntityPeriodAcronym,
         IEntityPeriodCompose,
         IEntityPeriodEnumerable,
         IEntityPeriodDesc,

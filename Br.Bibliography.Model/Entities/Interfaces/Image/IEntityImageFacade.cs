@@ -4,7 +4,6 @@
         IEntityImage,
         IEntityImageBase,
         IEntityImageText,
-        IEntityImageAcronym,
         IEntityImageCompose,
         IEntityImageEnumerable,
         IEntityImageDesc,

@@ -4,7 +4,6 @@
         IEntityPublisher,
         IEntityPublisherBase,
         IEntityPublisherText,
-        IEntityPublisherAcronym,
         IEntityPublisherCompose,
         IEntityPublisherEnumerable,
         IEntityPublisherDesc,
