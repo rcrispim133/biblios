@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Interfaces.Effort;
 
 namespace Br.Bibliography.Model.Impl
 {
-    public class EntityEffort : Entity<EntityEffort>, IEntityEffortFacade
+    public class EntityEffort : IEntityEffortFacade
     {
         #region Keys
 

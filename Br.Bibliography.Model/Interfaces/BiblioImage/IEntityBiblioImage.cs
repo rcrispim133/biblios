@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Impl;
 
 namespace Br.Bibliography.Model.Interfaces.BiblioImage
 {
-    public interface IEntityBiblioImage : IEntity<EntityBiblioImage>
+    public interface IEntityBiblioImage : IEntity
     {
     }
 }

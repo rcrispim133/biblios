@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Impl;
 
 namespace Br.Bibliography.Model.Interfaces.Country
 {
-    public interface IEntityCountry : IEntity<EntityCountry>
+    public interface IEntityCountry : IEntity
     {
     }
 }

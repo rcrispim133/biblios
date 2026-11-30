@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Interfaces.Duration;
 
 namespace Br.Bibliography.Model.Impl
 {
-    public class EntityDuration : Entity<EntityDuration>, IEntityDurationFacade
+    public class EntityDuration : IEntityDurationFacade
     {
         #region Keys
 

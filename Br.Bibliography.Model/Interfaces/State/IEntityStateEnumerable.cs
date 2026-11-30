@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Impl;
 
 namespace Br.Bibliography.Model.Interfaces.State
 {
-    public interface IEntityStateEnumerable : IEntityEnumerable<EntityState>
+    public interface IEntityStateEnumerable : IEntityEnumerable
     {
     }
 }

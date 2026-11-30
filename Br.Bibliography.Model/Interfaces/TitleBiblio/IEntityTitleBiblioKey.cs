@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Impl;
 
 namespace Br.Bibliography.Model.Interfaces.TitleBiblio
 {
-    public interface IEntityTitleBiblioKey : IEntityKey<EntityTitleBiblio>
+    public interface IEntityTitleBiblioKey : IEntityKey
     {
     }
 }

@@ -1,12 +1,4 @@
 ﻿namespace Br.Bibliography.Model.Interfaces.Period
 {
-    public interface IEntityPeriodFacade :
-        IEntityPeriod,
-        IEntityPeriodBase,
-        IEntityPeriodText,
-        IEntityPeriodCompose,
-        IEntityPeriodEnumerable,
-        IEntityPeriodKey
-    {
-    }
+    public interface IEntityPeriodFacade { }
 }

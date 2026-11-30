@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Impl;
 
 namespace Br.Bibliography.Model.Interfaces.Credit
 {
-    public interface IEntityCredit : IEntity<EntityCredit>
+    public interface IEntityCredit : IEntity
     {
     }
 }

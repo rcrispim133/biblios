@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Impl;
 
 namespace Br.Bibliography.Model.Interfaces.Effort
 {
-    public interface IEntityEffortEnumerable : IEntityEnumerable<EntityEffort>
+    public interface IEntityEffortEnumerable : IEntityEnumerable
     {
     }
 }

@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Impl;
 
 namespace Br.Bibliography.Model.Interfaces.Disclaimer
 {
-    public interface IEntityDisclaimerBase : IEntityBase<EntityDisclaimer>
+    public interface IEntityDisclaimerBase : IEntityBase
     {
     }
 }

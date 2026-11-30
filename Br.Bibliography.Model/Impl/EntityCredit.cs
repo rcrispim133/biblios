@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Interfaces.Credit;
 
 namespace Br.Bibliography.Model.Impl
 {
-    public class EntityCredit : Entity<EntityCredit>, IEntityCreditFacade
+    public class EntityCredit : IEntityCreditFacade
     {
         #region Keys
 

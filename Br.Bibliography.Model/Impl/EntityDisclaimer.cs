@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Interfaces.Disclaimer;
 
 namespace Br.Bibliography.Model.Impl
 {
-    public class EntityDisclaimer : Entity<EntityDisclaimer>, IEntityDisclaimerFacade
+    public class EntityDisclaimer : IEntityDisclaimerFacade
     {
         #region Keys
 

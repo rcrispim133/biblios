@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Impl;
 
 namespace Br.Bibliography.Model.Interfaces.User
 {
-    public interface IEntityUser : IEntity<EntityUser>
+    public interface IEntityUser : IEntity
     {
     }
 }

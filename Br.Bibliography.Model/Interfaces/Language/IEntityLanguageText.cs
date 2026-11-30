@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Impl;
 
 namespace Br.Bibliography.Model.Interfaces.Language
 {
-    public interface IEntityLanguageText : IEntityText<EntityLanguage>
+    public interface IEntityLanguageText : IEntityText
     {
     }
 }

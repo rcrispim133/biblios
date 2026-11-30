@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Impl;
 
 namespace Br.Bibliography.Model.Interfaces.Line
 {
-    public interface IEntityLineKey : IEntityKey<EntityLine>
+    public interface IEntityLineKey : IEntityKey
     {
     }
 }

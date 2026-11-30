@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Interfaces.Year;
 
 namespace Br.Bibliography.Model.Impl
 {
-    public class EntityYear : Entity<EntityYear>, IEntityYearFacade
+    public class EntityYear : IEntityYearFacade
     {
         #region Keys
 

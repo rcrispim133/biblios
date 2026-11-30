@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Impl;
 
 namespace Br.Bibliography.Model.Interfaces.UserClaim
 {
-    public interface IEntityUserClaimKey : IEntityKey<EntityUserClaim>
+    public interface IEntityUserClaimKey : IEntityKey
     {
     }
 }

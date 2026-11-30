@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Impl;
 
 namespace Br.Bibliography.Model.Interfaces.Publisher
 {
-    public interface IEntityPublisherText : IEntityText<EntityPublisher>
+    public interface IEntityPublisherText : IEntityText
     {
     }
 }

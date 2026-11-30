@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Interfaces.BiblioLecture;
 
 namespace Br.Bibliography.Model.Impl
 {
-    public class EntityBiblioLecture : Entity<EntityBiblioLecture>, IEntityBiblioLectureFacade
+    public class EntityBiblioLecture : IEntityBiblioLectureFacade
     {
         #region Keys
 

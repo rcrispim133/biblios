@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Impl;
 
 namespace Br.Bibliography.Model.Interfaces.LectureTeacher
 {
-    public interface IEntityLectureTeacher : IEntity<EntityLectureTeacher>
+    public interface IEntityLectureTeacher : IEntity
     {
     }
 }

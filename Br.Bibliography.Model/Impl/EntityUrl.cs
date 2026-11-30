@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Interfaces.Url;
 
 namespace Br.Bibliography.Model.Impl
 {
-    public class EntityUrl : Entity<EntityUrl>, IEntityUrlFacade
+    public class EntityUrl : IEntityUrlFacade
     {
         #region Keys
 

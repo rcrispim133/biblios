@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Interfaces.Cycle;
 
 namespace Br.Bibliography.Model.Impl
 {
-    public class EntityCycle : Entity<EntityCycle>, IEntityCycleFacade
+    public class EntityCycle : IEntityCycleFacade
     {
         #region Keys
 

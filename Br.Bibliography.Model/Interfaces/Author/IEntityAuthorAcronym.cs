@@ -1,9 +1,8 @@
 ﻿using Br.Bibliography.Model.Base;
-using Br.Bibliography.Model.Impl;
 
 namespace Br.Bibliography.Model.Interfaces.Author
 {
-    public interface IEntityAuthorAcronym : IEntityAcronym<EntityAuthor>
+    public interface IEntityAuthorAcronym : IEntityAcronym
     {
     }
 }

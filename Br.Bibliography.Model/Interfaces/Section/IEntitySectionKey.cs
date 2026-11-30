@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Impl;
 
 namespace Br.Bibliography.Model.Interfaces.Section
 {
-    public interface IEntitySectionKey : IEntityKey<EntitySection>
+    public interface IEntitySectionKey : IEntityKey
     {
     }
 }

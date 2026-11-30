@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Interfaces.Line;
 
 namespace Br.Bibliography.Model.Impl
 {
-    public class EntityLine : Entity<EntityLine>, IEntityLineFacade
+    public class EntityLine : IEntityLineFacade
     {
         #region Keys
 

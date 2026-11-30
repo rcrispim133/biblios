@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Impl;
 
 namespace Br.Bibliography.Model.Interfaces.Pre
 {
-    public interface IEntityPreBase : IEntityBase<EntityPre>
+    public interface IEntityPreBase : IEntityBase
     {
     }
 }

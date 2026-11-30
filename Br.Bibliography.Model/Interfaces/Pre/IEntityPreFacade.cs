@@ -1,11 +1,4 @@
 ﻿namespace Br.Bibliography.Model.Interfaces.Pre
 {
-    public interface IEntityPreFacade :
-        IEntityPre,
-        IEntityPreBase,
-        IEntityPreCompose,
-        IEntityPreEnumerable,
-        IEntityPreKey
-    {
-    }
+    public interface IEntityPreFacade { }
 }

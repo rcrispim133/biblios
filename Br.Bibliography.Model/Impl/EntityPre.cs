@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Interfaces.Pre;
 
 namespace Br.Bibliography.Model.Impl
 {
-    public class EntityPre : Entity<EntityPre>, IEntityPreFacade
+    public class EntityPre : IEntityPreFacade
     {
         #region Keys
 

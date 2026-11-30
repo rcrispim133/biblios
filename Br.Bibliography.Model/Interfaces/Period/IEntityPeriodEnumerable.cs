@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Impl;
 
 namespace Br.Bibliography.Model.Interfaces.Period
 {
-    public interface IEntityPeriodEnumerable : IEntityEnumerable<EntityPeriod>
+    public interface IEntityPeriodEnumerable : IEntityEnumerable
     {
     }
 }

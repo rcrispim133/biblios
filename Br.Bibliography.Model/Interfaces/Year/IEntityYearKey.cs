@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Impl;
 
 namespace Br.Bibliography.Model.Interfaces.Year
 {
-    public interface IEntityYearKey : IEntityKey<EntityYear>
+    public interface IEntityYearKey : IEntityKey
     {
     }
 }

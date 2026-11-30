@@ -1,9 +1,8 @@
-﻿using Br.Bibliography.Model.Base;
-using Br.Bibliography.Model.Interfaces.Author;
+﻿using Br.Bibliography.Model.Interfaces.Author;
 
 namespace Br.Bibliography.Model.Impl
 {
-    public class EntityAuthor : Entity<EntityAuthor>, IEntityAuthorFacade
+    public class EntityAuthor : IEntityAuthorFacade
     {
         #region Keys
 

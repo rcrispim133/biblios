@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Interfaces.Image;
 
 namespace Br.Bibliography.Model.Impl
 {
-    public class EntityImage : Entity<EntityImage>, IEntityImageFacade
+    public class EntityImage : IEntityImageFacade
     {
         #region Keys
 

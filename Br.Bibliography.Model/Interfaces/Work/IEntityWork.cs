@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Impl;
 
 namespace Br.Bibliography.Model.Interfaces.Work
 {
-    public interface IEntityWork : IEntity<EntityWork>
+    public interface IEntityWork : IEntity
     {
     }
 }

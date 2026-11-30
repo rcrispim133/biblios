@@ -1,6 +1,6 @@
 ﻿namespace Br.Bibliography.Model.Base
 {
-    public interface IEntityDesc<TEntity> : IEntity<TEntity> where TEntity : class, IEntityDesc<TEntity>
+    public interface IEntityDesc : IEntityBase
     {
         string? Desc { get; set; }
     }

@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Interfaces.Country;
 
 namespace Br.Bibliography.Model.Impl
 {
-    public class EntityCountry : Entity<EntityCountry>, IEntityCountryFacade
+    public class EntityCountry : IEntityCountryFacade
     {
         #region Keys
 

@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Impl;
 
 namespace Br.Bibliography.Model.Interfaces.Duration
 {
-    public interface IEntityDurationKey : IEntityKey<EntityDuration>
+    public interface IEntityDurationKey : IEntityKey
     {
     }
 }

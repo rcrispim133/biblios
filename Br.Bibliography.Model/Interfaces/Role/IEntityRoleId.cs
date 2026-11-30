@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Impl;
 
 namespace Br.Bibliography.Model.Interfaces.Role
 {
-    public interface IEntityRoleId : IEntityId<EntityRole>
+    public interface IEntityRoleId : IEntityId
     {
     }
 }

@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Interfaces.State;
 
 namespace Br.Bibliography.Model.Impl
 {
-    public class EntityState : Entity<EntityState>, IEntityStateFacade
+    public class EntityState : IEntityStateFacade
     {
         #region Keys
 

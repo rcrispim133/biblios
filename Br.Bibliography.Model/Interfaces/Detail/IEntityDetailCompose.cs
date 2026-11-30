@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Impl;
 
 namespace Br.Bibliography.Model.Interfaces.Detail
 {
-    public interface IEntityDetailCompose : IEntityCompose<EntityDetail>
+    public interface IEntityDetailCompose : IEntityCompose
     {
     }
 }

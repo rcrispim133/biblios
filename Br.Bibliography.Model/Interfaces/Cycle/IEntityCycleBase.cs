@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Impl;
 
 namespace Br.Bibliography.Model.Interfaces.Cycle
 {
-    public interface IEntityCycleBase : IEntityBase<EntityCycle>
+    public interface IEntityCycleBase : IEntityBase
     {
     }
 }

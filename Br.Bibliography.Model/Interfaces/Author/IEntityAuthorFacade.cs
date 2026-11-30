@@ -1,13 +1,11 @@
-﻿namespace Br.Bibliography.Model.Interfaces.Author
+﻿using Br.Bibliography.Model.Interfaces.BiblioAuthor;
+
+namespace Br.Bibliography.Model.Interfaces.Author
 {
     public interface IEntityAuthorFacade :
-        IEntityAuthor,
-        IEntityAuthorBase,
-        IEntityAuthorText,
+        IEntityAuthorKey,
         IEntityAuthorAcronym,
-        IEntityAuthorCompose,
-        IEntityAuthorEnumerable,
-        IEntityAuthorKey
-    {
-    }
+        IEntityAuthorText,
+        IEntityBiblioAuthorEnumerable
+    { }
 }

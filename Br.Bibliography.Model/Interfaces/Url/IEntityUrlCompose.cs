@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Impl;
 
 namespace Br.Bibliography.Model.Interfaces.Url
 {
-    public interface IEntityUrlCompose : IEntityCompose<EntityUrl>
+    public interface IEntityUrlCompose : IEntityCompose
     {
     }
 }

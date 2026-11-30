@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Interfaces.Publisher;
 
 namespace Br.Bibliography.Model.Impl
 {
-    public class EntityPublisher : Entity<EntityPublisher>, IEntityPublisherFacade
+    public class EntityPublisher : IEntityPublisherFacade
     {
         #region Keys
 

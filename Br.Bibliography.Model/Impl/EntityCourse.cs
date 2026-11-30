@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Interfaces.Course;
 
 namespace Br.Bibliography.Model.Impl
 {
-    public class EntityCourse : Entity<EntityCourse>, IEntityCourseFacade
+    public class EntityCourse : IEntityCourseFacade
     {
         #region Keys
 
