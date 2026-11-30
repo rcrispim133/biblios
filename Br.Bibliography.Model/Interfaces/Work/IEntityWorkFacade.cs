@@ -6,8 +6,7 @@
         IEntityWorkText,
         IEntityWorkCompose,
         IEntityWorkEnumerable,
-        IEntityWorkKey,
-        IEntityWorkId
+        IEntityWorkKey
     {
     }
 }

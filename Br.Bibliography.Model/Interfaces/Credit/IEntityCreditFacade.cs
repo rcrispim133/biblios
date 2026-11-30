@@ -6,8 +6,7 @@
         IEntityCreditText,
         IEntityCreditCompose,
         IEntityCreditEnumerable,
-        IEntityCreditKey,
-        IEntityCreditId
+        IEntityCreditKey
     {
     }
 }

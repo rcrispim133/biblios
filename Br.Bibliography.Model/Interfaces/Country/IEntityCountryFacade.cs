@@ -6,8 +6,7 @@
         IEntityCountryText,
         IEntityCountryCompose,
         IEntityCountryEnumerable,
-        IEntityCountryKey,
-        IEntityCountryId
+        IEntityCountryKey
     {
     }
 }

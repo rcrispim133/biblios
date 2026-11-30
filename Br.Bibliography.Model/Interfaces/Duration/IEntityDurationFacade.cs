@@ -6,8 +6,7 @@
         IEntityDurationText,
         IEntityDurationCompose,
         IEntityDurationEnumerable,
-        IEntityDurationKey,
-        IEntityDurationId
+        IEntityDurationKey
     {
     }
 }

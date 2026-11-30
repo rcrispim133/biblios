@@ -5,8 +5,7 @@
         IEntityBiblioImageBase,
         IEntityBiblioImageCompose,
         IEntityBiblioImageEnumerable,
-        IEntityBiblioImageKey,
-        IEntityBiblioImageId
+        IEntityBiblioImageKey
     {
     }
 }

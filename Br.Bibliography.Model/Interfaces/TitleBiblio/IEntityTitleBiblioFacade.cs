@@ -5,8 +5,7 @@
         IEntityTitleBiblioBase,
         IEntityTitleBiblioCompose,
         IEntityTitleBiblioEnumerable,
-        IEntityTitleBiblioKey,
-        IEntityTitleBiblioId
+        IEntityTitleBiblioKey
     {
     }
 }

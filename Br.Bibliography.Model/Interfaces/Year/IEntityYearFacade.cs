@@ -5,8 +5,7 @@
         IEntityYearBase,
         IEntityYearCompose,
         IEntityYearEnumerable,
-        IEntityYearKey,
-        IEntityYearId
+        IEntityYearKey
     {
     }
 }

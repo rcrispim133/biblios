@@ -6,8 +6,7 @@
         IEntityImageText,
         IEntityImageCompose,
         IEntityImageEnumerable,
-        IEntityImageKey,
-        IEntityImageId
+        IEntityImageKey
     {
     }
 }

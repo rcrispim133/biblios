@@ -6,8 +6,7 @@
         IEntityPublisherText,
         IEntityPublisherCompose,
         IEntityPublisherEnumerable,
-        IEntityPublisherKey,
-        IEntityPublisherId
+        IEntityPublisherKey
     {
     }
 }

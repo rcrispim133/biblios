@@ -6,8 +6,7 @@
         IEntityDetailText,
         IEntityDetailCompose,
         IEntityDetailEnumerable,
-        IEntityDetailKey,
-        IEntityDetailId
+        IEntityDetailKey
     {
     }
 }

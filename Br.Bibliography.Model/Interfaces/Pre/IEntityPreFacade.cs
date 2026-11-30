@@ -5,8 +5,7 @@
         IEntityPreBase,
         IEntityPreCompose,
         IEntityPreEnumerable,
-        IEntityPreKey,
-        IEntityPreId
+        IEntityPreKey
     {
     }
 }

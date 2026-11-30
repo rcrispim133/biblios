@@ -6,8 +6,7 @@
         IEntityCityText,
         IEntityCityCompose,
         IEntityCityEnumerable,
-        IEntityCityKey,
-        IEntityCityId
+        IEntityCityKey
     {
     }
 }

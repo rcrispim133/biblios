@@ -7,8 +7,7 @@
         IEntityUnitAcronym,
         IEntityUnitCompose,
         IEntityUnitEnumerable,
-        IEntityUnitKey,
-        IEntityUnitId
+        IEntityUnitKey
     {
     }
 }

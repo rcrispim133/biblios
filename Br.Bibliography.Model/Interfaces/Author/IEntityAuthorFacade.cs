@@ -7,8 +7,7 @@
         IEntityAuthorAcronym,
         IEntityAuthorCompose,
         IEntityAuthorEnumerable,
-        IEntityAuthorKey,
-        IEntityAuthorId
+        IEntityAuthorKey
     {
     }
 }

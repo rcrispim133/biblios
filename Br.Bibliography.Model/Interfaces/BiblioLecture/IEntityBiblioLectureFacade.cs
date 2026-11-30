@@ -5,8 +5,7 @@
         IEntityBiblioLectureBase,
         IEntityBiblioLectureCompose,
         IEntityBiblioLectureEnumerable,
-        IEntityBiblioLectureKey,
-        IEntityBiblioLectureId
+        IEntityBiblioLectureKey
     {
     }
 }

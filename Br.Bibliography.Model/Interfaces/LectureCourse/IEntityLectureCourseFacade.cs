@@ -5,8 +5,7 @@
         IEntityLectureCourseBase,
         IEntityLectureCourseCompose,
         IEntityLectureCourseEnumerable,
-        IEntityLectureCourseKey,
-        IEntityLectureCourseId
+        IEntityLectureCourseKey
     {
     }
 }

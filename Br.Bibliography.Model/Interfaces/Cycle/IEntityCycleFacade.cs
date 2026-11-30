@@ -6,8 +6,7 @@
         IEntityCycleText,
         IEntityCycleCompose,
         IEntityCycleEnumerable,
-        IEntityCycleKey,
-        IEntityCycleId
+        IEntityCycleKey
     {
     }
 }

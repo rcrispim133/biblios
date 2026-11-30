@@ -6,8 +6,7 @@
         IEntityLineText,
         IEntityLineCompose,
         IEntityLineEnumerable,
-        IEntityLineKey,
-        IEntityLineId
+        IEntityLineKey
     {
     }
 }

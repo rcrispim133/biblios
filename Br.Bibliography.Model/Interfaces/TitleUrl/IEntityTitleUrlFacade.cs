@@ -5,8 +5,7 @@
         IEntityTitleUrlBase,
         IEntityTitleUrlCompose,
         IEntityTitleUrlEnumerable,
-        IEntityTitleUrlKey,
-        IEntityTitleUrlId
+        IEntityTitleUrlKey
     {
     }
 }

@@ -6,8 +6,7 @@
         IEntityLanguageText,
         IEntityLanguageCompose,
         IEntityLanguageEnumerable,
-        IEntityLanguageKey,
-        IEntityLanguageId
+        IEntityLanguageKey
     {
     }
 }

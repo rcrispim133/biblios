@@ -6,8 +6,7 @@
         IEntityTypeText,
         IEntityTypeCompose,
         IEntityTypeEnumerable,
-        IEntityTypeKey,
-        IEntityTypeId
+        IEntityTypeKey
     {
     }
 }
