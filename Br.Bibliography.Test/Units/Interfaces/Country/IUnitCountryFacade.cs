@@ -1,10 +1,10 @@
-﻿namespace Br.Bibliography.Test.Units.Interfaces.Country
+﻿using Br.Bibliography.Test.Units.Interfaces.State;
+
+namespace Br.Bibliography.Test.Units.Interfaces.Country
 {
     public interface IUnitCountryFacade :
-        IUnitCountry,
-        IUnitCountryBase,
-        IUnitCountryEnumerable,
-        IUnitCountryText
-    {
-    }
+        IUnitCountryKey,
+        IUnitCountryText,
+        IUnitStateEnumerable
+    { }
 }

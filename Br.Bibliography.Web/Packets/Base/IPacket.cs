@@ -1,20 +1,4 @@
-﻿using Br.Bibliography.Data.Exceptions.Base;
-using Br.Bibliography.Model.Base;
-
-namespace Br.Bibliography.Web.Packets.Base
+﻿namespace Br.Bibliography.Web.Packets.Base
 {
-    public interface IPacket<TEntity> where TEntity : class 
-    {
-        #region PROPERTIES
-
-        int HttpStatusCode { get; init; }
-
-        TEntity? Entity { get; init; }
-
-        string? Message { get; init; }
-
-        IException<TEntity>? Exception { get; init; }
-
-        #endregion
-    }
+    public interface IPacket { }
 }
