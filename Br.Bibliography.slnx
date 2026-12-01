@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="Br.Bibliography.Console/Br.Bibliography.Console.csproj" Id="539fe8d1-391d-416b-9df1-a6f6a9b64be5" />
   <Project Path="Br.Bibliography.Data/Br.Bibliography.Data.csproj" Id="7efaf7ec-d125-44be-895e-ce9d2e52073b" />
   <Project Path="Br.Bibliography.Handle/Br.Bibliography.Handle.csproj" Id="d36c8a6a-2c55-4886-9963-6e2e0c85db51" />
   <Project Path="Br.Bibliography.Model/Br.Bibliography.Model.csproj" />

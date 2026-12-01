@@ -1,6 +1,0 @@
-﻿using Br.Bibliography.Web.Controllers.Base;
-
-namespace Br.Bibliography.Web.Controllers.Interfaces.Country
-{
-    public interface IControllerCountryText : IControllerText { }
-}
