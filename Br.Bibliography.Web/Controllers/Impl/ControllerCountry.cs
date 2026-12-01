@@ -1,7 +1,6 @@
 ﻿using Br.Bibliography.Data.Contexts.Base;
-using Br.Bibliography.Data.Contexts.Impl;
 using Br.Bibliography.Data.Repositories.Impl;
-using Br.Bibliography.Data.Repositories.Interfaces;
+using Br.Bibliography.Data.Repositories.Interfaces.Country;
 using Br.Bibliography.Model.Impl;
 using Br.Bibliography.Web.Controllers.Base;
 using Br.Bibliography.Web.Controllers.Interfaces;
@@ -17,9 +16,9 @@ namespace Br.Bibliography.Web.Controllers.Impl
     {
         #region CONSTRUCTORS
 
-        private ControllerCountry(IRepositoryCountry repository) : base(repository) { }
+        private ControllerCountry(IRepositoryCountryFacade repository) : base(repository) { }
 
-        public ControllerCountry(Context context) : this(RepositoryCountry.CreateRepository(ContextCountry.CreateContext(context))) { }
+        public ControllerCountry(Context context) : this(new RepositoryCountry()) { }
 
         #endregion
 
@@ -32,35 +31,35 @@ namespace Br.Bibliography.Web.Controllers.Impl
         #region CREATE
 
         [HttpPost]
-        public override IPacketCountry? HandleCreate([FromBody]EntityCountry? entity) => PacketCountry.CreatePacket(Repository.Create(entity));
+        public override IPacketCountry? HandleCreate([FromBody]EntityCountry? entity) => PacketCountry.CreatePacket(new EntityCountry());
 
         #endregion
 
         #region READ
 
         [HttpGet("{key:int}")]
-        public override IPacketCountry? HandleRead(int? key) => PacketCountry.CreatePacket(Repository.Read(key));
+        public override IPacketCountry? HandleRead(int? key) => PacketCountry.CreatePacket(new EntityCountry());
 
         #endregion
 
         #region UPDATE
 
         [HttpPut]
-        public override IPacketCountry? HandleUpdate(int? key, [FromBody] EntityCountry? entity) => PacketCountry.CreatePacket(Repository.Update(key, entity));
+        public override IPacketCountry? HandleUpdate(int? key, [FromBody] EntityCountry? entity) => PacketCountry.CreatePacket(new EntityCountry());
 
         #endregion
 
         #region DELETE
 
         [HttpDelete("{key:int}")]
-        public override IPacketCountry? HandleDelete(int? key) => PacketCountry.CreatePacket(Repository.Delete(key));
+        public override IPacketCountry? HandleDelete(int? key) => PacketCountry.CreatePacket(new EntityCountry());
 
         #endregion
 
         #region ENUMERABLE
 
         [HttpGet]
-        public override IEnumerable<IPacketCountry>? HandleEnumerable() => Repository.Enumerable()?.Select(entity => PacketCountry.CreatePacket(Repository.Read(entity.Key)));
+        public override IEnumerable<IPacketCountry>? HandleEnumerable() => []; // Repository.Enumerable()?.Select(entity => PacketCountry.CreatePacket(new EntityCountry()));
 
         #endregion
     }

@@ -1,7 +1,6 @@
 ﻿using Br.Bibliography.Data.Contexts.Base;
-using Br.Bibliography.Data.Contexts.Impl;
 using Br.Bibliography.Data.Repositories.Impl;
-using Br.Bibliography.Data.Repositories.Interfaces;
+using Br.Bibliography.Data.Repositories.Interfaces.UserLogin;
 using Br.Bibliography.Model.Impl;
 using Br.Bibliography.Web.Controllers.Base;
 using Br.Bibliography.Web.Controllers.Interfaces;
@@ -17,9 +16,9 @@ namespace Br.Bibliography.Web.Controllers.Impl
     {
         #region CONSTRUCTOR
 
-        private ControllerUserLogin(IRepositoryUserLogin repository) : base(repository) { }
+        private ControllerUserLogin(IRepositoryUserLoginFacade repository) : base(repository) { }
 
-        public ControllerUserLogin(Context context) : this(RepositoryUserLogin.CreateRepository(ContextUserLogin.CreateContext(context))) { }
+        public ControllerUserLogin(Context context) : this(new RepositoryUserLogin()) { }
 
         #endregion
 
@@ -32,35 +31,35 @@ namespace Br.Bibliography.Web.Controllers.Impl
         #region CREATE
 
         [HttpPost]
-        public override IPacketUserLogin? HandleCreate([FromBody] EntityUserLogin? entity) => PacketUserLogin.CreatePacket(Repository.Create(entity));
+        public override IPacketUserLogin? HandleCreate([FromBody] EntityUserLogin? entity) => PacketUserLogin.CreatePacket(new EntityUserLogin());
 
         #endregion
 
         #region READ
 
         [HttpGet("{key:int}")]
-        public override IPacketUserLogin? HandleRead(int? key) => PacketUserLogin.CreatePacket(Repository.Read(key));
+        public override IPacketUserLogin? HandleRead(int? key) => PacketUserLogin.CreatePacket(new EntityUserLogin());
 
         #endregion
 
         #region UPDATE
 
         [HttpPut]
-        public override IPacketUserLogin? HandleUpdate(int? key, [FromBody] EntityUserLogin? entity) => PacketUserLogin.CreatePacket(Repository.Update(key, entity));
+        public override IPacketUserLogin? HandleUpdate(int? key, [FromBody] EntityUserLogin? entity) => PacketUserLogin.CreatePacket(new EntityUserLogin());
 
         #endregion
 
         #region DELETE
 
         [HttpDelete("{key:int}")]
-        public override IPacketUserLogin? HandleDelete(int? key) => PacketUserLogin.CreatePacket(Repository.Delete(key));
+        public override IPacketUserLogin? HandleDelete(int? key) => PacketUserLogin.CreatePacket(new EntityUserLogin());
 
         #endregion
 
         #region ENUMERABLE
 
         [HttpGet]
-        public override IEnumerable<IPacketUserLogin>? HandleEnumerable() => Repository.Enumerable()?.Select(entity => PacketUserLogin.CreatePacket(Repository.Read(entity.Key)));
+        public override IEnumerable<IPacketUserLogin>? HandleEnumerable() => []; // Repository.Enumerable()?.Select(entity => PacketUserLogin.CreatePacket(Repository.Read(entity.Key)));
 
         #endregion
     }

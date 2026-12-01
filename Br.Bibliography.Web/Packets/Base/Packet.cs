@@ -1,5 +1,4 @@
 ﻿using Br.Bibliography.Data.Exceptions.Base;
-using Br.Bibliography.Model.Base;
 using Br.Bibliography.Util.Extensions.Impl;
 using System.Net;
 

@@ -11,7 +11,7 @@ namespace Br.Bibliography.Web.Controllers.Base
     {
         #region PROPERTIES
 
-        IRepository<TEntity> Repository { get; init; }
+        IRepository Repository { get; init; }
 
         #endregion
 

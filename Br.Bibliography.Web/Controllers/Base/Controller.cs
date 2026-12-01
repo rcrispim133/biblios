@@ -1,5 +1,4 @@
 ﻿using Br.Bibliography.Data.Repositories.Base;
-using Br.Bibliography.Model.Base;
 using Br.Bibliography.Web.Packets.Base;
 using Microsoft.AspNetCore.Mvc;
 
@@ -13,16 +12,13 @@ namespace Br.Bibliography.Web.Controllers.Base
     {
         #region CONSTRUCTOR
 
-        protected Controller(IRepository<TEntity> repository)
-        {
-            Repository = repository;
-        }
+        protected Controller(IRepository repository) => Repository = repository;
 
         #endregion
 
         #region PROPERTIES
 
-        public virtual IRepository<TEntity> Repository { get; init; }
+        public virtual IRepository Repository { get; init; }
 
         #endregion
 

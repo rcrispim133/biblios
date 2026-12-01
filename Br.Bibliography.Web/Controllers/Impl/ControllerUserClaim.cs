@@ -1,14 +1,12 @@
 ﻿using Br.Bibliography.Data.Contexts.Base;
-using Br.Bibliography.Data.Contexts.Impl;
 using Br.Bibliography.Data.Repositories.Impl;
-using Br.Bibliography.Data.Repositories.Interfaces;
+using Br.Bibliography.Data.Repositories.Interfaces.UserClaim;
 using Br.Bibliography.Model.Impl;
 using Br.Bibliography.Web.Controllers.Base;
 using Br.Bibliography.Web.Controllers.Interfaces;
 using Br.Bibliography.Web.Packets.Impl;
 using Br.Bibliography.Web.Packets.Interfaces;
 using Microsoft.AspNetCore.Mvc;
-using System.Net;
 
 namespace Br.Bibliography.Web.Controllers.Impl
 {
@@ -18,9 +16,9 @@ namespace Br.Bibliography.Web.Controllers.Impl
     {
         #region CONSTRUCTOR
 
-        private ControllerUserClaim(IRepositoryUserClaim repository) : base(repository) { }
+        private ControllerUserClaim(IRepositoryUserClaimFacade repository) : base(repository) { }
 
-        public ControllerUserClaim(Context context) : this(RepositoryUserClaim.CreateRepository(ContextUserClaim.CreateContext(context))) { }
+        public ControllerUserClaim(Context context) : this(new RepositoryUserClaim()) { }
 
         #endregion
 
@@ -33,35 +31,35 @@ namespace Br.Bibliography.Web.Controllers.Impl
         #region CREATE
 
         [HttpPost]
-        public override IPacketUserClaim? HandleCreate([FromBody] EntityUserClaim? entity) => PacketUserClaim.CreatePacket(Repository.Create(entity));
+        public override IPacketUserClaim? HandleCreate([FromBody] EntityUserClaim? entity) => PacketUserClaim.CreatePacket(new EntityUserClaim());
 
         #endregion
 
         #region READ
 
         [HttpGet("{key:int}")]
-        public override IPacketUserClaim? HandleRead(int? key) => PacketUserClaim.CreatePacket(Repository.Read(key));
+        public override IPacketUserClaim? HandleRead(int? key) => PacketUserClaim.CreatePacket(new EntityUserClaim());
 
         #endregion
 
         #region UPDATE
 
         [HttpPut]
-        public override IPacketUserClaim? HandleUpdate(int? key, [FromBody] EntityUserClaim? entity) => PacketUserClaim.CreatePacket(Repository.Update(key, entity));
+        public override IPacketUserClaim? HandleUpdate(int? key, [FromBody] EntityUserClaim? entity) => PacketUserClaim.CreatePacket(new EntityUserClaim());
 
         #endregion
 
         #region DELETE
 
         [HttpDelete("{key:int}")]
-        public override IPacketUserClaim? HandleDelete(int? key) => PacketUserClaim.CreatePacket(Repository.Delete(key));
+        public override IPacketUserClaim? HandleDelete(int? key) => PacketUserClaim.CreatePacket(new EntityUserClaim());
 
         #endregion
 
         #region ENUMERABLE
 
         [HttpGet]
-        public override IEnumerable<IPacketUserClaim>? HandleEnumerable() => Repository.Enumerable()?.Select(entity => PacketUserClaim.CreatePacket(Repository.Read(entity.Key)));
+        public override IEnumerable<IPacketUserClaim>? HandleEnumerable() => []; // Repository.Enumerable()?.Select(entity => PacketUserClaim.CreatePacket(Repository.Read(entity.Key)));
 
         #endregion
     }
