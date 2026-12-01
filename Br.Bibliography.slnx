@@ -2,6 +2,7 @@
   <Project Path="Br.Bibliography.Console/Br.Bibliography.Console.csproj" Id="539fe8d1-391d-416b-9df1-a6f6a9b64be5" />
   <Project Path="Br.Bibliography.Data/Br.Bibliography.Data.csproj" Id="7efaf7ec-d125-44be-895e-ce9d2e52073b" />
   <Project Path="Br.Bibliography.Handle/Br.Bibliography.Handle.csproj" Id="d36c8a6a-2c55-4886-9963-6e2e0c85db51" />
+  <Project Path="Br.Bibliography.Meta/Br.Bibliography.Meta.csproj" Id="4a31ac15-7bed-41ba-90eb-ba719ed354dd" />
   <Project Path="Br.Bibliography.Model/Br.Bibliography.Model.csproj" />
   <Project Path="Br.Bibliography.Test/Br.Bibliography.Test.csproj" Id="ae9be641-bfa2-4cff-aea4-ac0db13861f1" />
   <Project Path="Br.Bibliography.Util/Br.Bibliography.Util.csproj" Id="fd8f151d-30ae-4f52-b6f3-15ae2e856f95" />
