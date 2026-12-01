@@ -5,5 +5,8 @@ namespace Br.Bibliography.Model.Interfaces.Publisher
 {
     public interface IEntityPublisherCompose : IEntityCompose
     {
+        int? KeyPublisher { get; set; }
+
+        EntityPublisher? EntityPublisher { get; set; }
     }
 }

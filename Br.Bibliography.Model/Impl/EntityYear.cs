@@ -1,5 +1,4 @@
-﻿using Br.Bibliography.Model.Base;
-using Br.Bibliography.Model.Interfaces.Year;
+﻿using Br.Bibliography.Model.Interfaces.Year;
 
 namespace Br.Bibliography.Model.Impl
 {

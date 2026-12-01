@@ -1,4 +1,12 @@
-﻿namespace Br.Bibliography.Model.Interfaces.City
+﻿using Br.Bibliography.Model.Interfaces.Publisher;
+using Br.Bibliography.Model.Interfaces.State;
+
+namespace Br.Bibliography.Model.Interfaces.City
 {
-    public interface IEntityCityFacade { }
+    public interface IEntityCityFacade :
+        IEntityCityKey,
+        IEntityCityText,
+        IEntityStateCompose,
+        IEntityPublisherEnumerable
+    { }
 }

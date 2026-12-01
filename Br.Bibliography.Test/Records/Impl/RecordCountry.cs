@@ -25,7 +25,7 @@ namespace Br.Bibliography.Test.Records.Impl
             {
                 Key = Constant.Default.Key,
                 Text = Constant.String.EMPTY,
-                EnumerableStates = []
+                EnumerableState = []
             };
 
         public EntityCountry? EntityBaseNull => null;
@@ -35,7 +35,7 @@ namespace Br.Bibliography.Test.Records.Impl
             {
                 Key = Constant.Math.Zero,
                 Text = Constant.String.EMPTY,
-                EnumerableStates = []
+                EnumerableState = []
             };
 
         public EntityCountry? EntityBaseMinKey =>
@@ -43,7 +43,7 @@ namespace Br.Bibliography.Test.Records.Impl
             {
                 Key = Constant.Math.Minimum,
                 Text = Constant.String.EMPTY,
-                EnumerableStates = []
+                EnumerableState = []
             };
 
         public EntityCountry? EntityBaseMaxKey =>
@@ -51,7 +51,7 @@ namespace Br.Bibliography.Test.Records.Impl
             {
                 Key = Constant.Math.Maximum,
                 Text = Constant.String.EMPTY,
-                EnumerableStates = []
+                EnumerableState = []
             };
 
         public EntityCountry? EntityBaseRandomKey =>
@@ -59,7 +59,7 @@ namespace Br.Bibliography.Test.Records.Impl
             {
                 Key = Constant.Math.Random,
                 Text = Constant.String.EMPTY,
-                EnumerableStates = []
+                EnumerableState = []
             };
 
         #endregion
@@ -71,7 +71,7 @@ namespace Br.Bibliography.Test.Records.Impl
             {
                 Key = Constant.Default.Key,
                 Text = Constant.String.NULL,
-                EnumerableStates = []
+                EnumerableState = []
             };
 
         public EntityCountry? EntityTextEmpty =>
@@ -79,7 +79,7 @@ namespace Br.Bibliography.Test.Records.Impl
             {
                 Key = Constant.Default.Key,
                 Text = Constant.String.EMPTY,
-                EnumerableStates = []
+                EnumerableState = []
             };
 
         public EntityCountry? EntityTextWhitespace =>
@@ -87,7 +87,7 @@ namespace Br.Bibliography.Test.Records.Impl
             {
                 Key = Constant.Default.Key,
                 Text = Constant.String.WHITESPACE,
-                EnumerableStates = []
+                EnumerableState = []
             };
 
         public EntityCountry? EntityTextRandom =>
@@ -95,7 +95,7 @@ namespace Br.Bibliography.Test.Records.Impl
             {
                 Key = Constant.Default.Key,
                 Text = Constant.String.RANDOM,
-                EnumerableStates = []
+                EnumerableState = []
             };
 
         public EntityCountry? EnumerableDefault =>
@@ -103,7 +103,7 @@ namespace Br.Bibliography.Test.Records.Impl
             {
                 Key = Constant.Default.Key,
                 Text = Constant.String.EMPTY,
-                EnumerableStates = default!
+                EnumerableState = default!
             };
 
         public EntityCountry? EnumerableEmpty =>
@@ -111,7 +111,7 @@ namespace Br.Bibliography.Test.Records.Impl
             {
                 Key = Constant.Default.Key,
                 Text = Constant.String.EMPTY,
-                EnumerableStates = []
+                EnumerableState = []
             };
 
         public EntityCountry? EnumerableNull =>
@@ -119,7 +119,7 @@ namespace Br.Bibliography.Test.Records.Impl
             {
                 Key = Constant.Default.Key,
                 Text = Constant.String.EMPTY,
-                EnumerableStates = []
+                EnumerableState = []
             };
 
         public EntityCountry? EntityTextBlank =>
@@ -127,7 +127,7 @@ namespace Br.Bibliography.Test.Records.Impl
             {
                 Key = Constant.Default.Key,
                 Text = Constant.String.BLANK,
-                EnumerableStates = []
+                EnumerableState = []
             };
 
         public EntityCountry? EntityTextDefault =>
@@ -135,7 +135,7 @@ namespace Br.Bibliography.Test.Records.Impl
             {
                 Key = Constant.Default.Key,
                 Text = Constant.String.DEFAULT,
-                EnumerableStates = []
+                EnumerableState = []
             };
 
         public EntityCountry? EntityTextOverflow =>
@@ -143,7 +143,7 @@ namespace Br.Bibliography.Test.Records.Impl
             {
                 Key = Constant.Default.Key,
                 Text = new string(Constant.Char.EMPTY, Constant.Max.Text + 1),
-                EnumerableStates = []
+                EnumerableState = []
             };
 
         #endregion

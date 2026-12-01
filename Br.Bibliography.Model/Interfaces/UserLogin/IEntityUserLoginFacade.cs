@@ -1,4 +1,10 @@
-﻿namespace Br.Bibliography.Model.Interfaces.UserLogin
+﻿using Br.Bibliography.Model.Interfaces.User;
+
+namespace Br.Bibliography.Model.Interfaces.UserLogin
 {
-    public interface IEntityUserLoginFacade { }
+    public interface IEntityUserLoginFacade :
+        IEntityUserLoginKey,
+        IEntityUserCompose,
+        IEntityUserLogin
+    { }
 }

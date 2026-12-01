@@ -5,5 +5,8 @@ namespace Br.Bibliography.Model.Interfaces.Unit
 {
     public interface IEntityUnitCompose : IEntityCompose
     {
+        int? KeyUnit { get; set; }
+
+        EntityUnit? EntityUnit { get; set; }
     }
 }

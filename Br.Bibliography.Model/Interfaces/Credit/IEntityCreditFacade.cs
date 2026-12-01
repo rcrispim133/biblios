@@ -1,4 +1,10 @@
-﻿namespace Br.Bibliography.Model.Interfaces.Credit
+﻿using Br.Bibliography.Model.Interfaces.Lecture;
+
+namespace Br.Bibliography.Model.Interfaces.Credit
 {
-    public interface IEntityCreditFacade { }
+    public interface IEntityCreditFacade :
+        IEntityCreditKey,
+        IEntityCreditText,
+        IEntityLectureEnumerable
+    { }
 }

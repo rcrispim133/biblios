@@ -1,5 +1,4 @@
-﻿using Br.Bibliography.Model.Base;
-using Br.Bibliography.Model.Interfaces.City;
+﻿using Br.Bibliography.Model.Interfaces.City;
 
 namespace Br.Bibliography.Model.Impl
 {

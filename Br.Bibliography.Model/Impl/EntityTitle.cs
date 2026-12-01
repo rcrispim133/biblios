@@ -1,5 +1,4 @@
-﻿using Br.Bibliography.Model.Base;
-using Br.Bibliography.Model.Interfaces.Title;
+﻿using Br.Bibliography.Model.Interfaces.Title;
 
 namespace Br.Bibliography.Model.Impl
 {
@@ -31,15 +30,15 @@ namespace Br.Bibliography.Model.Impl
 
         #region Compositions
 
-        public EntityEdition? EntityEdition { get; }
+        public EntityEdition? EntityEdition { get; set; }
 
-        public EntityPublisher? EntityPublisher { get; }
+        public EntityPublisher? EntityPublisher { get; set; }
 
-        public EntityLanguage? EntityLanguage { get; }
+        public EntityLanguage? EntityLanguage { get; set; }
 
-        public EntityYear? EntityYear { get; }
+        public EntityYear? EntityYear { get; set; }
 
-        public EntityDisclaimer? EntityDisclaimer { get; }
+        public EntityDisclaimer? EntityDisclaimer { get; set; }
 
         #endregion
 

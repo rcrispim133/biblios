@@ -5,5 +5,8 @@ namespace Br.Bibliography.Model.Interfaces.Biblio
 {
     public interface IEntityBiblioCompose : IEntityCompose
     {
+        int? KeyBiblio { get; set; }
+
+        EntityBiblio? EntityBiblio { get; set; }
     }
 }

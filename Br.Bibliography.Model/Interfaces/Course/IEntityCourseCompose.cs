@@ -5,5 +5,8 @@ namespace Br.Bibliography.Model.Interfaces.Course
 {
     public interface IEntityCourseCompose : IEntityCompose
     {
+        int? KeyCourse { get; set; }
+
+        EntityCourse? EntityCourse { get; set; }
     }
 }

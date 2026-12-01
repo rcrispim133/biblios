@@ -5,5 +5,6 @@ namespace Br.Bibliography.Model.Interfaces.UserClaim
 {
     public interface IEntityUserClaimEnumerable : IEntityEnumerable
     {
+        IEnumerable<EntityUserClaim>? EnumerableUserClaim { get; init; }
     }
 }

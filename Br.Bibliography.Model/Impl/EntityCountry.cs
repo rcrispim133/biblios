@@ -1,5 +1,4 @@
-﻿using Br.Bibliography.Model.Base;
-using Br.Bibliography.Model.Interfaces.Country;
+﻿using Br.Bibliography.Model.Interfaces.Country;
 
 namespace Br.Bibliography.Model.Impl
 {
@@ -21,7 +20,7 @@ namespace Br.Bibliography.Model.Impl
 
         #region Associations
 
-        public IEnumerable<EntityState>? EnumerableStates { get; init; }
+        public IEnumerable<EntityState>? EnumerableState { get; init; }
             = new HashSet<EntityState>();
 
         #endregion

@@ -5,5 +5,8 @@ namespace Br.Bibliography.Model.Interfaces.Country
 {
     public interface IEntityCountryCompose : IEntityCompose
     {
+        int? KeyCountry { get; set; }
+
+        EntityCountry? EntityCountry { get; set; }
     }
 }

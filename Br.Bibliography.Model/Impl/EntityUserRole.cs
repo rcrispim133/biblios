@@ -9,6 +9,8 @@ namespace Br.Bibliography.Model.Impl
 
         public int? Key { get; set; }
 
+        public int? KeyRole { get; set; } // TODO: BUILDER EF FK
+
         #endregion
 
         #region Impl

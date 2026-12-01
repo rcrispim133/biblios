@@ -5,5 +5,6 @@ namespace Br.Bibliography.Model.Interfaces.Line
 {
     public interface IEntityLineEnumerable : IEntityEnumerable
     {
+        IEnumerable<EntityLine>? EnumerableLine { get; init; }
     }
 }

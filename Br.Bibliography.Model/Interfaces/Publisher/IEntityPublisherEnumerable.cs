@@ -5,5 +5,6 @@ namespace Br.Bibliography.Model.Interfaces.Publisher
 {
     public interface IEntityPublisherEnumerable : IEntityEnumerable
     {
+        IEnumerable<EntityPublisher>? EnumerablePublisher { get; init; }
     }
 }

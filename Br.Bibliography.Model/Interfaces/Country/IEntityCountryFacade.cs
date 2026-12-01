@@ -1,4 +1,10 @@
-﻿namespace Br.Bibliography.Model.Interfaces.Country
+﻿using Br.Bibliography.Model.Interfaces.State;
+
+namespace Br.Bibliography.Model.Interfaces.Country
 {
-    public interface IEntityCountryFacade { }
+    public interface IEntityCountryFacade :
+        IEntityCountryKey,
+        IEntityCountryText,
+        IEntityStateEnumerable
+    { }
 }

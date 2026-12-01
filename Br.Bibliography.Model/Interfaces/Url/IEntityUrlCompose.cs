@@ -5,5 +5,8 @@ namespace Br.Bibliography.Model.Interfaces.Url
 {
     public interface IEntityUrlCompose : IEntityCompose
     {
+        int? KeyUrl { get; set; }
+
+        EntityUrl? EntityUrl { get; set; }
     }
 }

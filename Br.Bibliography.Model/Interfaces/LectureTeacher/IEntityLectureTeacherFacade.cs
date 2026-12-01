@@ -1,4 +1,11 @@
-﻿namespace Br.Bibliography.Model.Interfaces.LectureTeacher
+﻿using Br.Bibliography.Model.Interfaces.Lecture;
+using Br.Bibliography.Model.Interfaces.Teacher;
+
+namespace Br.Bibliography.Model.Interfaces.LectureTeacher
 {
-    public interface IEntityLectureTeacherFacade { }
+    public interface IEntityLectureTeacherFacade :
+        IEntityLectureTeacherKey,
+        IEntityLectureCompose,
+        IEntityTeacherCompose
+    { }
 }

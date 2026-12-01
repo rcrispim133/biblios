@@ -1,4 +1,10 @@
-﻿namespace Br.Bibliography.Model.Interfaces.Effort
+﻿using Br.Bibliography.Model.Interfaces.Lecture;
+
+namespace Br.Bibliography.Model.Interfaces.Effort
 {
-    public interface IEntityEffortFacade { }
+    public interface IEntityEffortFacade :
+        IEntityEffortKey,
+        IEntityEffortText,
+        IEntityLectureEnumerable
+    { }
 }

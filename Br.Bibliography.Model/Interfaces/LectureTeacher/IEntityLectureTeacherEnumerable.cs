@@ -5,5 +5,6 @@ namespace Br.Bibliography.Model.Interfaces.LectureTeacher
 {
     public interface IEntityLectureTeacherEnumerable : IEntityEnumerable
     {
+        IEnumerable<EntityLectureTeacher>? EnumerableLectureTeacher { get; init; }
     }
 }

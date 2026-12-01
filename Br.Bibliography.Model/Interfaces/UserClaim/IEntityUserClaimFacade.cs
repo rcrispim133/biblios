@@ -1,4 +1,11 @@
-﻿namespace Br.Bibliography.Model.Interfaces.UserClaim
+﻿using Br.Bibliography.Model.Interfaces.User;
+
+namespace Br.Bibliography.Model.Interfaces.UserClaim
 {
-    public interface IEntityUserClaimFacade { }
+    public interface IEntityUserClaimFacade :
+        IEntityUserClaimKey,
+        IEntityUserClaimId,
+        IEntityUserClaim,
+        IEntityUserCompose
+    { }
 }

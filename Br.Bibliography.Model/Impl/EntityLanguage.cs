@@ -1,5 +1,4 @@
-﻿using Br.Bibliography.Model.Base;
-using Br.Bibliography.Model.Interfaces.Language;
+﻿using Br.Bibliography.Model.Interfaces.Language;
 
 namespace Br.Bibliography.Model.Impl
 {

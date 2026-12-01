@@ -1,4 +1,10 @@
-﻿namespace Br.Bibliography.Model.Interfaces.Cycle
+﻿using Br.Bibliography.Model.Interfaces.Course;
+
+namespace Br.Bibliography.Model.Interfaces.Cycle
 {
-    public interface IEntityCycleFacade { }
+    public interface IEntityCycleFacade :
+        IEntityCycleKey,
+        IEntityCycleText,
+        IEntityCourseEnumerable
+    { }
 }

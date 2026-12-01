@@ -94,7 +94,7 @@ namespace Br.Bibliography.Data.Builders.Impl
             #region Relationships
 
             e.HasOne(x => x.EntityCountry)
-                .WithMany(x => x.EnumerableStates)
+                .WithMany(x => x.EnumerableState)
                 .HasForeignKey(x => x.KeyCountry)
                 .HasPrincipalKey(x => x.Key)
                 .HasConstraintName(Fluent.ForeignKeyConstraintNameFromParams([Constant.Entity.STATE, Constant.Entity.COUNTRY]));

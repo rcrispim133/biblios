@@ -1,5 +1,4 @@
-﻿using Br.Bibliography.Model.Base;
-using Br.Bibliography.Model.Interfaces.Duration;
+﻿using Br.Bibliography.Model.Interfaces.Duration;
 
 namespace Br.Bibliography.Model.Impl
 {

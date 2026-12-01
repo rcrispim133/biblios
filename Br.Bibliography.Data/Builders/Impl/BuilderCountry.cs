@@ -85,7 +85,7 @@ namespace Br.Bibliography.Data.Builders.Impl
 
             #region Relationships
 
-            e.HasMany(x => x.EnumerableStates)
+            e.HasMany(x => x.EnumerableState)
                 .WithOne(x => x.EntityCountry)
                 .HasForeignKey(x => x.KeyCountry)
                 .HasPrincipalKey(x => x.Key)
