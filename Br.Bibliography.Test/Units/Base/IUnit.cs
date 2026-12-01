@@ -6,7 +6,7 @@ using Br.Bibliography.Web.Packets.Base;
 namespace Br.Bibliography.Test.Units.Base
 {
     public interface IUnit<TEntity, TPacket, TRecord, TController>
-        where TEntity : class, IEntity<TEntity>
+        where TEntity : class 
         where TPacket : IPacket<TEntity>
         where TRecord : IRecord<TEntity, TPacket>
         where TController : IController<TEntity, TPacket>

@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Base;
 
 namespace Br.Bibliography.Data.Exceptions.Contexts.Base
 {
-    public class ExceptionContext<TEntity> : Exception<TEntity>, IExceptionContext<TEntity> where TEntity : class, IEntity<TEntity>
+    public class ExceptionContext<TEntity> : Exception<TEntity>, IExceptionContext<TEntity> where TEntity : class 
     {
         #region CONSTRUCTOR
 

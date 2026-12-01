@@ -4,7 +4,7 @@ using Br.Bibliography.Model.Base;
 
 namespace Br.Bibliography.Data.Exceptions.Packets.Base
 {
-    public class ExceptionPacket<TEntity> : Exception<TEntity>, IExceptionRepository<TEntity> where TEntity : class, IEntity<TEntity>
+    public class ExceptionPacket<TEntity> : Exception<TEntity>, IExceptionRepository<TEntity> where TEntity : class 
     {
         #region CONSTRUCTOR
 

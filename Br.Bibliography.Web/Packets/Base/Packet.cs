@@ -5,7 +5,7 @@ using System.Net;
 
 namespace Br.Bibliography.Web.Packets.Base
 {
-    public abstract class Packet<TEntity> : IPacket<TEntity> where TEntity : class, IEntity<TEntity>
+    public abstract class Packet<TEntity> : IPacket<TEntity> where TEntity : class 
     {
         #region CONSTRUCTOR
 

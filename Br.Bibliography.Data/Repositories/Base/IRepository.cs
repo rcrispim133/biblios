@@ -4,7 +4,7 @@ using Br.Bibliography.Model.Base;
 
 namespace Br.Bibliography.Data.Repositories.Base
 {
-    public interface IRepository<TEntity> where TEntity : class, IEntity<TEntity>
+    public interface IRepository<TEntity> where TEntity : class 
     {
         #region CONTEXT
 

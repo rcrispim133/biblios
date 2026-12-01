@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Base;
 
 namespace Br.Bibliography.Data.Exceptions.Testing.Base
 {
-    public abstract class ExceptionTesting<TEntity> : Exceptions.Base.Exception<TEntity>, IExceptionRepository<TEntity> where TEntity : class, IEntity<TEntity>
+    public abstract class ExceptionTesting<TEntity> : Exceptions.Base.Exception<TEntity>, IExceptionRepository<TEntity> where TEntity : class 
     {
         #region Constructor
 

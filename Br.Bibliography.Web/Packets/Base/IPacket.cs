@@ -3,7 +3,7 @@ using Br.Bibliography.Model.Base;
 
 namespace Br.Bibliography.Web.Packets.Base
 {
-    public interface IPacket<TEntity> where TEntity : class, IEntity<TEntity>
+    public interface IPacket<TEntity> where TEntity : class 
     {
         #region PROPERTIES
 

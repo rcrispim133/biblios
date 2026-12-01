@@ -5,7 +5,7 @@ using Br.Bibliography.Util.Constants.Base;
 
 namespace Br.Bibliography.Data.Repositories.Base
 {
-    public abstract class Repository<TEntity> : IRepository<TEntity> where TEntity : class, IEntity<TEntity>
+    public abstract class Repository<TEntity> : IRepository<TEntity> where TEntity : class 
     {
         #region CONSTRUCTOR
 

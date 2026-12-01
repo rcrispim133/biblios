@@ -1,5 +1,4 @@
 ﻿using Br.Bibliography.Data.Builders.Impl;
-using Br.Bibliography.Model.Base;
 using Br.Bibliography.Model.Impl;
 using Br.Bibliography.Util.Constants.Base;
 using Microsoft.AspNetCore.Identity;
@@ -10,7 +9,7 @@ using EntityState = Br.Bibliography.Model.Impl.EntityState;
 
 namespace Br.Bibliography.Data.Contexts.Base
 {
-    public abstract class Context<TEntity> : IContext<TEntity> where TEntity : class, IEntity<TEntity>
+    public abstract class Context<TEntity> : IContext<TEntity> where TEntity : class
     {
         #region Context
 

@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Br.Bibliography.Data.Migrations;
 
 /// <inheritdoc />
-public partial class _20261130095933_Login : Migration
+public partial class _20261201011659_Done : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -550,7 +550,7 @@ public partial class _20261130095933_Login : Migration
                 key_work = table.Column<int>(type: "INTEGER", nullable: false),
                 key_effort = table.Column<int>(type: "INTEGER", nullable: false),
                 key_type = table.Column<int>(type: "INTEGER", nullable: false),
-                acr_lecture = table.Column<string>(type: "TEXT", maxLength: 500, nullable: false),
+                acr_lecture = table.Column<string>(type: "TEXT", maxLength: 8, nullable: false),
                 txt_lecture = table.Column<string>(type: "TEXT", maxLength: 144, nullable: false),
                 txt_translate_lecture = table.Column<string>(type: "TEXT", maxLength: 144, nullable: true),
                 dt_activation_lecture = table.Column<DateTime>(type: "TEXT", nullable: true),

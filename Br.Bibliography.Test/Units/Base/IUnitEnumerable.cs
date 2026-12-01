@@ -7,7 +7,7 @@ namespace Br.Bibliography.Test.Units.Base
 {
     public interface IUnitEnumerable<TEntity, TPacket, TRecord, TController> :
         IUnit<TEntity, TPacket, TRecord, TController>
-        where TEntity : class, IEntity<TEntity>
+        where TEntity : class 
         where TPacket : IPacket<TEntity>
         where TRecord : IRecord<TEntity, TPacket>
         where TController : IController<TEntity, TPacket>

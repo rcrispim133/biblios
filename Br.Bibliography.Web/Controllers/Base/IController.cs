@@ -7,7 +7,7 @@ namespace Br.Bibliography.Web.Controllers.Base
 {
     public interface IController<TEntity, TPacket>
         where TPacket : IPacket<TEntity>
-        where TEntity : class, IEntity<TEntity>
+        where TEntity : class 
     {
         #region PROPERTIES
 

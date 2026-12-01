@@ -5,7 +5,7 @@ namespace Br.Bibliography.Test.Records.Base
 {
     public interface IRecordText<TEntity, TPacket> :
         IRecord<TEntity, TPacket>
-        where TEntity : class, IEntity<TEntity> where TPacket : IPacket<TEntity>
+        where TEntity : class 
     {
         #region TEXT
 

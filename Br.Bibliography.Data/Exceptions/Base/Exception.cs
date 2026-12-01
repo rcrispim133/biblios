@@ -2,7 +2,7 @@
 
 namespace Br.Bibliography.Data.Exceptions.Base
 {
-    public abstract class Exception<TEntity> : System.Exception, IException<TEntity> where TEntity : class, IEntity<TEntity>
+    public abstract class Exception<TEntity> : System.Exception, IException<TEntity> where TEntity : class 
     {
         #region CONSTRUCTOR
 
